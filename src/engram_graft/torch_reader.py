@@ -40,8 +40,8 @@ class GatedEngramReader(nn.Module):
         d_eng: int = 6144,
         d_gate: int = 256,
         d_mid: int = 512,
-        tau: float = 0.5,
-        init_bias: float = -2.0,
+        tau: float = 0.25,
+        init_bias: float = -0.5,
     ) -> None:
         super().__init__()
         self.d_model = d_model

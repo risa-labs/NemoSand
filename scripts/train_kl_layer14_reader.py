@@ -1,18 +1,12 @@
 """Track 2a: End-to-end 2-layer sparse-sentinel KL-held reader training on frozen Qwen3.5-4B.
 
 Strictly Volta-safe (FP16 backbone + FP32 readers/norms/gates/loss; NO BF16).
-Supports all 6 controlled arms:
-  - base
-  - l1_only           (Slot 0 -> layer 1)
-  - l14_only          (Slot 1 -> round(14/61 * L))
-  - l1_plus_l14       (Slot 0 + Slot 1, full 196.6B)
-  - trained_shuffled  (Slot 0 + Slot 1 trained from scratch on SHUFFLED_HASH rows)
-  - ffn_only          (param-matched recipient-only SwiGLU control)
-
-And evaluates trained readers under:
-  - true
-  - shuffled
-  - dose_matched_sham (g_true * v_shuf)
+Key design points:
+  - Uses ``use_cache=False`` on every forward pass.
+  - Pre-hashes all train/eval/anchor sequences ONCE upfront into compact int64 row-ID arrays.
+  - Trains with ``hard_deadzone=True`` and ``tau`` annealed smoothly from ``0.0 -> 0.25`` over
+    the first 60% of steps, matching the exact ``tau=0.25, hard_deadzone=True`` eval regime.
+  - Reports fired-token vs silent-token NLL delta AND held-out anchor KL(p_base || p_graft).
 """
 
 from __future__ import annotations
@@ -99,7 +93,8 @@ def main() -> None:
     ap.add_argument("--token-map-bin", required=True)
     ap.add_argument("--factual-train-jsonl", required=True)
     ap.add_argument("--factual-eval-jsonl", required=True)
-    ap.add_argument("--anchor-jsonl", required=True)
+    ap.add_argument("--anchor-train-jsonl", required=True)
+    ap.add_argument("--anchor-eval-jsonl", default="")
     ap.add_argument(
         "--arm",
         choices=["l1_only", "l14_only", "l1_plus_l14", "trained_shuffled", "ffn_only"],
@@ -111,6 +106,8 @@ def main() -> None:
     ap.add_argument("--lambda-kl", type=float, default=1.0)
     ap.add_argument("--lambda-sp", type=float, default=0.05)
     ap.add_argument("--d-mid", type=int, default=512)
+    ap.add_argument("--tau-final", type=float, default=0.25)
+    ap.add_argument("--init-bias", type=float, default=-0.5)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
@@ -132,7 +129,7 @@ def main() -> None:
     don_tok = AutoTokenizer.from_pretrained(args.donor_tok_id, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(
         args.model_dir,
-        torch_dtype=torch.float16,
+        dtype=torch.float16,
         trust_remote_code=True,
     ).to(device)
     model.eval()
@@ -146,7 +143,6 @@ def main() -> None:
     il_1 = max(2, round(14.0 / 61.0 * n_layers))
     print(f"[{args.arm}] n_layers={n_layers} d_model={d_model} d_eng={d_eng} hooks=({il_0}, {il_1})", flush=True)
 
-    # Active slot mapping
     slot_for_layer: dict[int, int] = {}
     if args.arm == "l1_only":
         slot_for_layer[il_0] = 0
@@ -159,7 +155,7 @@ def main() -> None:
     readers = torch.nn.ModuleDict()
     reader_map: dict[int, torch.nn.Module] = {}
     if args.arm == "ffn_only":
-        ref = GatedEngramReader(d_model=d_model, d_eng=d_eng, d_gate=256, d_mid=args.d_mid)
+        ref = GatedEngramReader(d_model=d_model, d_eng=d_eng, d_gate=256, d_mid=args.d_mid, tau=args.tau_final, init_bias=args.init_bias)
         target_p = sum(p.numel() for p in ref.parameters())
         del ref
         for li in slot_for_layer:
@@ -168,9 +164,14 @@ def main() -> None:
             reader_map[li] = mod
     else:
         for li in slot_for_layer:
-            mod = GatedEngramReader(d_model=d_model, d_eng=d_eng, d_gate=256, d_mid=args.d_mid, tau=0.5).to(
-                device=device, dtype=torch.float32
-            )
+            mod = GatedEngramReader(
+                d_model=d_model,
+                d_eng=d_eng,
+                d_gate=256,
+                d_mid=args.d_mid,
+                tau=args.tau_final,
+                init_bias=args.init_bias,
+            ).to(device=device, dtype=torch.float32)
             readers[str(li)] = mod
             reader_map[li] = mod
 
@@ -195,44 +196,60 @@ def main() -> None:
         lines = pathlib.Path(path).read_text(encoding="utf-8").splitlines()
         return [json.loads(l)["text"] for l in lines if l.strip()]
 
-    fact_train = load_texts(args.factual_train_jsonl)
-    fact_eval = load_texts(args.factual_eval_jsonl)
-    anchors = load_texts(args.anchor_jsonl)
-
     def tokenize_doc(text: str) -> list[int]:
         ids = rec_tok.encode(text, add_special_tokens=False)
         return ids[: args.max_len]
 
-    fact_train_toks = [t for t in (tokenize_doc(x) for x in fact_train) if len(t) >= 16]
-    fact_eval_toks = [t for t in (tokenize_doc(x) for x in fact_eval) if len(t) >= 16]
-    anchor_toks = [t for t in (tokenize_doc(x) for x in anchors) if len(t) >= 16]
+    train_shuf = args.arm == "trained_shuffled"
+
+    def prehash_docs(texts: list[str], *, need_shuf_eval: bool) -> list[dict]:
+        items: list[dict] = []
+        for tx in texts:
+            ids = tokenize_doc(tx)
+            if len(ids) < 16:
+                continue
+            r_main: dict[int, np.ndarray] = {}
+            r_shuf: dict[int, np.ndarray] = {}
+            if args.arm != "ffn_only":
+                for li, sl in slot_for_layer.items():
+                    r_main[li] = bridge.hash_sequence(ids, slot=sl, shuffled=train_shuf, shuffle_seed=args.seed)
+                    if need_shuf_eval:
+                        r_shuf[li] = bridge.hash_sequence(ids, slot=sl, shuffled=True, shuffle_seed=args.seed + 100)
+            items.append({"ids": ids, "r_main": r_main, "r_shuf": r_shuf})
+        return items
+
+    t_ph = time.perf_counter()
+    fact_train_items = prehash_docs(load_texts(args.factual_train_jsonl), need_shuf_eval=False)
+    fact_eval_items = prehash_docs(load_texts(args.factual_eval_jsonl), need_shuf_eval=True)
+    anchor_train_items = prehash_docs(load_texts(args.anchor_train_jsonl), need_shuf_eval=False)
+    anchor_eval_items = (
+        prehash_docs(load_texts(args.anchor_eval_jsonl), need_shuf_eval=False)
+        if args.anchor_eval_jsonl
+        else anchor_train_items[:50]
+    )
     print(
-        f"[{args.arm}] Loaded docs: fact_train={len(fact_train_toks)} fact_eval={len(fact_eval_toks)} anchor={len(anchor_toks)}",
+        f"[{args.arm}] Prehashed docs in {time.perf_counter() - t_ph:.1f}s: "
+        f"fact_train={len(fact_train_items)} fact_eval={len(fact_eval_items)} "
+        f"anchor_train={len(anchor_train_items)} anchor_eval={len(anchor_eval_items)}",
         flush=True,
     )
 
-    # Pre-check zero-init identity KL == 0
-    ctx: dict = {"e_true": {}, "e_shuf": {}, "mode": "true", "tau": 0.5, "hard_deadzone": False, "gates": []}
-    handles = build_reader_hooks(layers, reader_map, ctx)
-    opt = torch.optim.AdamW(readers.parameters(), lr=args.lr, weight_decay=0.01)
-
-    train_shuf = args.arm == "trained_shuffled"
-    t_start = time.perf_counter()
-
-    def get_batch_tensors(ids: list[int], need_shuf: bool = False):
-        x = torch.tensor([ids], dtype=torch.long, device=device)
+    def fetch_item_tensors(item: dict, *, need_shuf: bool = False):
+        x = torch.tensor([item["ids"]], dtype=torch.long, device=device)
         e_true: dict[int, torch.Tensor] = {}
         e_shuf: dict[int, torch.Tensor] = {}
         if args.arm != "ffn_only":
-            for li, sl in slot_for_layer.items():
-                r_true = bridge.hash_sequence(ids, slot=sl, shuffled=train_shuf, shuffle_seed=args.seed)
-                e_true[li] = fetch_slot_tensor(table, r_true, device)
+            for li in slot_for_layer:
+                e_true[li] = fetch_slot_tensor(table, item["r_main"][li], device)
                 if need_shuf:
-                    r_sh = bridge.hash_sequence(ids, slot=sl, shuffled=True, shuffle_seed=args.seed + 100)
-                    e_shuf[li] = fetch_slot_tensor(table, r_sh, device)
+                    e_shuf[li] = fetch_slot_tensor(table, item["r_shuf"][li], device)
         return x, e_true, e_shuf
 
-    # Training loop
+    ctx: dict = {"e_true": {}, "e_shuf": {}, "mode": "true", "tau": 0.0, "hard_deadzone": True, "gates": []}
+    handles = build_reader_hooks(layers, reader_map, ctx)
+    opt = torch.optim.AdamW(readers.parameters(), lr=args.lr, weight_decay=0.01)
+
+    t_start = time.perf_counter()
     log_path = out_dir / "train_log.jsonl"
     with log_path.open("w", encoding="utf-8") as log_fh:
         for step in range(1, args.steps + 1):
@@ -240,20 +257,19 @@ def main() -> None:
             lr_now = args.lr * 0.5 * (1.0 + math.cos(math.pi * frac))
             for pg in opt.param_groups:
                 pg["lr"] = lr_now
-            # Anneal hard deadzone tau smoothly from 0.0 -> 0.5 over first 60% of steps
-            tau_now = min(0.5, 0.5 * (frac / 0.6))
+            # Anneal hard deadzone tau smoothly from 0.0 -> tau_final over first 60% of steps
+            tau_now = min(args.tau_final, args.tau_final * (frac / 0.6))
 
-            f_ids = fact_train_toks[(step - 1) % len(fact_train_toks)]
-            a_ids = anchor_toks[(step - 1) % len(anchor_toks)]
-
-            xf, ef_t, _ = get_batch_tensors(f_ids)
-            xa, ea_t, _ = get_batch_tensors(a_ids)
+            f_item = fact_train_items[(step - 1) % len(fact_train_items)]
+            a_item = anchor_train_items[(step - 1) % len(anchor_train_items)]
+            xf, ef_t, _ = fetch_item_tensors(f_item)
+            xa, ea_t, _ = fetch_item_tensors(a_item)
 
             opt.zero_grad(set_to_none=True)
 
             # 1. Factual LM loss
-            ctx.update({"e_true": ef_t, "e_shuf": {}, "mode": "true", "tau": tau_now, "hard_deadzone": False, "gates": []})
-            logits_f = model(input_ids=xf).logits.float()
+            ctx.update({"e_true": ef_t, "e_shuf": {}, "mode": "true", "tau": tau_now, "hard_deadzone": True, "gates": []})
+            logits_f = model(input_ids=xf, use_cache=False).logits.float()
             loss_ce = F.cross_entropy(logits_f[:, :-1, :].reshape(-1, logits_f.size(-1)), xf[:, 1:].reshape(-1))
             mean_g = torch.stack([g.mean() for g in ctx["gates"]]).mean() if ctx["gates"] else torch.tensor(0.0, device=device)
 
@@ -261,13 +277,13 @@ def main() -> None:
             with torch.no_grad():
                 for hdl in handles:
                     hdl.remove()
-                base_logits_a = model(input_ids=xa).logits.float()
+                base_logits_a = model(input_ids=xa, use_cache=False).logits.float()
                 base_logp_a = F.log_softmax(base_logits_a, dim=-1)
                 base_p_a = base_logp_a.exp()
                 handles = build_reader_hooks(layers, reader_map, ctx)
 
-            ctx.update({"e_true": ea_t, "e_shuf": {}, "mode": "true", "tau": tau_now, "hard_deadzone": False, "gates": []})
-            graft_logits_a = model(input_ids=xa).logits.float()
+            ctx.update({"e_true": ea_t, "e_shuf": {}, "mode": "true", "tau": tau_now, "hard_deadzone": True, "gates": []})
+            graft_logits_a = model(input_ids=xa, use_cache=False).logits.float()
             graft_logp_a = F.log_softmax(graft_logits_a, dim=-1)
             loss_kl = (base_p_a * (base_logp_a - graft_logp_a)).sum(dim=-1).mean()
 
@@ -289,59 +305,115 @@ def main() -> None:
                 }
                 log_fh.write(json.dumps(rec) + "\n")
                 log_fh.flush()
-                print(f"[{args.arm}] step={step}/{args.steps} ce={rec['ce']:.4f} kl={rec['kl']:.5f} g={rec['mean_g']:.4f} t={rec['elapsed_s']:.1f}s", flush=True)
+                print(
+                    f"[{args.arm}] step={step}/{args.steps} ce={rec['ce']:.4f} kl={rec['kl']:.5f} g={rec['mean_g']:.4f} tau={tau_now:.3f} t={rec['elapsed_s']:.1f}s",
+                    flush=True,
+                )
 
-    # Save checkpoint
-    torch.save({"arm": args.arm, "hooks": slot_for_layer, "state_dict": readers.state_dict()}, out_dir / "reader.pt")
+    torch.save(
+        {"arm": args.arm, "hooks": slot_for_layer, "tau_final": args.tau_final, "state_dict": readers.state_dict()},
+        out_dir / "reader.pt",
+    )
 
-    # Held-out evaluation across modes
+    # Compute Base per-token NLLs once for paired fired vs silent analysis
+    for hdl in handles:
+        hdl.remove()
+    base_tok_nlls: list[torch.Tensor] = []
+    base_nll_sum = 0.0
+    base_tok_cnt = 0
+    base_anchor_logps: list[tuple[torch.Tensor, torch.Tensor]] = []
+    with torch.no_grad():
+        for item in fact_eval_items:
+            x = torch.tensor([item["ids"]], dtype=torch.long, device=device)
+            logits = model(input_ids=x, use_cache=False).logits.float()
+            tok_nll = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.size(-1)), x[:, 1:].reshape(-1), reduction="none").cpu()
+            base_tok_nlls.append(tok_nll)
+            base_nll_sum += float(tok_nll.sum().item())
+            base_tok_cnt += int(tok_nll.numel())
+        for item in anchor_eval_items:
+            x = torch.tensor([item["ids"]], dtype=torch.long, device=device)
+            lp = F.log_softmax(model(input_ids=x, use_cache=False).logits.float(), dim=-1).cpu()
+            base_anchor_logps.append((lp.exp(), lp))
+    handles = build_reader_hooks(layers, reader_map, ctx)
+
     @torch.no_grad()
-    def eval_docs(docs: list[list[int]], mode: str) -> dict:
+    def eval_docs(mode: str) -> dict:
         tot_nll = 0.0
         tot_tok = 0
-        tot_fired = 0
+        fired_nll = 0.0
+        fired_base = 0.0
+        fired_cnt = 0
+        silent_nll = 0.0
+        silent_base = 0.0
+        silent_cnt = 0
         tot_g = 0.0
         n_g = 0
-        for ids in docs:
-            x, e_t, e_s = get_batch_tensors(ids, need_shuf=(mode in ("shuffled", "dose_matched_sham")))
-            ctx.update({"e_true": e_t, "e_shuf": e_s, "mode": mode, "tau": 0.5, "hard_deadzone": True, "gates": []})
-            logits = model(input_ids=x).logits.float()
-            nll = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.size(-1)), x[:, 1:].reshape(-1), reduction="sum")
-            tot_nll += float(nll.item())
-            tot_tok += len(ids) - 1
-            for g in ctx["gates"]:
-                tot_fired += int((g > 0).sum().item())
-                tot_g += float(g.sum().item())
-                n_g += int(g.numel())
+        for item, b_nll in zip(fact_eval_items, base_tok_nlls):
+            x, e_t, e_s = fetch_item_tensors(item, need_shuf=(mode in ("shuffled", "dose_matched_sham")))
+            ctx.update({"e_true": e_t, "e_shuf": e_s, "mode": mode, "tau": args.tau_final, "hard_deadzone": True, "gates": []})
+            logits = model(input_ids=x, use_cache=False).logits.float()
+            tok_nll = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.size(-1)), x[:, 1:].reshape(-1), reduction="none").cpu()
+            tot_nll += float(tok_nll.sum().item())
+            tot_tok += int(tok_nll.numel())
+            if ctx["gates"]:
+                # Mark token fired if ANY active slot gate > 0 at position t (shifted to predict t+1)
+                g_max = torch.stack([g[:, :-1, 0] for g in ctx["gates"]], dim=0).max(dim=0).values[0].cpu()
+                fmask = g_max > 0.0
+                if fmask.any():
+                    fired_nll += float(tok_nll[fmask].sum().item())
+                    fired_base += float(b_nll[fmask].sum().item())
+                    fired_cnt += int(fmask.sum().item())
+                if (~fmask).any():
+                    silent_nll += float(tok_nll[~fmask].sum().item())
+                    silent_base += float(b_nll[~fmask].sum().item())
+                    silent_cnt += int((~fmask).sum().item())
+                for g in ctx["gates"]:
+                    tot_g += float(g.sum().item())
+                    n_g += int(g.numel())
+
+        # Held-out anchor KL
+        kl_sum = 0.0
+        kl_tok = 0
+        for item, (bp, blp) in zip(anchor_eval_items, base_anchor_logps):
+            x, e_t, _ = fetch_item_tensors(item, need_shuf=False)
+            ctx.update({"e_true": e_t, "e_shuf": {}, "mode": "true", "tau": args.tau_final, "hard_deadzone": True, "gates": []})
+            glp = F.log_softmax(model(input_ids=x, use_cache=False).logits.float(), dim=-1).cpu()
+            kl_t = (bp * (blp - glp)).sum(dim=-1)
+            kl_sum += float(kl_t.sum().item())
+            kl_tok += int(kl_t.numel())
+
+        mean_nll = tot_nll / max(1, tot_tok)
         return {
             "mode": mode,
             "n_tokens": tot_tok,
-            "mean_nll": tot_nll / max(1, tot_tok),
-            "ppl": math.exp(min(20.0, tot_nll / max(1, tot_tok))),
-            "fire_rate": tot_fired / max(1, n_g),
+            "mean_nll": mean_nll,
+            "delta_nll_vs_base": mean_nll - (base_nll_sum / max(1, base_tok_cnt)),
+            "ppl": math.exp(min(20.0, mean_nll)),
+            "fire_rate": fired_cnt / max(1, tot_tok),
             "mean_gate": tot_g / max(1, n_g),
+            "fired_tokens": fired_cnt,
+            "fired_delta_nll": (fired_nll - fired_base) / fired_cnt if fired_cnt else None,
+            "silent_tokens": silent_cnt,
+            "silent_delta_nll": (silent_nll - silent_base) / silent_cnt if silent_cnt else None,
+            "anchor_kl": kl_sum / max(1, kl_tok),
         }
 
     eval_modes = ["true"] if args.arm == "ffn_only" else ["true", "shuffled", "dose_matched_sham"]
-    eval_results = {m: eval_docs(fact_eval_toks, m) for m in eval_modes}
-    # Base (no hooks) reference
-    for hdl in handles:
-        hdl.remove()
-    base_nll = 0.0
-    base_tok = 0
-    with torch.no_grad():
-        for ids in fact_eval_toks:
-            x = torch.tensor([ids], dtype=torch.long, device=device)
-            logits = model(input_ids=x).logits.float()
-            base_nll += float(F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.size(-1)), x[:, 1:].reshape(-1), reduction="sum").item())
-            base_tok += len(ids) - 1
-    eval_results["base"] = {"mode": "base", "n_tokens": base_tok, "mean_nll": base_nll / max(1, base_tok), "ppl": math.exp(min(20.0, base_nll / max(1, base_tok)))}
+    eval_results = {m: eval_docs(m) for m in eval_modes}
+    eval_results["base"] = {
+        "mode": "base",
+        "n_tokens": base_tok_cnt,
+        "mean_nll": base_nll_sum / max(1, base_tok_cnt),
+        "ppl": math.exp(min(20.0, base_nll_sum / max(1, base_tok_cnt))),
+    }
 
     summary = {
         "arm": args.arm,
         "hooks": slot_for_layer,
         "n_train_params": n_train_params,
         "steps": args.steps,
+        "tau_final": args.tau_final,
+        "init_bias": args.init_bias,
         "wall_s": round(time.perf_counter() - t_start, 2),
         "eval_factual": eval_results,
     }
