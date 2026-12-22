@@ -346,3 +346,65 @@ def test_h7_selective_risk_coverage_dual_abstention_grading() -> None:
     assert rc["coverage"] == 0.5
     assert rc["selective_risk"] == 0.5
     assert rc["omniscience_score"] == 0.0
+
+
+def test_dose_matched_sham_invariants() -> None:
+    from engram_graft.gating import compute_engram_update
+
+    dots_true = [0.2, -0.3, 1.4]
+    dots_shuf = [-0.8, -0.5, -1.2]
+    val_true = [1.0, -2.0, 0.5, 3.0]
+    val_shuf = [-0.7, 0.4, 2.2, -1.1]
+
+    g_true, d_true = compute_engram_update(
+        dots_true, val_true, mode=0, tau=0.50, stream_mask=(0.0, 0.0, 1.0), alpha=1.0
+    )
+    g_sham, d_sham = compute_engram_update(
+        dots_true, val_true, mode="dose_matched_sham", val_shuf=val_shuf,
+        tau=0.50, stream_mask=(0.0, 0.0, 1.0), alpha=1.0
+    )
+    g_shuf, d_shuf = compute_engram_update(
+        dots_true, val_true, mode=1, stream_dots_shuf=dots_shuf, val_shuf=val_shuf,
+        tau=0.50, stream_mask=(0.0, 0.0, 1.0), alpha=1.0
+    )
+    g_zero, d_zero = compute_engram_update(
+        dots_true, val_true, mode=2, val_shuf=val_shuf,
+        tau=0.50, stream_mask=(0.0, 0.0, 1.0), alpha=0.0
+    )
+
+    assert g_true == g_sham
+    assert g_true[2] > 0.0 and g_shuf[2] == 0.0
+    assert d_true[2] != d_sham[2]
+    assert d_true[0] == d_sham[0] == [0.0] * 4
+    assert g_zero == [0.0, 0.0, 0.0]
+    assert all(x == 0.0 for row in d_zero for x in row)
+
+
+def test_vectorized_q8_0_batch_bit_exact(tmp_path: pathlib.Path) -> None:
+    np = pytest.importorskip("numpy")
+    from engram_graft.q8_mmap import dequantize_q8_0_batch
+
+    header = b"GGUF" + b"\x00" * 188
+    rows_raw = bytearray(header)
+    for row_idx in range(6):
+        scale_f16 = struct.pack("<e", 0.0625 * (row_idx + 1))
+        for blk in range(8):
+            qs = bytes((((j * 5 + blk * 3 + row_idx) & 0xFF)) for j in range(32))
+            rows_raw.extend(scale_f16 + qs)
+    fpath = tmp_path / "batch_q8.gguf_file"
+    fpath.write_bytes(bytes(rows_raw))
+
+    with EngramMmapTable(fpath, data_offset=192, num_rows=6, head_dim=256) as tbl:
+        batch = tbl.fetch_rows_batch([0, 3, -1, 5])
+        assert batch.shape == (4, 256)
+        assert batch.dtype == np.float32
+        assert np.all(batch[2] == 0.0)
+        for out_i, rid in enumerate([0, 3, 5]):
+            ref = np.asarray(tbl.get_row(rid), dtype=np.float32)
+            idx = 3 if rid == 5 else out_i
+            assert float(np.max(np.abs(batch[idx] - ref))) <= 1e-6
+
+        raw_slice = np.frombuffer(rows_raw[192:], dtype=np.uint8)
+        direct = dequantize_q8_0_batch(raw_slice, head_dim=256)
+        assert direct.shape == (6, 256)
+        assert float(np.max(np.abs(direct[5] - batch[3]))) == 0.0

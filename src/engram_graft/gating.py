@@ -92,6 +92,69 @@ def apply_mhc_stream_mask(
     return out
 
 
+def compute_engram_update(
+    stream_dots_true: Sequence[float],
+    val_true: Sequence[float],
+    *,
+    mode: int | str = 0,
+    stream_dots_shuf: Sequence[float] | None = None,
+    val_shuf: Sequence[float] | None = None,
+    tau: float = 0.0,
+    smooth_temp: float = 0.0,
+    stream_mask: Sequence[float] = (0.0, 0.0, 1.0),
+    alpha: float = 1.0,
+    keep: float = 1.0,
+) -> tuple[list[float], list[list[float]]]:
+    """Reference sidecar update supporting TRUE_HASH (0), SHUFFLED_HASH (1), and DOSE_MATCHED_SHAM (2).
+
+    Returns ``(effective_gates, per_stream_deltas)`` where ``effective_gates`` has shape ``[n_stream]``
+    and ``per_stream_deltas`` has shape ``[n_stream][d_emb]``.
+
+    In ``DOSE_MATCHED_SHAM`` mode (``mode=2`` or ``"dose_matched_sham"``), the gate is computed
+    from ``stream_dots_true`` (identical firing rate and magnitude to ``TRUE_HASH``) while the
+    injected value vector is taken from ``val_shuf`` (scrambled rows).
+    """
+    if isinstance(mode, str):
+        m_low = mode.strip().lower()
+        if m_low in ("0", "true", "true_hash"):
+            mode_id = 0
+        elif m_low in ("1", "shuffled", "shuffled_hash"):
+            mode_id = 1
+        elif m_low in ("2", "dose_matched_sham", "sham"):
+            mode_id = 2
+        else:
+            raise ValueError(f"Unknown engram mode: {mode!r}")
+    else:
+        mode_id = int(mode)
+        if mode_id not in (0, 1, 2):
+            raise ValueError(f"Unknown engram mode id: {mode_id}")
+
+    if mode_id == 0:
+        dots = stream_dots_true
+        val = val_true
+    elif mode_id == 1:
+        if stream_dots_shuf is None or val_shuf is None:
+            raise ValueError("SHUFFLED_HASH mode requires stream_dots_shuf and val_shuf")
+        dots = stream_dots_shuf
+        val = val_shuf
+    else:
+        if val_shuf is None:
+            raise ValueError("DOSE_MATCHED_SHAM mode requires val_shuf")
+        dots = stream_dots_true
+        val = val_shuf
+
+    gates = apply_mhc_stream_mask(
+        dots,
+        tau=tau,
+        smooth_temp=smooth_temp,
+        stream_mask=stream_mask,
+        alpha=alpha,
+        keep=keep,
+    )
+    deltas = [[g * float(v) for v in val] for g in gates]
+    return gates, deltas
+
+
 def fold_linear_projection_stdlib(
     translator: Sequence[Sequence[float]],
     donor_weight: Sequence[Sequence[float]],

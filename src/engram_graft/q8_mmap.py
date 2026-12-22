@@ -38,6 +38,32 @@ def dequantize_q8_0_row(raw_row: bytes | memoryview, head_dim: int = 256) -> lis
     return out
 
 
+def dequantize_q8_0_batch(raw_rows: object, head_dim: int = 256) -> object:
+    """Vectorized NumPy Q8_0 dequantizer matching ``dequantize_q8_0_row`` bit-for-bit.
+
+    ``raw_rows`` may be a 2D uint8 ndarray of shape ``(N, row_bytes)`` or contiguous bytes/buffer.
+    Returns a ``float32`` ndarray of shape ``(N, head_dim)``.
+    """
+    import numpy as np
+
+    if head_dim <= 0 or head_dim % Q8_0_BLOCK_SIZE != 0:
+        raise ValueError(f"head_dim ({head_dim}) must be a positive multiple of {Q8_0_BLOCK_SIZE}")
+    n_blocks = head_dim // Q8_0_BLOCK_SIZE
+    row_bytes = n_blocks * Q8_0_BLOCK_BYTES
+    arr = np.asarray(raw_rows, dtype=np.uint8)
+    if arr.ndim == 1:
+        if arr.size % row_bytes != 0:
+            raise ValueError(f"Buffer size {arr.size} not divisible by row_bytes {row_bytes}")
+        arr = arr.reshape(-1, row_bytes)
+    if arr.ndim != 2 or arr.shape[1] != row_bytes:
+        raise ValueError(f"Expected shape (N, {row_bytes}), got {arr.shape}")
+    n = arr.shape[0]
+    blocks = np.ascontiguousarray(arr).reshape(n, n_blocks, Q8_0_BLOCK_BYTES)
+    scales = np.ascontiguousarray(blocks[:, :, :2]).view(np.float16).reshape(n, n_blocks, 1).astype(np.float32)
+    quants = np.ascontiguousarray(blocks[:, :, 2:]).view(np.int8).astype(np.float32)
+    return (scales * quants).reshape(n, head_dim)
+
+
 class EngramMmapTable:
     """Cross-OS read-only mmap reader over a flat GGUF Q8_0 per_layer_token_embd tensor."""
 
@@ -102,6 +128,35 @@ class EngramMmapTable:
         for rid in row_ids:
             out.extend(self.get_row(rid))
         return out
+
+    def fetch_rows_batch(self, row_ids: object) -> object:
+        """Vectorized NumPy batch Q8_0 dequantization over flat row IDs.
+
+        Accepts a 1D/ND integer array-like of row IDs; negative IDs produce zero rows.
+        Returns a ``float32`` ``np.ndarray`` of shape ``(*row_ids.shape, head_dim)``.
+        """
+        import numpy as np
+
+        if self._mm is None:
+            raise RuntimeError("EngramMmapTable is closed")
+        ids = np.asarray(row_ids, dtype=np.int64)
+        orig_shape = ids.shape
+        flat = ids.reshape(-1)
+        n = flat.shape[0]
+        n_blocks = self.head_dim // Q8_0_BLOCK_SIZE
+        raw_buf = np.empty((n, self.row_bytes), dtype=np.uint8)
+        valid_mask = (flat >= 0) & (flat < self.num_rows)
+        valid_indices = np.nonzero(valid_mask)[0]
+        mm_arr = np.frombuffer(self._mm, dtype=np.uint8, count=self.data_offset + self.num_rows * self.row_bytes)
+        if valid_indices.size > 0:
+            v_ids = flat[valid_indices]
+            starts = self.data_offset + v_ids * self.row_bytes
+            for out_i, st in zip(valid_indices.tolist(), starts.tolist()):
+                raw_buf[out_i] = mm_arr[st : st + self.row_bytes]
+        out = dequantize_q8_0_batch(raw_buf, head_dim=self.head_dim)
+        if valid_indices.size < n:
+            out[~valid_mask] = 0.0
+        return out.reshape(*orig_shape, self.head_dim)
 
     def close(self) -> None:
         if self._mm is not None:

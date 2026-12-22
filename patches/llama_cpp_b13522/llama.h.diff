@@ -1,15 +1,16 @@
 diff --git a/include/llama.h b/include/llama.h
-index a827f52..7885b11 100644
+index a827f52..7c0d8c2 100644
 --- a/include/llama.h
 +++ b/include/llama.h
-@@ -1780,6 +1780,69 @@ extern "C" {
+@@ -1780,6 +1780,70 @@ extern "C" {
              ggml_opt_epoch_callback   callback_train,
              ggml_opt_epoch_callback   callback_eval);
  
 +    // Nemochonk sidecar Engram graft runtime API (zero-touch when disabled)
 +    enum llama_nemochonk_engram_mode {
-+        LLAMA_NEMOCHONK_ENGRAM_TRUE_HASH     = 0,
-+        LLAMA_NEMOCHONK_ENGRAM_SHUFFLED_HASH = 1,
++        LLAMA_NEMOCHONK_ENGRAM_TRUE_HASH         = 0,
++        LLAMA_NEMOCHONK_ENGRAM_SHUFFLED_HASH     = 1,
++        LLAMA_NEMOCHONK_ENGRAM_DOSE_MATCHED_SHAM = 2,
 +    };
 +
 +    struct llama_nemochonk_engram_config {

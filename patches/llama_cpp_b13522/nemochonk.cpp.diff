@@ -1,8 +1,8 @@
 diff --git a/src/models/nemochonk.cpp b/src/models/nemochonk.cpp
-index de7b9fa..f1ee56d 100644
+index de7b9fa..2ba40c8 100644
 --- a/src/models/nemochonk.cpp
 +++ b/src/models/nemochonk.cpp
-@@ -2,6 +2,1245 @@
+@@ -2,6 +2,1309 @@
  #include "llama-memory-hybrid-idx.h"
  #include "llama-memory-recurrent.h"
  
@@ -353,7 +353,8 @@ index de7b9fa..f1ee56d 100644
 +        int slot,
 +        const llama_token * ds_ids,
 +        int n_ds,
-+        int32_t * out_rows) {
++        int32_t * out_rows,
++        int32_t * out_rows_val = nullptr) {
 +    const uint64_t * mult   = st.mult.data()         + (size_t) slot * NC_ENG_N_GRAM;
 +    const uint32_t * primes = st.head_primes.data()  + (size_t) slot * NC_ENG_N_COLS;
 +    const uint32_t * offs   = st.head_offsets.data() + (size_t) slot * NC_ENG_N_COLS;
@@ -383,11 +384,12 @@ index de7b9fa..f1ee56d 100644
 +        rolling ^= toks[o] * mult[o];
 +        for (int64_t h = 0; h < NC_ENG_HEADS_PER; ++h) {
 +            const int64_t col = (o - 1) * NC_ENG_HEADS_PER + h;
-+            int32_t rid = (int32_t) (rolling % primes[col] + offs[col]);
-+            if (st.mode == LLAMA_NEMOCHONK_ENGRAM_SHUFFLED_HASH) {
-+                rid = nc_shuffle_in_bucket(rid, offs[col], primes[col], st.shuffle_seed, slot, (int) col);
++            int32_t rid_true = (int32_t) (rolling % primes[col] + offs[col]);
++            int32_t rid_shuf = nc_shuffle_in_bucket(rid_true, offs[col], primes[col], st.shuffle_seed, slot, (int) col);
++            out_rows[col] = (st.mode == LLAMA_NEMOCHONK_ENGRAM_SHUFFLED_HASH) ? rid_shuf : rid_true;
++            if (out_rows_val) {
++                out_rows_val[col] = rid_shuf;
 +            }
-+            out_rows[col] = rid;
 +        }
 +    }
 +    return true;
@@ -424,6 +426,9 @@ index de7b9fa..f1ee56d 100644
 +            for (int e = 0; e < NC_ENG_N_SLOTS; ++e) {
 +                if (slot_on[e] && rows[e]->buffer) {
 +                    ggml_backend_tensor_set(rows[e], zero_rows.data(), 0, total_f * sizeof(float));
++                }
++                if (rows_val[e] && rows_val[e]->buffer) {
++                    ggml_backend_tensor_set(rows_val[e], zero_rows.data(), 0, total_f * sizeof(float));
 +                }
 +            }
 +            if (keep->buffer) ggml_backend_tensor_set(keep, buf_keep.data(), 0, (size_t) nt * sizeof(float));
@@ -491,7 +496,12 @@ index de7b9fa..f1ee56d 100644
 +
 +        const uint8_t * base_ptr = st.mmap_ptr ? (st.mmap_ptr + st.data_offset) : nullptr;
 +        const bool use_cache = st.cache_enabled && st.cache_tags.size() == NC_ENG_CACHE_SLOTS;
++        const bool need_val_rows = (rows_val[0] != nullptr || rows_val[1] != nullptr);
 +        std::vector<int32_t> all_rids((size_t) nt * NC_ENG_N_SLOTS * NC_ENG_N_COLS, -1);
++        std::vector<int32_t> all_rids_val;
++        if (need_val_rows) {
++            all_rids_val.assign((size_t) nt * NC_ENG_N_SLOTS * NC_ENG_N_COLS, -1);
++        }
 +        std::vector<uint8_t> is_dead((size_t) nt, 1);
 +
 +        for (int64_t i = 0; i < nt; ++i) {
@@ -624,8 +634,9 @@ index de7b9fa..f1ee56d 100644
 +                        nd = llama_tokenize(st.ds_vocab, utf8.c_str(), (int32_t) utf8.size(), ds_ids_vec.data(), (int32_t) ds_ids_vec.size(), false, false);
 +                    }
 +                }
-+                bool ok0 = slot_on[0] ? nc_hash_from_ds_ids(st, 0, ds_ids_vec.data(), nd, rdst) : true;
-+                bool ok1 = slot_on[1] ? nc_hash_from_ds_ids(st, 1, ds_ids_vec.data(), nd, rdst + NC_ENG_N_COLS) : true;
++                int32_t * vdst = need_val_rows ? (all_rids_val.data() + (size_t) i * NC_ENG_N_SLOTS * NC_ENG_N_COLS) : nullptr;
++                bool ok0 = slot_on[0] ? nc_hash_from_ds_ids(st, 0, ds_ids_vec.data(), nd, rdst, vdst) : true;
++                bool ok1 = slot_on[1] ? nc_hash_from_ds_ids(st, 1, ds_ids_vec.data(), nd, rdst + NC_ENG_N_COLS, vdst ? vdst + NC_ENG_N_COLS : nullptr) : true;
 +                if ((slot_on[0] && !ok0) || (slot_on[1] && !ok1)) {
 +                    is_dead[(size_t) i] = 1;
 +                    n_dead++;
@@ -645,6 +656,9 @@ index de7b9fa..f1ee56d 100644
 +            for (int e = 0; e < NC_ENG_N_SLOTS; ++e) {
 +                if (slot_on[e] && rows[e]->buffer) {
 +                    ggml_backend_tensor_set(rows[e], zero_rows.data(), 0, total_f * sizeof(float));
++                }
++                if (rows_val[e] && rows_val[e]->buffer) {
++                    ggml_backend_tensor_set(rows_val[e], zero_rows.data(), 0, total_f * sizeof(float));
 +                }
 +            }
 +            if (keep->buffer) ggml_backend_tensor_set(keep, buf_keep.data(), 0, (size_t) nt * sizeof(float));
@@ -667,6 +681,7 @@ index de7b9fa..f1ee56d 100644
 +
 +        for (int e = 0; e < NC_ENG_N_SLOTS; ++e) {
 +            if (slot_on[e]) buf_rows[e].assign(total_f, 0.0f);
++            if (rows_val[e]) buf_rows_val[e].assign(total_f, 0.0f);
 +        }
 +
 +        // Phase 2: Deduplicated 4 KiB page madvise(MADV_WILLNEED) for prefill (nt > 1)
@@ -752,6 +767,31 @@ index de7b9fa..f1ee56d 100644
 +                            n_rows++;
 +                        }
 +                    }
++                    if (rows_val[slot] && need_val_rows) {
++                        const int32_t * vrsrc = all_rids_val.data() + (size_t) i * NC_ENG_N_SLOTS * NC_ENG_N_COLS;
++                        float * vdst_tok = buf_rows_val[slot].data() + (size_t) i * NC_ENG_ROW_DIM;
++                        for (int col = 0; col < NC_ENG_N_COLS; ++col) {
++                            int32_t vrid = vrsrc[slot * NC_ENG_N_COLS + col];
++                            if (vrid >= 0 && (uint64_t) vrid < st.engram_ne1) {
++                                if (use_cache) {
++                                    const uint32_t cs = nc_cache_slot(vrid);
++                                    float * cptr = st.cache_vals.data() + (size_t) cs * NC_ENG_HEAD_DIM;
++                                    if (st.cache_tags[cs] == vrid) {
++                                        st.stats.n_cache_hits++;
++                                    } else {
++                                        nc_dequant_q8_0_row(base_ptr + (uint64_t) vrid * (uint64_t) NC_ENG_ROW_BYTES, cptr);
++                                        st.cache_tags[cs] = vrid;
++                                        st.stats.n_cache_misses++;
++                                    }
++                                    std::memcpy(vdst_tok + col * NC_ENG_HEAD_DIM, cptr, NC_ENG_HEAD_DIM * sizeof(float));
++                                } else {
++                                    nc_dequant_q8_0_row(base_ptr + (uint64_t) vrid * (uint64_t) NC_ENG_ROW_BYTES, vdst_tok + col * NC_ENG_HEAD_DIM);
++                                    st.stats.n_cache_misses++;
++                                }
++                                n_rows++;
++                            }
++                        }
++                    }
 +                }
 +            }
 +        }
@@ -762,6 +802,9 @@ index de7b9fa..f1ee56d 100644
 +        for (int e = 0; e < NC_ENG_N_SLOTS; ++e) {
 +            if (slot_on[e] && rows[e]->buffer) {
 +                ggml_backend_tensor_set(rows[e], buf_rows[e].data(), 0, total_f * sizeof(float));
++            }
++            if (rows_val[e] && rows_val[e]->buffer) {
++                ggml_backend_tensor_set(rows_val[e], buf_rows_val[e].data(), 0, total_f * sizeof(float));
 +            }
 +        }
 +        if (keep->buffer) ggml_backend_tensor_set(keep, buf_keep.data(), 0, (size_t) nt * sizeof(float));
@@ -793,6 +836,7 @@ index de7b9fa..f1ee56d 100644
 +        if (keep->ne[2] != nt) return false;
 +        for (int e = 0; e < NC_ENG_N_SLOTS; ++e) {
 +            if (rows[e] && rows[e]->ne[1] != nt) return false;
++            if (rows_val[e] && rows_val[e]->ne[1] != nt) return false;
 +        }
 +        if (alpha0_vec && alpha0_vec->ne[2] != nt) return false;
 +        if (tau0_vec   && tau0_vec->ne[2]   != nt) return false;
@@ -801,12 +845,14 @@ index de7b9fa..f1ee56d 100644
 +
 +    const llama_vocab * nano_vocab = nullptr;
 +    uint64_t saved_gen = 0;
-+    ggml_tensor * rows[NC_ENG_N_SLOTS] = { nullptr, nullptr };
++    ggml_tensor * rows[NC_ENG_N_SLOTS]     = { nullptr, nullptr };
++    ggml_tensor * rows_val[NC_ENG_N_SLOTS] = { nullptr, nullptr }; // DOSE_MATCHED_SHAM value rows only
 +    ggml_tensor * keep       = nullptr; // F32 [1, 1, n_tokens] strictly {0.0f, 1.0f}
 +    ggml_tensor * alpha0_vec = nullptr; // F32 [1, 1, n_tokens] decoupled Slot-0 per-token alpha
 +    ggml_tensor * tau0_vec   = nullptr; // F32 [1, 1, n_tokens] decoupled Slot-0 per-token tau
 +    ggml_tensor * smask      = nullptr; // F32 [1, 3, 1] post-sigmoid per-stream mask
 +    std::vector<float> buf_rows[NC_ENG_N_SLOTS];
++    std::vector<float> buf_rows_val[NC_ENG_N_SLOTS];
 +    std::vector<float> zero_rows;
 +    std::vector<float> buf_keep;
 +    std::vector<float> buf_alpha0;
@@ -1082,8 +1128,11 @@ index de7b9fa..f1ee56d 100644
 +void llama_nemochonk_engram_set_mode(int32_t mode, uint64_t shuffle_seed) {
 +    nc_engram_state & st = nc_eng();
 +    std::lock_guard<std::mutex> lock(st.mu);
-+    st.mode = mode;
-+    st.shuffle_seed = shuffle_seed;
++    if (st.mode != mode || st.shuffle_seed != shuffle_seed) {
++        st.mode = mode;
++        st.shuffle_seed = shuffle_seed;
++        st.graph_gen++;
++    }
 +}
 +
 +void llama_nemochonk_engram_set_enabled(bool enabled) {
@@ -1175,8 +1224,22 @@ index de7b9fa..f1ee56d 100644
 +    ec.meta_json_path     = meta_path;
 +    ec.token_map_bin_path = tmap_path;
 +    ec.window_tokens      = std::getenv("NEMOSAND_WINDOW") ? std::atoi(std::getenv("NEMOSAND_WINDOW")) : 8;
-+    ec.mode               = 0;
-+    ec.shuffle_seed       = 0;
++    int32_t parsed_mode = LLAMA_NEMOCHONK_ENGRAM_TRUE_HASH;
++    if (const char * me = std::getenv("NEMOSAND_MODE")) {
++        if (std::strcmp(me, "1") == 0 || std::strcmp(me, "shuffled") == 0 || std::strcmp(me, "SHUFFLED_HASH") == 0) {
++            parsed_mode = LLAMA_NEMOCHONK_ENGRAM_SHUFFLED_HASH;
++        } else if (std::strcmp(me, "2") == 0 || std::strcmp(me, "dose_matched_sham") == 0 || std::strcmp(me, "DOSE_MATCHED_SHAM") == 0 || std::strcmp(me, "sham") == 0) {
++            parsed_mode = LLAMA_NEMOCHONK_ENGRAM_DOSE_MATCHED_SHAM;
++        } else {
++            parsed_mode = LLAMA_NEMOCHONK_ENGRAM_TRUE_HASH;
++        }
++    }
++    uint64_t parsed_seed = (parsed_mode != LLAMA_NEMOCHONK_ENGRAM_TRUE_HASH) ? 42ULL : 0ULL;
++    if (const char * se = std::getenv("NEMOSAND_SHUFFLE_SEED")) {
++        parsed_seed = (uint64_t) std::strtoull(se, nullptr, 10);
++    }
++    ec.mode               = parsed_mode;
++    ec.shuffle_seed       = parsed_seed;
 +    ec.use_mmap           = true;
 +    ec.w_kv_q8_0          = (std::getenv("NEMOSAND_WKV_Q8") && std::strcmp(std::getenv("NEMOSAND_WKV_Q8"), "1") == 0);
 +    if (llama_nemochonk_engram_init(&ec) != 0) {
@@ -1236,7 +1299,8 @@ index de7b9fa..f1ee56d 100644
 +        st.auto_attempted = true;
 +        st.graph_gen++;
 +        fprintf(stderr,
-+            "nemochonk_engram: auto-initialized NemoSand v0.2 (alpha=[%.2f,%.2f] tau=[%.3f,%.3f] smask=[%.1f,%.1f,%.1f] pf_only=%d 3phase=%d[think=%.2f/%.3f,ans=%.2f/%.3f] bridge=%d smooth=[%.3f,%.3f] cache=%d)\n",
++            "nemochonk_engram: auto-initialized NemoSand v0.2 (mode=%d seed=%llu alpha=[%.2f,%.2f] tau=[%.3f,%.3f] smask=[%.1f,%.1f,%.1f] pf_only=%d 3phase=%d[think=%.2f/%.3f,ans=%.2f/%.3f] bridge=%d smooth=[%.3f,%.3f] cache=%d)\n",
++            st.mode, (unsigned long long) st.shuffle_seed,
 +            st.alpha[0], st.alpha[1], st.gate_tau[0], st.gate_tau[1],
 +            st.stream_mask[0], st.stream_mask[1], st.stream_mask[2],
 +            st.prefill_only ? 1 : 0, st.phase_schedule_enabled ? 1 : 0,
@@ -1248,7 +1312,7 @@ index de7b9fa..f1ee56d 100644
  void llama_model_nemochonk::load_arch_hparams(llama_model_loader & ml) {
      ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS,  hparams.f_norm_rms_eps);
      ml.get_key(LLM_KV_ATTENTION_LAYERNORM_EPS,      hparams.f_norm_eps);
-@@ -249,7 +1488,133 @@ ggml_tensor * llama_model_nemochonk::graph::build_trunk(llm_graph_input_mem_hybr
+@@ -249,7 +1552,145 @@ ggml_tensor * llama_model_nemochonk::graph::build_trunk(llm_graph_input_mem_hybr
          streams = ggml_add(ctx0, build_lora_mm(mix, streams), build_lora_mm(w, u));
      };
  
@@ -1256,6 +1320,7 @@ index de7b9fa..f1ee56d 100644
 +    nc_engram_state & eng = nc_eng();
 +    bool slot_active[NC_ENG_N_SLOTS] = { false, false };
 +    bool phase_mode = false;
++    int32_t cur_mode = LLAMA_NEMOCHONK_ENGRAM_TRUE_HASH;
 +    uint64_t cur_gen = 0;
 +    bool use_engram = false;
 +    ggml_tensor * snap_w_kv[NC_ENG_N_SLOTS]   = { nullptr, nullptr };
@@ -1268,6 +1333,7 @@ index de7b9fa..f1ee56d 100644
 +        slot_active[0] = nc_slot_active_locked(eng, 0);
 +        slot_active[1] = nc_slot_active_locked(eng, 1);
 +        phase_mode     = eng.phase_schedule_enabled;
++        cur_mode       = eng.mode;
 +        cur_gen        = eng.graph_gen;
 +        use_engram     = eng.initialized && eng.enabled && eng.buf_w != nullptr && (slot_active[0] || slot_active[1]);
 +        for (int e = 0; e < NC_ENG_N_SLOTS; ++e) {
@@ -1278,7 +1344,8 @@ index de7b9fa..f1ee56d 100644
 +            snap_smooth[e] = eng.smooth_temp[e];
 +        }
 +    }
-+    ggml_tensor * inp_engram_rows[NC_ENG_N_SLOTS] = { nullptr, nullptr };
++    ggml_tensor * inp_engram_rows[NC_ENG_N_SLOTS]     = { nullptr, nullptr };
++    ggml_tensor * inp_engram_rows_val[NC_ENG_N_SLOTS] = { nullptr, nullptr };
 +    ggml_tensor * inp_engram_keep   = nullptr;
 +    ggml_tensor * inp_engram_alpha0 = nullptr;
 +    ggml_tensor * inp_engram_tau0   = nullptr;
@@ -1292,6 +1359,12 @@ index de7b9fa..f1ee56d 100644
 +            ggml_set_input(inp_engram_rows[e]);
 +            ggml_set_name(inp_engram_rows[e], ("nc_engram_rows-" + std::to_string(il_e)).c_str());
 +            einp->rows[e] = inp_engram_rows[e];
++            if (cur_mode == LLAMA_NEMOCHONK_ENGRAM_DOSE_MATCHED_SHAM) {
++                inp_engram_rows_val[e] = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, NC_ENG_ROW_DIM, n_tokens);
++                ggml_set_input(inp_engram_rows_val[e]);
++                ggml_set_name(inp_engram_rows_val[e], ("nc_engram_rows_val-" + std::to_string(il_e)).c_str());
++                einp->rows_val[e] = inp_engram_rows_val[e];
++            }
 +        }
 +        inp_engram_keep = ggml_new_tensor_3d(ctx0, GGML_TYPE_F32, 1, 1, n_tokens);
 +        ggml_set_input(inp_engram_keep);
@@ -1330,8 +1403,11 @@ index de7b9fa..f1ee56d 100644
 +
 +                ggml_tensor * key = ggml_cont(ctx0, ggml_view_3d(ctx0, kv, n_embd, n_stream, n_tokens,
 +                        ggml_row_size(kv->type, n_embd), kv->nb[1], 0));
-+                ggml_tensor * val = ggml_cont(ctx0, ggml_view_3d(ctx0, kv, n_embd, 1, n_tokens,
-+                        ggml_row_size(kv->type, n_embd), kv->nb[1], ggml_row_size(kv->type, n_stream * n_embd)));
++                ggml_tensor * kv_val = inp_engram_rows_val[e]
++                        ? ggml_mul_mat(ctx0, snap_w_kv[e], inp_engram_rows_val[e])
++                        : kv;
++                ggml_tensor * val = ggml_cont(ctx0, ggml_view_3d(ctx0, kv_val, n_embd, 1, n_tokens,
++                        ggml_row_size(kv_val->type, n_embd), kv_val->nb[1], ggml_row_size(kv_val->type, n_stream * n_embd)));
 +
 +                ggml_tensor * dot = ggml_mul(ctx0,
 +                        ggml_mul(ctx0,
