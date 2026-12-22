@@ -28,7 +28,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. WikiText-2 test chunks (~150-350 words each)
-    wt = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+    wt = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
     paras = [r["text"].strip() for r in wt if len(r["text"].strip()) >= 400 and not r["text"].strip().startswith("=")]
     rng.shuffle(paras)
     nll_rows = []

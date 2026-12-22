@@ -26,12 +26,12 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     # 1. Track 1 plain-text WikiText-2 test + PopQA (100) + MMLU-STEM (50)
-    wt_test = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+    wt_test = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
     wt_test_paras = [r["text"].strip() for r in wt_test if len(r["text"].strip()) >= 300 and not r["text"].strip().startswith("=")]
     (out / "wt2_test.txt").write_text("\n\n".join(wt_test_paras[:60]) + "\n", encoding="utf-8")
 
     # Article-disjoint encyclopedic factual split from wikitext-103-raw-v1 validation/test + wikitext-2-raw-v1 train
-    wt_train = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
+    wt_train = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="train")
     articles: list[list[str]] = []
     cur_art: list[str] = []
     for r in wt_train:
