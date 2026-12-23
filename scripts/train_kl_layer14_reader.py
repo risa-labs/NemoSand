@@ -91,7 +91,7 @@ def main() -> None:
     ap.add_argument("--anchor-train-jsonl", required=True)
     ap.add_argument("--anchor-eval-jsonl", required=True)
     ap.add_argument("--arm", choices=["l1_only", "l14_only", "l1_plus_l14", "trained_shuffled", "ffn_only"], required=True)
-    ap.add_argument("--reader-type", choices=["gated", "ungated_linear"], default="gated")
+    ap.add_argument("--reader-type", choices=["gated", "ungated_linear", "ffn_only"], default="gated")
     ap.add_argument("--steps", type=int, default=3000)
     ap.add_argument("--max-len", type=int, default=256)
     ap.add_argument("--lr", type=float, default=3e-4)
@@ -142,8 +142,9 @@ def main() -> None:
 
     readers = torch.nn.ModuleDict()
     reader_map: dict[int, torch.nn.Module] = {}
-    if args.arm == "ffn_only":
-        ref = GatedEngramReader(d_model=d_model, d_eng=d_eng, d_gate=256, d_mid=args.d_mid, tau=args.tau_final, init_bias=args.init_bias)
+    is_ffn_ctrl = (args.arm == "ffn_only" or args.reader_type == "ffn_only")
+    if is_ffn_ctrl:
+        ref = UngatedLinearEngramReader(d_model=d_model, d_eng=d_eng, rank=args.d_mid) if args.arm != "ffn_only" else GatedEngramReader(d_model=d_model, d_eng=d_eng, d_gate=256, d_mid=args.d_mid, tau=args.tau_final, init_bias=args.init_bias)
         target_p = sum(p.numel() for p in ref.parameters())
         del ref
         for li in slot_for_layer:
@@ -201,7 +202,7 @@ def main() -> None:
                 loss_start = max(0, min(len(ids) - 2, len(p_ids) - 1))
             r_main: dict[int, np.ndarray] = {}
             r_shuf: dict[int, np.ndarray] = {}
-            if args.arm != "ffn_only":
+            if not is_ffn_ctrl:
                 for li, sl in slot_for_layer.items():
                     r_main[li] = bridge.hash_sequence(ids, slot=sl, shuffled=train_shuf, shuffle_seed=args.seed)
                     if need_shuf_eval:
@@ -227,7 +228,7 @@ def main() -> None:
         x = torch.tensor([item["ids"]], dtype=torch.long, device=device)
         e_true: dict[int, torch.Tensor] = {}
         e_shuf: dict[int, torch.Tensor] = {}
-        if args.arm != "ffn_only":
+        if not is_ffn_ctrl:
             for li in slot_for_layer:
                 e_true[li] = fetch_slot_tensor(table, item["r_main"][li], device)
                 if need_shuf:
@@ -236,14 +237,19 @@ def main() -> None:
 
     ctx: dict = {"e_true": {}, "e_shuf": {}, "mode": "true", "tau": 0.0, "hard_deadzone": True, "gates": []}
     handles = build_reader_hooks(layers, reader_map, ctx)
-    opt = torch.optim.AdamW(readers.parameters(), lr=args.lr, weight_decay=0.01)
+    opt = torch.optim.AdamW(readers.parameters(), lr=args.lr, weight_decay=0.05)
 
     t_start = time.perf_counter()
     log_path = out_dir / "train_log.jsonl"
+    warmup_steps = min(100, max(1, args.steps // 10))
     with log_path.open("w", encoding="utf-8") as log_fh:
         for step in range(1, args.steps + 1):
             frac = step / max(1, args.steps)
-            lr_now = args.lr * 0.5 * (1.0 + math.cos(math.pi * frac))
+            if step <= warmup_steps:
+                lr_now = args.lr * (step / warmup_steps)
+            else:
+                c_frac = (step - warmup_steps) / max(1, args.steps - warmup_steps)
+                lr_now = args.lr * 0.5 * (1.0 + math.cos(math.pi * c_frac))
             for pg in opt.param_groups:
                 pg["lr"] = lr_now
             tau_now = min(args.tau_final, args.tau_final * (frac / 0.6))
@@ -407,7 +413,7 @@ def main() -> None:
             kl_tok += int(kl_t.numel())
         return kl_sum / max(1, kl_tok)
 
-    eval_modes = ["true"] if args.arm == "ffn_only" else (["true", "shuffled"] if args.reader_type == "ungated_linear" else ["true", "shuffled", "dose_matched_sham"])
+    eval_modes = ["true"] if is_ffn_ctrl else (["true", "shuffled"] if args.reader_type == "ungated_linear" else ["true", "shuffled", "dose_matched_sham"])
     wiki_res = {}
     tqa_res = {}
     popqa_res = {}
