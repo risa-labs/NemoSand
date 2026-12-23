@@ -1,0 +1,62 @@
+{
+  "hook_layer": 7,
+  "slot": 1,
+  "wall_s": 239.23,
+  "curves": [
+    {
+      "sparsity": 0.0,
+      "wiki_base": 2.00474,
+      "wiki_true": 1.98738,
+      "wiki_shuf": 1.9922,
+      "popqa_base": 4.42614,
+      "popqa_true": 4.59368,
+      "popqa_shuf": 4.56741,
+      "wiki_true_minus_base": -0.01736,
+      "wiki_true_minus_shuf": -0.00482
+    },
+    {
+      "sparsity": 0.1,
+      "wiki_base": 2.00693,
+      "wiki_true": 1.98973,
+      "wiki_shuf": 1.99455,
+      "popqa_base": 4.40776,
+      "popqa_true": 4.61792,
+      "popqa_shuf": 4.57616,
+      "wiki_true_minus_base": -0.0172,
+      "wiki_true_minus_shuf": -0.00482
+    },
+    {
+      "sparsity": 0.2,
+      "wiki_base": 2.02162,
+      "wiki_true": 2.0044,
+      "wiki_shuf": 2.00931,
+      "popqa_base": 4.47215,
+      "popqa_true": 4.64028,
+      "popqa_shuf": 4.57833,
+      "wiki_true_minus_base": -0.01722,
+      "wiki_true_minus_shuf": -0.00491
+    },
+    {
+      "sparsity": 0.3,
+      "wiki_base": 2.06781,
+      "wiki_true": 2.0494,
+      "wiki_shuf": 2.05474,
+      "popqa_base": 4.78788,
+      "popqa_true": 4.96465,
+      "popqa_shuf": 4.96721,
+      "wiki_true_minus_base": -0.01841,
+      "wiki_true_minus_shuf": -0.00534
+    },
+    {
+      "sparsity": 0.4,
+      "wiki_base": 2.15578,
+      "wiki_true": 2.13835,
+      "wiki_shuf": 2.14331,
+      "popqa_base": 5.1317,
+      "popqa_true": 5.34507,
+      "popqa_shuf": 5.2817,
+      "wiki_true_minus_base": -0.01743,
+      "wiki_true_minus_shuf": -0.00496
+    }
+  ]
+}

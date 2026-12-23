@@ -1,0 +1,23 @@
+{
+  "steps": 600,
+  "wall_s": 415.31,
+  "results": {
+    "base": {
+      "override_nll": 6.447677718495403,
+      "wiki_nll": 2.0047500412915467,
+      "anchor_kl": 0.0
+    },
+    "ds41_only": {
+      "override_nll": 6.3935892699362125,
+      "wiki_true_nll": 1.9873844657357282,
+      "wiki_shuf_nll": 1.9921596720495645,
+      "anchor_kl": 0.012433578704628538
+    },
+    "ds41_plus_overlay": {
+      "override_nll": 1.4404179512840203,
+      "wiki_true_nll": 1.9879305732784314,
+      "wiki_shuf_nll": 1.9927274807001085,
+      "anchor_kl": 0.012423088319294808
+    }
+  }
+}
