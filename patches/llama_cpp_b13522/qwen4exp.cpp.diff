@@ -1,0 +1,76 @@
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index f485d91..b738daf 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -2,6 +2,7 @@
+ #include "llama-impl.h"
+ #include "llama-memory-hybrid-idx.h"
+ #include "llama-memory-recurrent.h"
++#include "engram-sidecar-qwen4.h"
+ 
+ #include <algorithm>
+ #include <cinttypes>
+@@ -548,6 +549,43 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+     // make sure hc_init is in the same graph split as the first layer (-sm tensor)
+     ggml_build_forward_expand(gf, res_hc);
+ 
++    qwen4_engram::maybe_auto_init(n_embd);
++    auto & q4e = qwen4_engram::state();
++    bool q4e_on[qwen4_engram::Q4_ENG_N_SLOTS] = { false, false };
++    float q4e_alpha[qwen4_engram::Q4_ENG_N_SLOTS] = { 0.0f, 0.0f };
++    int32_t q4e_layer[qwen4_engram::Q4_ENG_N_SLOTS] = { 1, 9 };
++    ggml_tensor * q4e_wdown[qwen4_engram::Q4_ENG_N_SLOTS] = { nullptr, nullptr };
++    ggml_tensor * q4e_wup[qwen4_engram::Q4_ENG_N_SLOTS]   = { nullptr, nullptr };
++    uint64_t q4e_gen = 0;
++    {
++        std::lock_guard<std::mutex> lock(q4e.mu);
++        q4e_gen = q4e.graph_gen;
++        if (q4e.initialized && q4e.enabled && q4e.buf_w) {
++            for (int e = 0; e < qwen4_engram::Q4_ENG_N_SLOTS; ++e) {
++                q4e_on[e]    = (q4e.alpha[e] != 0.0f);
++                q4e_alpha[e] = q4e.alpha[e];
++                q4e_layer[e] = q4e.slot_layer[e];
++                q4e_wdown[e] = q4e.w_down[e];
++                q4e_wup[e]   = q4e.w_up[e];
++            }
++        }
++    }
++    ggml_tensor * q4e_rows[qwen4_engram::Q4_ENG_N_SLOTS] = { nullptr, nullptr };
++    ggml_tensor * q4e_keep = nullptr;
++    if (q4e_on[0] || q4e_on[1]) {
++        auto einp = std::make_unique<qwen4_engram::graph_input_t>(model.vocab, q4e_gen);
++        for (int e = 0; e < qwen4_engram::Q4_ENG_N_SLOTS; ++e) {
++            if (!q4e_on[e]) continue;
++            q4e_rows[e] = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, qwen4_engram::Q4_ENG_ROW_DIM, n_tokens);
++            ggml_set_input(q4e_rows[e]);
++            einp->rows[e] = q4e_rows[e];
++        }
++        q4e_keep = ggml_new_tensor_3d(ctx0, GGML_TYPE_F32, 1, 1, n_tokens);
++        ggml_set_input(q4e_keep);
++        einp->keep = q4e_keep;
++        res->add_input(std::move(einp));
++    }
++
+     for (int il = 0; il < n_layer; ++il) {
+         const bool tap_layer_inp = (size_t) il < cparams.embeddings_layer_inp.size() && cparams.embeddings_layer_inp[il];
+ 
+@@ -560,6 +598,19 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+         if (hparams.is_ple(il)) {
+             res_hc = build_ple(inp->get_recr(), ple_emb, res_hc, il);
+         }
++        if (q4e_keep) {
++            for (int e = 0; e < qwen4_engram::Q4_ENG_N_SLOTS; ++e) {
++                if (!q4e_rows[e] || il != q4e_layer[e]) continue;
++                ggml_tensor * e_n = ggml_norm(ctx0, q4e_rows[e], 1e-5f);
++                ggml_tensor * mid = ggml_mul_mat(ctx0, q4e_wdown[e], e_n);
++                ggml_tensor * v   = ggml_mul_mat(ctx0, q4e_wup[e], mid);
++                v = ggml_scale(ctx0, v, q4e_alpha[e]);
++                v = ggml_reshape_3d(ctx0, v, n_embd, 1, n_tokens);
++                v = ggml_mul(ctx0, v, q4e_keep);
++                res_hc = ggml_add(ctx0, res_hc, ggml_repeat_4d(ctx0, v, n_embd, hc, n_tokens, 1));
++                cb(res_hc, "qwen4_ds_engram_out", il);
++            }
++        }
+ 
+         hc_mix attn_mix = build_hc_mix(res_hc,
+                 model.layers[il].hc_attn_norm,
