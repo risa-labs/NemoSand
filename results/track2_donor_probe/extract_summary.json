@@ -1,0 +1,130 @@
+{
+  "out_dir": "/home/ces/nemosand/data/ds41_donor_weights",
+  "elapsed_s": 274.42,
+  "stats": {
+    "l1_w_k": {
+      "name": "l1_w_k",
+      "shape": [
+        4,
+        5120,
+        6144
+      ],
+      "rms": 0.004624,
+      "mean": -1e-06,
+      "min": -0.3125,
+      "max": 0.34375
+    },
+    "l1_w_v": {
+      "name": "l1_w_v",
+      "shape": [
+        5120,
+        6144
+      ],
+      "rms": 0.017902,
+      "mean": 1e-06,
+      "min": -0.140625,
+      "max": 0.117188
+    },
+    "l1_qk_weight": {
+      "name": "l1_qk_weight",
+      "shape": [
+        4,
+        5120
+      ],
+      "rms": 0.400209,
+      "mean": 0.007834,
+      "min": -0.376114,
+      "max": 43.066406
+    },
+    "l14_w_k": {
+      "name": "l14_w_k",
+      "shape": [
+        4,
+        5120,
+        6144
+      ],
+      "rms": 0.005273,
+      "mean": 2e-06,
+      "min": -0.8125,
+      "max": 0.9375
+    },
+    "l14_w_v": {
+      "name": "l14_w_v",
+      "shape": [
+        5120,
+        6144
+      ],
+      "rms": 0.019616,
+      "mean": -1e-06,
+      "min": -0.140625,
+      "max": 0.125
+    },
+    "l14_qk_weight": {
+      "name": "l14_qk_weight",
+      "shape": [
+        4,
+        5120
+      ],
+      "rms": 0.096929,
+      "mean": 0.010888,
+      "min": -0.227112,
+      "max": 9.668213
+    },
+    "ds41_embed": {
+      "name": "ds41_embed",
+      "shape": [
+        129280,
+        5120
+      ],
+      "rms": 0.118111,
+      "mean": 0.000421,
+      "min": -2.4375,
+      "max": 3.21875
+    },
+    "ds41_head": {
+      "name": "ds41_head",
+      "shape": [
+        129280,
+        5120
+      ],
+      "rms": 0.159703,
+      "mean": -0.000109,
+      "min": -1.28125,
+      "max": 1.34375
+    },
+    "ds41_norm": {
+      "name": "ds41_norm",
+      "shape": [
+        5120
+      ],
+      "rms": 0.262682,
+      "mean": 0.261784,
+      "min": -0.035156,
+      "max": 0.376953
+    }
+  },
+  "alignment": {
+    "n_shared": 107960,
+    "n_train": 97164,
+    "n_val": 10796,
+    "ridge_lam": 0.001,
+    "w_embed": 0.35,
+    "w_head": 0.65,
+    "lex_ret_e": {
+      "top1": 0.3618,
+      "top5": 0.8462
+    },
+    "lex_ret_o": {
+      "top1": 0.8677,
+      "top5": 0.9912
+    },
+    "embed_only_ret_e": {
+      "top1": 0.688,
+      "top5": 0.9771
+    },
+    "head_only_ret_o": {
+      "top1": 0.917,
+      "top5": 0.9956
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{"id": "popqa_1003806", "question": "What is the religion of Kingdom of Hanover?", "gold": ["Lutheranism", "Lutheran Church", "Lutherans"], "pred": "Lutheranism", "correct": true}
+{"id": "popqa_1669298", "question": "In what city was Moon Joo-won born?", "gold": ["South Korea", "Republic of Korea", "ROK"], "pred": "Seoul", "correct": false}
+{"id": "popqa_1495975", "question": "Who was the director of The Secret Call?", "gold": ["Stuart Walker", "Stuart Armstrong Walker"], "pred": "John F. Wheeler", "correct": false}
+{"id": "popqa_5939016", "question": "Who was the producer of The Lost Bridegroom?", "gold": ["Adolph Zukor", "Adolph Cukor"], "pred": "John L. Seale", "correct": false}
+{"id": "popqa_2542370", "question": "What is Nosrat Karimi's occupation?", "gold": ["actor", "actress", "actors"], "pred": "Actor", "correct": true}
+{"id": "popqa_5939255", "question": "Who was the director of The Loudwater Mystery?", "gold": ["Walter West", "Walter Alabaster West"], "pred": "John L. Balderston", "correct": false}
+{"id": "popqa_987807", "question": "Who was the producer of Shock Treatment?", "gold": ["Lou Adler", "Lester Louis Adler"], "pred": "Rick Rubin", "correct": false}
+{"id": "popqa_1588466", "question": "Who was the composer of Tales of the Tempest?", "gold": ["Motoi Sakuraba", "\u685c\u5ead\u7d71"], "pred": "John Williams", "correct": false}
+{"id": "popqa_246202", "question": "Who was the director of The Secret?", "gold": ["Robert Enrico"], "pred": "Rodney Charters", "correct": false}
+{"id": "popqa_5951099", "question": "Who was the screenwriter for The Rehearsal?", "gold": ["Jules Dassin", "Julius Dassin"], "pred": "David Mamet", "correct": false}
+{"id": "popqa_3659160", "question": "Who is the author of Cathy's Key?", "gold": ["Sean Stewart"], "pred": "Maggie O'Farrell", "correct": false}
+{"id": "popqa_812268", "question": "Who was the screenwriter for The Stag?", "gold": ["Peter McDonald"], "pred": "John D. Hancock", "correct": false}
+{"id": "popqa_4253032", "question": "What genre is Global?", "gold": ["trip hop", "Bristol sound", "trip-hop"], "pred": "Global", "correct": false}
+{"id": "popqa_2935403", "question": "What genre is The Unknown?", "gold": ["mystery film"], "pred": "Horror", "correct": false}
+{"id": "popqa_1440910", "question": "What is Ayumi Hamasaki's occupation?", "gold": ["actor", "actress", "actors"], "pred": "Singer", "correct": true}
+{"id": "popqa_2834636", "question": "Who is the father of Ibn Shihab al-Zuhri?", "gold": ["Muslim ibn Shihab"], "pred": "Muhammad ibn Muslim", "correct": false}
+{"id": "popqa_246817", "question": "Who was the producer of The Shooting?", "gold": ["Jack Nicholson", "John Joseph Nicholson", "Monte Hellman"], "pred": "John Huston", "correct": false}
+{"id": "popqa_3454738", "question": "In what city was Bastien Lecouffe-Deharme born?", "gold": ["Vannes", "Cit\u00e9 des V\u00e9n\u00e8tes", "Gwened"], "pred": "Paris", "correct": false}
+{"id": "popqa_6251694", "question": "In what country is \u0141odygowo, Pisz County?", "gold": ["Poland", "POL", "Republic of Poland"], "pred": "Poland", "correct": true}
+{"id": "popqa_6028537", "question": "Who was the producer of Trains of Winnipeg?", "gold": ["Christine Fellows", "Clive Holden", "Jason Tait"], "pred": "David Foster", "correct": false}
+{"id": "popqa_2191056", "question": "Who was the director of Barricade?", "gold": ["Timo Rose", "King Hannibal"], "pred": "John G. Avildsen", "correct": false}
+{"id": "popqa_1844051", "question": "What is the capital of Meta?", "gold": ["Villavicencio", "Villavo"], "pred": "No capital", "correct": false}
+{"id": "popqa_2438146", "question": "What genre is The Chase?", "gold": ["film noir"], "pred": "Reality", "correct": false}
+{"id": "popqa_5485881", "question": "Who was the screenwriter for Premi?", "gold": ["Rabi Kinagi", "Ravi Kinagi", "Rabi Kinnagi"], "pred": "Rajiv Menon", "correct": false}
+{"id": "popqa_129760", "question": "Who was the producer of Ant\u00e1rtida?", "gold": ["John Cale", "John Davies Cale", "00033982178 IPI"], "pred": "Gustavo Santaolalla", "correct": false}
+{"id": "popqa_3237207", "question": "Who was the screenwriter for After Hours?", "gold": ["Halsted Sullivan", "Warren Lieberstein", "Warren Keith Lieberstein"], "pred": "Michael McDowell", "correct": false}
+{"id": "popqa_614718", "question": "Who was the composer of Saturday Night?", "gold": ["Jeff Bhasker", "Billy Kraven", "U.G.L.Y."], "pred": "John Barry", "correct": false}
+{"id": "popqa_6270515", "question": "What genre is The Firm?", "gold": ["film adaptation", "based upon", "adapted for the screen"], "pred": "Thriller", "correct": false}
+{"id": "popqa_1638818", "question": "Who was the screenwriter for 1941?", "gold": ["Robert Zemeckis", "Robert L. Zemeckis", "Robert Lee Zemeckis"], "pred": "Billy Wilder", "correct": false}
+{"id": "popqa_2498126", "question": "Who is the father of Marguerite de Rothschild?", "gold": ["Mayer Carl von Rothschild"], "pred": "Jean-Pierre, Baron de Rothschild", "correct": false}
+{"id": "popqa_349950", "question": "What is the religion of Byzantine Empire?", "gold": ["Eastern Orthodox Church", "Eastern Church", "Orthodox Church"], "pred": "Eastern Orthodox Christianity", "correct": false}
+{"id": "popqa_1076870", "question": "In what city was Jean-Georges Lefranc de Pompignan born?", "gold": ["Montauban", "Rive-Civique"], "pred": "Paris", "correct": false}
+{"id": "popqa_3821202", "question": "Who was the screenwriter for Patterns of Force?", "gold": ["John Meredyth Lucas"], "pred": "David H. Brown", "correct": false}
+{"id": "popqa_2211042", "question": "Who was the screenwriter for Blue Jasmine?", "gold": ["Woody Allen", "Allan Stewart Konigsberg", "Allen Stewart Konigsberg"], "pred": "Noah Baumbach", "correct": false}
+{"id": "popqa_286398", "question": "What genre is Yasutaka Nakata?", "gold": ["Shibuya-kei", "Shibuya kei", "Shibuyakei"], "pred": "Manga", "correct": false}
+{"id": "popqa_428479", "question": "What genre is Fahrenheit?", "gold": ["interactive film", "movie game", "interactive movie"], "pred": "Science fiction", "correct": false}
+{"id": "popqa_1997153", "question": "Who was the screenwriter for The Passion of Anna?", "gold": ["Ingmar Bergman", "Ernst Ingmar Bergman"], "pred": "John Huston", "correct": false}
+{"id": "popqa_1248994", "question": "Who was the director of Into the Night?", "gold": ["John Landis"], "pred": "David Yates", "correct": false}
+{"id": "popqa_661853", "question": "Who was the director of Taxi at Midnight?", "gold": ["Harry Piel", "Heinrich Piel"], "pred": "John Carpenter", "correct": false}
+{"id": "popqa_57908", "question": "Who is the author of Carousel?", "gold": ["Oscar Hammerstein II", "Hammerstien", "Oscar Greely Clendenning Hammerstein II"], "pred": "Frank Martin", "correct": false}
+{"id": "popqa_2085702", "question": "Who was the producer of The King and I?", "gold": ["Charles Brackett", "Charles William Brackett"], "pred": "Lew Grade", "correct": false}
+{"id": "popqa_1624448", "question": "Who was the producer of Tarzan, the Ape Man?", "gold": ["Bo Derek"], "pred": "Walter Wanger", "correct": false}
+{"id": "popqa_6290227", "question": "Who was the screenwriter for Best Friends?", "gold": ["Barry Levinson"], "pred": "David W. Zucker", "correct": false}
+{"id": "popqa_4938592", "question": "Who was the composer of Alone?", "gold": ["Dmitri Shostakovich", "Shostakovich", "Shosty"], "pred": "John Williams", "correct": false}
+{"id": "popqa_2849410", "question": "Who is the author of Justice?", "gold": ["Alex Ross", "Nelson Alexander Ross", "Jim Krueger"], "pred": "John Rawls", "correct": false}
+{"id": "popqa_5913757", "question": "Who was the screenwriter for The Box?", "gold": ["Graham Roland", "Josh Singer"], "pred": "David Koepp", "correct": false}
+{"id": "popqa_1594053", "question": "What genre is One Water?", "gold": ["documentary film", "documentary movie", "doc"], "pred": "Mystery", "correct": false}
+{"id": "popqa_6415414", "question": "Who was the screenwriter for The River?", "gold": ["Jean Renoir"], "pred": "John Huston", "correct": false}
+{"id": "popqa_6163685", "question": "Who was the screenwriter for Wherever You Are?", "gold": ["Rob Margolies"], "pred": "David E. Kelley", "correct": false}
+{"id": "popqa_3806026", "question": "In what country is Crystal?", "gold": ["United States of America", "the United States of America", "America"], "pred": "United States", "correct": true}
+{"id": "popqa_997848", "question": "What genre is Counter-Strike?", "gold": ["tactical shooter", "first-person shooter", "fps"], "pred": "First-person shooter", "correct": true}
+{"id": "popqa_5359870", "question": "Who was the director of Our Time?", "gold": ["Peter Hyams"], "pred": "David Attenborough", "correct": false}
+{"id": "popqa_2657379", "question": "What is Stevie Cameron's occupation?", "gold": ["journalist", "journo", "journalists"], "pred": "Actor", "correct": false}
+{"id": "popqa_1125840", "question": "In what country is Crow Harbour, New Brunswick?", "gold": ["Canada", "Dominion of Canada", "British North America"], "pred": "Canada", "correct": true}
+{"id": "popqa_3847580", "question": "Who was the composer of Ruslan and Lyudmila?", "gold": ["Mikhail Glinka", "Mikhail Ivanovich Glinka", "Michael Glinka"], "pred": "Glinka", "correct": true}
+{"id": "popqa_1710478", "question": "Who was the producer of The Graduate?", "gold": ["Lawrence Turman"], "pred": "Robert Wise", "correct": false}
+{"id": "popqa_3530151", "question": "What is the religion of Bilal ibn Ribah?", "gold": ["Islam", "Islamic religion", "Mohammedanism"], "pred": "Islam", "correct": true}
+{"id": "popqa_5097595", "question": "Who was the composer of Journey?", "gold": ["Austin Wintory"], "pred": "John Williams", "correct": false}
+{"id": "popqa_1332312", "question": "Who was the screenwriter for The City?", "gold": ["Clyde Fitch", "William Clyde Fitch"], "pred": "John Huston", "correct": false}
+{"id": "popqa_1535067", "question": "Who was the director of Poison?", "gold": ["Todd Haynes"], "pred": "Renny Harlin", "correct": false}
+{"id": "popqa_2055648", "question": "Who was the screenwriter for Moon?", "gold": ["Duncan Jones", "Duncan Zowie Haywood Jones"], "pred": "David Twohy", "correct": false}
+{"id": "popqa_1424943", "question": "Who was the screenwriter for Help Wanted?", "gold": ["Elmer Blaney Harris", "Elmer Harris", "Elmer B. Harris"], "pred": "David Heyman", "correct": false}
+{"id": "popqa_5563707", "question": "Who was the producer of Revelations?", "gold": ["Tony Gayton"], "pred": "David Foster", "correct": false}
+{"id": "popqa_5930976", "question": "Who is the author of The Hand That First Held Mine?", "gold": ["Maggie O'Farrell"], "pred": "John Steinbeck", "correct": false}
+{"id": "popqa_610140", "question": "Who was the director of The Quiet?", "gold": ["Jamie Babbit", "Jamie Merill Babbit"], "pred": "David Gordon Green", "correct": false}
+{"id": "popqa_2675429", "question": "Who was the producer of The Task?", "gold": ["Courtney Solomon"], "pred": "David Puttnam", "correct": false}
+{"id": "popqa_2566059", "question": "What is Agneta Bolme B\u00f6rjefors's occupation?", "gold": ["journalist", "journo", "journalists"], "pred": "Politician", "correct": false}
+{"id": "popqa_3372581", "question": "What genre is Paris Hilton?", "gold": ["pop music", "pop", "Pop"], "pred": "Reality", "correct": false}
+{"id": "popqa_2700441", "question": "Who was the screenwriter for Victory?", "gold": ["Mark Peploe"], "pred": "Sidney Sheldon", "correct": false}
+{"id": "popqa_5025079", "question": "Who was the director of Love Letter?", "gold": ["Tatsumi Kumashiro"], "pred": "Yasuharu Tsuchiya", "correct": false}
+{"id": "popqa_2468805", "question": "Who was the screenwriter for Sons of Satan?", "gold": ["Duccio Tessari"], "pred": "Robert A. Emmett", "correct": false}
+{"id": "popqa_4548221", "question": "What is New York City the capital of?", "gold": ["United States of America", "the United States of America", "America"], "pred": "New York City is not the capital of any country or state. It is the", "correct": false}
+{"id": "popqa_308234", "question": "Who was the producer of Good Vibrations?", "gold": ["David Holmes", "Andrew Eaton", "Andrew Campbell Eaton"], "pred": "Brian Wilson", "correct": false}
+{"id": "popqa_2965151", "question": "What color is Pan-Slavic colors?", "gold": ["red", "red color"], "pred": "Red", "correct": true}
+{"id": "popqa_241673", "question": "Who was the screenwriter for The Arrangement?", "gold": ["Elia Kazan", "Elias Kazantzoglou"], "pred": "David Mamet", "correct": false}
+{"id": "popqa_2647767", "question": "Who was the screenwriter for Elaan of Troyius?", "gold": ["John Meredyth Lucas"], "pred": "E. Mason Hedges", "correct": false}
+{"id": "popqa_603395", "question": "Who was the screenwriter for Virus?", "gold": ["Kinji Fukasaku", "Sakyo Komatsu"], "pred": "David Koepp", "correct": false}
+{"id": "popqa_317595", "question": "Who was the screenwriter for Neighbors?", "gold": ["Larry Gelbart", "Larry Simon Gelbart"], "pred": "Nickolas J. Folanda", "correct": false}
+{"id": "popqa_5341868", "question": "Who was the producer of Ondu Kshanadalli?", "gold": ["Jai Jagadish"], "pred": "S. P. Muthuraman", "correct": false}
+{"id": "popqa_5843853", "question": "Who was the screenwriter for Style?", "gold": ["Raghava Lawrence", "Lawrence"], "pred": "David Mamet", "correct": false}
+{"id": "popqa_184002", "question": "Who was the screenwriter for Year One?", "gold": ["Harold Ramis", "Harold Allen Ramis"], "pred": "David Heyman", "correct": false}
+{"id": "popqa_3064840", "question": "What sport does Steve Coppell play?", "gold": ["association football", "football", "soccer"], "pred": "Football", "correct": true}
+{"id": "popqa_5919977", "question": "Who was the director of The Cycle?", "gold": ["Dariush Mehrjui"], "pred": "David Lynch", "correct": false}
+{"id": "popqa_1632873", "question": "What genre is Mario Kart: Super Circuit?", "gold": ["racing video game", "racing game", "racing video games"], "pred": "Racing", "correct": true}
+{"id": "popqa_1813983", "question": "Who was the producer of Family Law?", "gold": ["Diego Dubcovsky"], "pred": "David Puttnam", "correct": false}
+{"id": "popqa_5917941", "question": "Who was the screenwriter for The Collection?", "gold": ["Matt Hubbard"], "pred": "David Koepp", "correct": false}
+{"id": "popqa_1429738", "question": "Who was the producer of Love?", "gold": ["Angels & Airwaves"], "pred": "David Foster", "correct": false}
+{"id": "popqa_6316486", "question": "What genre is Super Mario World?", "gold": ["platform game", "platformer", "Platform video games"], "pred": "Platform", "correct": true}
+{"id": "popqa_263646", "question": "What is the religion of Thomas Jefferson?", "gold": ["deism", "Deism"], "pred": "Deism", "correct": true}
+{"id": "popqa_2442029", "question": "Who was the director of La spiaggia?", "gold": ["Alberto Lattuada"], "pred": "Gianfranco Rosi", "correct": false}
+{"id": "popqa_5263443", "question": "In what city was Nay Myo Thant born?", "gold": ["Pakokku"], "pred": "Yangon", "correct": false}
+{"id": "popqa_325434", "question": "What genre is Teacher's Pet?", "gold": ["musical film", "musical movie"], "pred": "Comedy", "correct": false}
+{"id": "popqa_3195220", "question": "What genre is A Brokedown Melody?", "gold": ["documentary film", "documentary movie", "doc"], "pred": "Drama", "correct": false}
+{"id": "popqa_6267324", "question": "What is the capital of Confederate States of America?", "gold": ["Montgomery", "Montgomery, Alabama", "Montgomery, AL"], "pred": "Richmond", "correct": true}
+{"id": "popqa_1480898", "question": "Who was the composer of I Bet?", "gold": ["Ciara", "Ciara Princess Harris", "Ciara Princess Wilson"], "pred": "John Williams", "correct": false}
+{"id": "popqa_5952754", "question": "Who was the screenwriter for The Rubber Gun?", "gold": ["Stephen Lack"], "pred": "John Huston", "correct": false}
+{"id": "popqa_1176455", "question": "Who was the director of The Idea?", "gold": ["Berthold Bartosch"], "pred": "Ridley Scott", "correct": false}
+{"id": "popqa_6557934", "question": "In what country is Majdanpek?", "gold": ["Serbia", "\ud83c\uddf7\ud83c\uddf8", "Republic of Serbia"], "pred": "Serbia", "correct": true}
+{"id": "popqa_2251381", "question": "What is Claire Adams's occupation?", "gold": ["actor", "actress", "actors"], "pred": "Actress", "correct": true}
+{"id": "popqa_3589591", "question": "Who was the producer of Alive?", "gold": ["G-Dragon", "G-Dragon tu patron"], "pred": "Rick Rubin", "correct": false}
+{"id": "popqa_5808398", "question": "Who was the producer of They?", "gold": ["Ted Field", "Frederick Woodruff Field"], "pred": "David Lynch", "correct": false}
+{"id": "popqa_3809459", "question": "What genre is Currency?", "gold": ["crime film", "crime movie"], "pred": "Horror", "correct": false}
+{"id": "popqa_2065050", "question": "Who was the screenwriter for Death?", "gold": ["Matt Stone", "Matthew Richard Stone", "Trey Parker"], "pred": "David Koepp", "correct": false}
+{"id": "popqa_1353558", "question": "Who was the composer of Yahudi Ki Ladki?", "gold": ["Pankaj Mullick", "Pankaj Kumar Mullick"], "pred": "Rajesh Roshan", "correct": false}
+{"id": "popqa_4077394", "question": "Who was the composer of Everyone?", "gold": ["Van Morrison", "George Morrison", "George Ivan Morrison"], "pred": "John Lennon", "correct": false}
+{"id": "popqa_239095", "question": "Who is the author of Hair?", "gold": ["Galt MacDermot", "Arthur Terence Galt MacDermot", "Gerome Ragni"], "pred": "J.K. Rowling", "correct": false}
+{"id": "popqa_549820", "question": "Who was the producer of The Holy Girl?", "gold": ["Lita Stantic"], "pred": "David Foster", "correct": false}
+{"id": "popqa_1609440", "question": "Who was the screenwriter for Cargo?", "gold": ["Paul Laverty"], "pred": "David Twohy", "correct": false}
+{"id": "popqa_1847624", "question": "Who is the author of Protector?", "gold": ["Larry Niven", "Laurence van Cott Niven"], "pred": "John Grisham", "correct": false}
+{"id": "popqa_740104", "question": "Who was the director of Great?", "gold": ["Bob Godfrey", "Roland Frederick Godfrey", "Roland Godfrey"], "pred": "David Gordon Green", "correct": false}
+{"id": "popqa_520438", "question": "What genre is Everclear?", "gold": ["alternative rock", "alternative music", "alt-rock"], "pred": "Rock", "correct": true}
+{"id": "popqa_1998694", "question": "What genre is Pepper Dennis?", "gold": ["comedy-drama", "dramedy", "comedic drama"], "pred": "Comedy", "correct": true}
+{"id": "popqa_1746952", "question": "Who was the director of The Island?", "gold": ["Michael Bay", "Michael Benjamin Bay"], "pred": "Ridley Scott", "correct": false}
+{"id": "popqa_6245759", "question": "What genre is Zones?", "gold": ["young adult literature", "juvenile fiction", "YA"], "pred": "Action", "correct": false}
+{"id": "popqa_790430", "question": "In what city was Hans-J\u00f6rg Voigt born?", "gold": ["Dresden", "Elbflorenz", "Drezda"], "pred": "Hannover", "correct": false}
+{"id": "popqa_4687974", "question": "In what country is Jod\u0142\u00f3wka gas field?", "gold": ["Poland", "POL", "Republic of Poland"], "pred": "Poland", "correct": true}
+{"id": "popqa_4519682", "question": "Who was the composer of Fat Girl?", "gold": ["Pierluigi Balducci"], "pred": "Gustav Mahler", "correct": false}
+{"id": "popqa_5230489", "question": "Who is the author of Murphy's Law?", "gold": ["Colin Bateman", "Bateman"], "pred": "Sir Arthur Murray", "correct": false}
+{"id": "popqa_3174085", "question": "Who is the father of George II of Brieg?", "gold": ["Frederick II of Legnica", "Great of Legnica", "Frederick II, Duke of Legnica"], "pred": "W\u0142adys\u0142aw II of Brieg", "correct": false}
+{"id": "popqa_6515626", "question": "Who is the mother of Elizabeth II?", "gold": ["Queen Elizabeth The Queen Mother", "Elizabeth Bowes-Lyon", "The Queen Mother"], "pred": "Queen Elizabeth The Queen Mother", "correct": true}
+{"id": "popqa_2485557", "question": "Who was the director of Common Ground?", "gold": ["Donna Deitch"], "pred": "David Attenborough", "correct": false}
+{"id": "popqa_1969552", "question": "Who was the screenwriter for Welcome to the Dollhouse?", "gold": ["Todd Solondz"], "pred": "David E. Kelley", "correct": false}
+{"id": "popqa_313280", "question": "Who was the director of The Organizer?", "gold": ["Mario Monicelli"], "pred": "David Gordon Green", "correct": false}
+{"id": "popqa_634588", "question": "Who was the director of Trash?", "gold": ["Stephen Daldry", "Stephen David Daldry"], "pred": "Gus Van Sant", "correct": false}
+{"id": "popqa_3373198", "question": "In what country is Breitenfelde?", "gold": ["Germany", "FRG", "BRD"], "pred": "Germany", "correct": true}
+{"id": "popqa_5949268", "question": "Who is the author of The Prodigal Son?", "gold": ["Peter Wessel Zapffe"], "pred": "John Bunyan", "correct": false}
+{"id": "popqa_108711", "question": "Who was the producer of North?", "gold": ["Rob Reiner"], "pred": "David Foster", "correct": false}
+{"id": "popqa_1582609", "question": "Who was the screenwriter for From the Terrace?", "gold": ["Ernest Lehman", "Ernest Paul Lehman", "John O'Hara"], "pred": "John Huston", "correct": false}
+{"id": "popqa_1474580", "question": "What genre is My Husband?", "gold": ["comedy film", "comedy movie"], "pred": "Drama", "correct": false}
+{"id": "popqa_5605841", "question": "What is the religion of Robert Milman?", "gold": ["Anglicanism", "Anglicanism, Anglican Church"], "pred": "Anglican", "correct": true}
+{"id": "popqa_2985891", "question": "Who was the producer of The Arena?", "gold": ["Roger Corman", "Roger William Corman"], "pred": "David Foster", "correct": false}
+{"id": "popqa_6506411", "question": "Who is the father of Alfred Jefferis Turner?", "gold": ["Frederick Storrs Turner"], "pred": "Alfred Jefferis Turner", "correct": false}
+{"id": "popqa_5175831", "question": "What is the capital of Solomon Islands?", "gold": ["Honiara"], "pred": "Honiara", "correct": true}
+{"id": "popqa_2455012", "question": "Who was the screenwriter for Two Mothers?", "gold": ["Anne Fontaine", "Anne Fontaine Sibertin-Blanc", "Doris Lessing"], "pred": "John Huston", "correct": false}
+{"id": "popqa_6556291", "question": "Who was the director of Takedown?", "gold": ["Joe Chappelle"], "pred": "David Ayer", "correct": false}
+{"id": "popqa_4414043", "question": "Who was the producer of Bark?", "gold": ["Jefferson Airplane", "The Jefferson Airplane"], "pred": "David Foster", "correct": false}
+{"id": "popqa_756915", "question": "What is the capital of Nebraska?", "gold": ["Lincoln", "Lincoln, Nebraska"], "pred": "Lincoln", "correct": true}
+{"id": "popqa_4487899", "question": "Who is the author of Hollywood Arms?", "gold": ["Carol Burnett", "Carol Creighton Burnett"], "pred": "John D. MacDonald", "correct": false}
+{"id": "popqa_820879", "question": "In what country is Floral?", "gold": ["United States of America", "the United States of America", "America"], "pred": "United States", "correct": true}
+{"id": "popqa_6458710", "question": "Who was the producer of Vincent?", "gold": ["Rick Heinrichs", "Richard Heinrichs"], "pred": "David Lynch", "correct": false}
+{"id": "popqa_6312444", "question": "Who was the screenwriter for The General?", "gold": ["Buster Keaton", "Joseph Frank Keaton", "Joseph F. Keaton"], "pred": "Buddy Rogers", "correct": false}
+{"id": "popqa_1484274", "question": "What is Jean-Marie-Victor Viel's occupation?", "gold": ["architect"], "pred": "Architect", "correct": true}
+{"id": "popqa_1182572", "question": "Who is the father of Donor?", "gold": ["Challedon"], "pred": "Donor", "correct": false}
+{"id": "popqa_2901881", "question": "What is Pietro Marcenaro's occupation?", "gold": ["politician", "political leader", "political figure"], "pred": "Actor", "correct": false}
+{"id": "popqa_2603584", "question": "Who was the composer of Minnale?", "gold": ["Harris Jayaraj"], "pred": "Ilaiyaraaja", "correct": false}
+{"id": "popqa_3675806", "question": "Who was the director of Chairman George?", "gold": ["Daniel Cross", "Mila Aung-Thwin"], "pred": "Michael Apted", "correct": false}
+{"id": "popqa_681383", "question": "Who was the screenwriter for Ida?", "gold": ["Rebecca Lenkiewicz"], "pred": "Michael Haneke", "correct": false}
+{"id": "popqa_1761996", "question": "Who was the producer of 2?", "gold": ["Netsky", "Boris Daenen"], "pred": "Michael Jackson", "correct": false}
+{"id": "popqa_6310719", "question": "Who was the composer of Bibbidi-Bobbidi-Boo?", "gold": ["Al Hoffman", "Jerry Livingston", "Jerry Levinson"], "pred": "Walt Disney", "correct": false}
+{"id": "popqa_672890", "question": "Who is the author of Capital?", "gold": ["John Lanchester", "John Henry Lanchester"], "pred": "Karl Marx", "correct": false}
+{"id": "popqa_6291315", "question": "What is the capital of Nepal?", "gold": ["Kathmandu", "Kathmandu Metropolitan City", "Kathmandu Valley"], "pred": "Kathmandu", "correct": true}
+{"id": "popqa_214959", "question": "Who was the producer of The Grey?", "gold": ["Joe Carnahan", "Joseph Aaron \"Joe\" Carnahan", "Joseph Aaron Carnahan"], "pred": "David Parfitt", "correct": false}
+{"id": "popqa_4834872", "question": "In what country is Kelowna Chiefs?", "gold": ["Canada", "Dominion of Canada", "British North America"], "pred": "Canada", "correct": true}
+{"id": "popqa_3194791", "question": "Who was the director of A?", "gold": ["Jan Lenica"], "pred": "Michael Bay", "correct": false}
+{"id": "popqa_5308029", "question": "In what country is North Lake?", "gold": ["Canada", "Dominion of Canada", "British North America"], "pred": "Canada", "correct": true}
+{"id": "popqa_1630174", "question": "Who was the producer of Hugo?", "gold": ["Johnny Depp", "John Christopher \"Johnny\" Depp II", "John Christopher Depp II"], "pred": "Martin Scorsese", "correct": true}
+{"id": "popqa_1821480", "question": "Who is the author of Wanted?", "gold": ["Matsuri Hino"], "pred": "Michael Crichton", "correct": false}
+{"id": "popqa_1756285", "question": "Who was the producer of Cops and Robbers?", "gold": ["Dino De Laurentiis", "Agostino De Laurentiis", "Carlo Ponti"], "pred": "George Pal", "correct": false}
+{"id": "popqa_5463140", "question": "What is Hermann Ahlwardt's occupation?", "gold": ["journalist", "journo", "journalists"], "pred": "Architect", "correct": false}
+{"id": "popqa_2647061", "question": "Who was the director of The Return of the Archons?", "gold": ["Joseph Pevney"], "pred": "John Carpenter", "correct": false}
+{"id": "popqa_2148318", "question": "Who was the screenwriter for A Perfect Murder?", "gold": ["Frederick Knott", "Frederick Major Paull Knott"], "pred": "James R. Webb", "correct": false}
+{"id": "popqa_2025544", "question": "What sport does Francis play?", "gold": ["association football", "football", "soccer"], "pred": "Football", "correct": true}
+{"id": "popqa_3677626", "question": "What genre is Chambers?", "gold": ["sitcom", "situational comedy", "situation comedy"], "pred": "Comedy", "correct": true}
+{"id": "popqa_4543053", "question": "What genre is If I Ever?", "gold": ["synth-pop", "synthesizer pop", "techno-pop"], "pred": "Drama", "correct": false}
+{"id": "popqa_6159788", "question": "Who was the screenwriter for Underworld?", "gold": ["Clive Barker"], "pred": "Shay Hatten", "correct": false}
+{"id": "popqa_3128409", "question": "In what city was Ingvild Bryn born?", "gold": ["Voss"], "pred": "Oslo", "correct": false}
+{"id": "popqa_2440392", "question": "Who was the screenwriter for End of the World?", "gold": ["Abel Gance"], "pred": "John Sayles", "correct": false}
+{"id": "popqa_5561070", "question": "Who was the producer of Reporter?", "gold": ["Ben Affleck", "Benjami G\u00e9za Affleck", "Benjamin G\u00e9za Affleck-Boldt"], "pred": "David Puttnam", "correct": false}
+{"id": "popqa_25674", "question": "What is the capital of Mauritania?", "gold": ["Nouakchott", "Nouakchott, Mauritania", "Naw\u0101ksh\u016b\u1e6d"], "pred": "Nouakchott", "correct": true}
+{"id": "popqa_3096510", "question": "What genre is Silly?", "gold": ["rock music", "rock and roll", "rock"], "pred": "Comedy", "correct": false}
+{"id": "popqa_6526943", "question": "Who was the director of The Touch?", "gold": ["Ingmar Bergman", "Ernst Ingmar Bergman"], "pred": "Robert Siodmak", "correct": false}
+{"id": "popqa_698369", "question": "Who was the producer of Jab We Met?", "gold": ["Dhillin Mehta", "Dhilin Mehta"], "pred": "Brendan O'Carroll", "correct": false}
+{"id": "popqa_5371008", "question": "In what city was Nikolai Kinski born?", "gold": ["Paris", "City of Light", "Paris, France"], "pred": "Moscow", "correct": false}
+{"id": "popqa_1037481", "question": "Who was the screenwriter for Sunshine State?", "gold": ["John Sayles", "John Thomas Sayles"], "pred": "Gore Verbinski", "correct": false}
+{"id": "popqa_6272276", "question": "What is the religion of Bernard Yago?", "gold": ["Catholic Church", "Roman Catholic Church", "Church"], "pred": "Catholic", "correct": true}
+{"id": "popqa_2592552", "question": "Who is the father of Ragnall mac Gofraid?", "gold": ["Gofraid mac Arailt"], "pred": "Gofraid", "correct": true}
+{"id": "popqa_51926", "question": "What genre is Trilogy?", "gold": ["trance", "trance music", "Trance"], "pred": "Science fiction", "correct": false}
+{"id": "popqa_3924499", "question": "Who was the screenwriter for Holiday?", "gold": ["Sidney Buchman", "Sidney R. Buchman", "Sidney Robert Buchman"], "pred": "Harold Ramis", "correct": false}
+{"id": "popqa_3200112", "question": "Who was the screenwriter for A Short Story About Love?", "gold": ["Graham Roland"], "pred": "John Huston", "correct": false}
+{"id": "popqa_265887", "question": "In what country is Deh Rahwod District?", "gold": ["Afghanistan", "af", "\ud83c\udde6\ud83c\uddeb"], "pred": "Iran", "correct": false}
+{"id": "popqa_2069076", "question": "Who is the father of Melora Hardin?", "gold": ["Jerry Hardin"], "pred": "John Hardin", "correct": false}
+{"id": "popqa_402223", "question": "Who was the screenwriter for A Man and His Dog?", "gold": ["Francis Huster"], "pred": "William Goldman", "correct": false}
+{"id": "popqa_5930681", "question": "Who was the director of The Guard?", "gold": ["Hakim Rawther"], "pred": "Paddy Considine", "correct": false}
+{"id": "popqa_4613656", "question": "What genre is T\u00e9l\u00e9phone?", "gold": ["rock music", "rock and roll", "rock"], "pred": "Rock", "correct": true}
+{"id": "popqa_5660510", "question": "Who is the author of Hoboken-Verzeichnis?", "gold": ["Anthony van Hoboken"], "pred": "Hugo Riemann", "correct": false}
+{"id": "popqa_4521929", "question": "In what country is El Monte?", "gold": ["United States of America", "the United States of America", "America"], "pred": "United States", "correct": true}
+{"id": "popqa_2513204", "question": "Who was the director of Day Off?", "gold": ["Pascal Thomas"], "pred": "Johan Renck", "correct": false}
+{"id": "popqa_2561072", "question": "Who was the screenwriter for Patrick?", "gold": ["Everett De Roche"], "pred": "David Mamet", "correct": false}
+{"id": "popqa_2139826", "question": "Who was the producer of Disney's The Kid?", "gold": ["Jon Turteltaub", "Jonathan Charles \"Jon\" Turteltaub", "Jonathan Charles Turteltaub"], "pred": "Walt Disney", "correct": false}
+{"id": "popqa_3550345", "question": "In what country is Borys\u0142awice?", "gold": ["Poland", "POL", "Republic of Poland"], "pred": "Poland", "correct": true}
+{"id": "popqa_28673", "question": "What is the religion of California Lutheran University?", "gold": ["Evangelical Lutheran Church in America", "ELCA"], "pred": "Roman Catholic", "correct": false}
+{"id": "popqa_2163529", "question": "Who is the father of Gaston of Foix, Prince of Viana?", "gold": ["Gaston IV of Foix", "Gaston IV de Foix"], "pred": "James II of Aragon", "correct": false}
+{"id": "popqa_1330642", "question": "Who was the screenwriter for Paid?", "gold": ["Lucien Hubbard", "Charles MacArthur", "Charles Gordon MacArthur"], "pred": "David Mamet", "correct": false}
+{"id": "popqa_3024339", "question": "What genre is Mars?", "gold": ["science fiction film", "sci-fi film", "science fiction movie"], "pred": "Science fiction", "correct": true}
+{"id": "popqa_781888", "question": "What sport does Mehmet G\u00fcrkan \u00d6zt\u00fcrk play?", "gold": ["association football", "football", "soccer"], "pred": "Football", "correct": true}
+{"id": "popqa_4200166", "question": "What genre is Gene?", "gold": ["thriller", "suspense", "thriller television program"], "pred": "Comedy", "correct": false}
+{"id": "popqa_5781178", "question": "Who was the composer of So Rare?", "gold": ["Jerry Herst", "Jerome Philip Herst"], "pred": "John Williams", "correct": false}
+{"id": "popqa_2658183", "question": "In what country is Cambridge?", "gold": ["United Kingdom", "\ud83c\uddec\ud83c\udde7", "UK"], "pred": "United Kingdom", "correct": true}
+{"id": "popqa_5183056", "question": "What is the capital of Duchy of Amalfi?", "gold": ["Amalfi"], "pred": "Amalfi", "correct": true}
+{"id": "popqa_1476158", "question": "Who was the composer of Memory?", "gold": ["Andrew Lloyd Webber", "Baron Lloyd-Webber", "Sir Andrew Lloyd Webber"], "pred": "Johann Sebastian Bach", "correct": false}

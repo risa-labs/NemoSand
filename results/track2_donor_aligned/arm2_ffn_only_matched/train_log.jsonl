@@ -1,0 +1,26 @@
+{"step": 1, "ce": 2.43936, "kl": 7e-06, "mean_g": 0.0, "tau": 0.0, "vram_gb": 16.62, "elapsed_s": 3.29}
+{"step": 100, "ce": 2.04417, "kl": 0.006752, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 201.02}
+{"step": 200, "ce": 2.44907, "kl": 0.016621, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 390.61}
+{"step": 300, "ce": 2.30606, "kl": 0.016258, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 574.4}
+{"step": 400, "ce": 2.08476, "kl": 0.016624, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 757.2}
+{"step": 500, "ce": 2.16706, "kl": 0.010489, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 939.07, "val_base": 2.30023, "val_true": 2.2366, "val_sham": null, "val_t_minus_s": null, "val_kl": 0.01711}
+{"step": 600, "ce": 1.826, "kl": 0.010342, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 1144.65}
+{"step": 700, "ce": 2.33825, "kl": 0.019213, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 1323.51}
+{"step": 800, "ce": 1.96557, "kl": 0.037634, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 1503.94}
+{"step": 900, "ce": 2.20335, "kl": 0.017191, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 1683.57}
+{"step": 1000, "ce": 2.14673, "kl": 0.020064, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 1862.04, "val_base": 2.30025, "val_true": 2.23874, "val_sham": null, "val_t_minus_s": null, "val_kl": 0.01247}
+{"step": 1100, "ce": 2.17379, "kl": 0.009934, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 2057.26}
+{"step": 1200, "ce": 2.15775, "kl": 0.005811, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 2236.04}
+{"step": 1300, "ce": 2.09188, "kl": 0.061867, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 2415.49}
+{"step": 1400, "ce": 2.11215, "kl": 0.009425, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 2593.6}
+{"step": 1500, "ce": 2.15783, "kl": 0.009064, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 2771.77, "val_base": 2.30022, "val_true": 2.23302, "val_sham": null, "val_t_minus_s": null, "val_kl": 0.00775}
+{"step": 1600, "ce": 2.15253, "kl": 0.007337, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 2966.85}
+{"step": 1700, "ce": 2.35494, "kl": 0.003324, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 3146.07}
+{"step": 1800, "ce": 2.06561, "kl": 0.005622, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 3324.62}
+{"step": 1900, "ce": 2.09573, "kl": 0.00797, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 3503.5}
+{"step": 2000, "ce": 2.15468, "kl": 0.002149, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 3681.47, "val_base": 2.30027, "val_true": 2.23275, "val_sham": null, "val_t_minus_s": null, "val_kl": 0.00451}
+{"step": 2100, "ce": 2.16737, "kl": 0.006987, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 3875.88}
+{"step": 2200, "ce": 2.06846, "kl": 0.009033, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 4054.14}
+{"step": 2300, "ce": 2.04734, "kl": 0.006252, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 4233.23}
+{"step": 2400, "ce": 2.05633, "kl": 0.00403, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 4411.57}
+{"step": 2500, "ce": 2.16721, "kl": 0.003168, "mean_g": 0.0, "tau": 0.0, "vram_gb": 17.58, "elapsed_s": 4590.65, "val_base": 2.3002, "val_true": 2.23144, "val_sham": null, "val_t_minus_s": null, "val_kl": 0.00423}

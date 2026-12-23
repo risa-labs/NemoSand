@@ -47,6 +47,13 @@ def test_ffn_only_control_param_match_and_zero_init() -> None:
     assert out.dtype == torch.float16
     assert torch.equal(out, h)
 
+    with torch.no_grad():
+        ctrl.w_out.weight.normal_(std=0.1)
+    out_true = ctrl(h, mode="true")
+    out_dis = ctrl(h, mode="disabled")
+    assert not torch.equal(out_true, h)
+    assert torch.equal(out_dis, h)
+
 
 def test_ungated_linear_reader_zero_init_and_zero_mean() -> None:
     from engram_graft.torch_reader import UngatedLinearEngramReader
@@ -69,3 +76,116 @@ def test_ungated_linear_reader_zero_init_and_zero_mean() -> None:
     h_big = torch.zeros(64, 16, 64, dtype=torch.float32)
     v = r(h_big, e_zero_mean, e_shuf=e_zero_mean, mode="shuffled")
     assert abs(float(v.mean().item())) < 1e-2
+
+
+def test_donor_projected_linear_reader_identity_and_zero_mean() -> None:
+    from engram_graft.torch_reader import DonorProjectedLinearReader
+
+    torch.manual_seed(0)
+    wa = torch.randn(128, 64, dtype=torch.float32)
+    vm = torch.randn(128, dtype=torch.float32) * 0.2
+    r = DonorProjectedLinearReader(d_model=64, d_donor=128, rank=16, v_mean=vm, w_align_lex=wa)
+    h = torch.randn(4, 8, 64, dtype=torch.float16)
+    v_t = torch.randn(4, 8, 128, dtype=torch.float32) + vm
+    v_s = torch.randn(4, 8, 128, dtype=torch.float32) + vm
+
+    out0, g0 = r(h, v_t, mode="true", return_gate=True)
+    assert out0.dtype == torch.float16
+    assert torch.equal(out0, h)
+    assert torch.all(g0 == 1.0)
+
+    with torch.no_grad():
+        r.alpha.fill_(0.05)
+        r.w_up.weight.normal_(std=0.05)
+    out_dis, g_dis = r(h, v_t, mode="disabled", return_gate=True)
+    assert torch.equal(out_dis, h)
+    assert torch.all(g_dis == 0.0)
+
+    v_sym = torch.randn(64, 16, 128, dtype=torch.float32)
+    v_sym = torch.cat([v_sym, -v_sym], dim=0) + vm
+    h_zero = torch.zeros(128, 16, 64, dtype=torch.float32)
+    out_sym = r(h_zero, v_sym, v_shuf=v_sym, mode="shuffled")
+    assert abs(float(out_sym.mean().item())) < 1e-4
+
+    loss = r(h, v_t, v_shuf=v_s, mode="true").float().pow(2).mean()
+    loss.backward()
+    assert r.alpha.grad is not None and torch.isfinite(r.alpha.grad).all()
+    assert r.w_up.weight.grad is not None and torch.isfinite(r.w_up.weight.grad).all()
+
+
+def test_donor_projected_gated_reader_sham_and_zero_init() -> None:
+    from engram_graft.torch_reader import DonorProjectedGatedReader
+
+    torch.manual_seed(1)
+    wa = torch.randn(128, 64, dtype=torch.float32)
+    vm = torch.zeros(128, dtype=torch.float32)
+    r = DonorProjectedGatedReader(
+        d_model=64, d_donor=128, hc_mult=4, rank=16, k_rank=8, tau=0.1, init_bias=0.5, v_mean=vm, w_align_lex=wa
+    )
+    h = torch.randn(2, 6, 64, dtype=torch.float16)
+    v_t = torch.randn(2, 6, 128, dtype=torch.float32)
+    v_s = torch.randn(2, 6, 128, dtype=torch.float32)
+    k_t = torch.randn(2, 6, 4, 128, dtype=torch.float32)
+    k_s = torch.randn(2, 6, 4, 128, dtype=torch.float32)
+
+    out0, _ = r(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    assert out0.dtype == torch.float16
+    assert torch.equal(out0, h)
+
+    with torch.no_grad():
+        r.alpha.fill_(0.05)
+        r.w_up.weight.normal_(std=0.05)
+
+    out_t, g_t = r(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    out_sham, g_sham = r(h, v_t, k_true=k_t, v_shuf=v_s, mode="dose_matched_sham", return_gate=True)
+    out_shuf, g_shuf = r(h, v_t, k_shuf=k_s, v_shuf=v_s, mode="shuffled", return_gate=True)
+    out_dis, g_dis = r(h, v_t, k_true=k_t, mode="disabled", return_gate=True)
+
+    assert torch.equal(g_t, g_sham)
+    assert not torch.equal(g_t, g_shuf)
+    assert not torch.allclose(out_t.float(), out_sham.float())
+    assert torch.equal(out_dis, h)
+    assert torch.all(g_dis == 0.0)
+
+
+def test_lora_linear_wrapper_and_attach_matched_lora() -> None:
+    import torch.nn as nn
+
+    from engram_graft.torch_reader import LoRALinearWrapper, attach_matched_lora
+
+    class DummyAttn(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.q_proj = nn.Linear(32, 32, bias=False).half()
+            self.v_proj = nn.Linear(32, 32, bias=False).half()
+
+    class DummyLayer(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.self_attn = DummyAttn()
+
+    layers = nn.ModuleList([DummyLayer() for _ in range(4)])
+    wrappers = attach_matched_lora(layers, start_layer=2, target_proj_names=("q_proj", "v_proj"), rank=4, alpha=8.0)
+    assert len(wrappers) == 4
+    assert isinstance(layers[2].self_attn.q_proj, LoRALinearWrapper)
+    assert not isinstance(layers[1].self_attn.q_proj, LoRALinearWrapper)
+
+    x = torch.randn(2, 5, 32, dtype=torch.float16)
+    w0 = wrappers[0]
+    assert torch.equal(w0(x), w0.base(x))
+    assert not w0.base.weight.requires_grad
+
+    loss = w0(x).float().pow(2).mean()
+    loss.backward()
+    assert w0.lora_b.grad is not None and torch.isfinite(w0.lora_b.grad).all()
+    assert w0.base.weight.grad is None
+
+    from engram_graft.torch_reader import set_lora_enabled
+
+    with torch.no_grad():
+        w0.lora_b.normal_(std=0.1)
+    assert not torch.equal(w0(x), w0.base(x))
+    set_lora_enabled(wrappers, False)
+    assert torch.equal(w0(x), w0.base(x))
+    set_lora_enabled(wrappers, True)
+    assert not torch.equal(w0(x), w0.base(x))

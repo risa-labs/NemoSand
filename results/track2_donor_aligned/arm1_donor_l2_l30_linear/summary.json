@@ -1,0 +1,273 @@
+{
+  "tag": "arm1_donor_l2_l30_linear",
+  "arm": "donor_linear",
+  "use_lora": false,
+  "match_gated": false,
+  "hooks": {
+    "2": 0,
+    "30": 1
+  },
+  "layer_out_scales": {
+    "2": 0.065,
+    "30": 1.069
+  },
+  "n_reader_params": 7864322,
+  "n_lora_params": 0,
+  "steps": 2500,
+  "tokens_seen": 5120000,
+  "lambda_kl": 20.0,
+  "wall_s": 5392.68,
+  "anchor_kl": {
+    "true": 0.011369,
+    "shuffled": 0.013111
+  },
+  "enwiki_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.14024,
+      "delta_vs_base": -0.05874,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.45267,
+      "hi_delta_vs_base": -0.28347
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.18094,
+      "delta_vs_base": -0.01804,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.62966,
+      "hi_delta_vs_base": -0.10649
+    }
+  },
+  "paired_enwiki": {
+    "contrast": "true - shuffled",
+    "n_docs": 400,
+    "mean_dNLL": -0.040981,
+    "se": 0.002108,
+    "t_stat": -19.443,
+    "true_wins": 363,
+    "sham_wins": 37
+  },
+  "popqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.33082,
+      "delta_vs_base": 0.03825,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 7.01722,
+      "hi_delta_vs_base": -0.05238
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.31823,
+      "delta_vs_base": 0.02566,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.96983,
+      "hi_delta_vs_base": -0.09977
+    }
+  },
+  "triviaqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.54713,
+      "delta_vs_base": -0.06536,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.29589,
+      "hi_delta_vs_base": -0.15785
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.54269,
+      "delta_vs_base": -0.06981,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.23355,
+      "hi_delta_vs_base": -0.22019
+    }
+  },
+  "qa_gen": {
+    "true": {
+      "popqa_acc": 0.215,
+      "triviaqa_acc": 0.505,
+      "popqa_vs_base": {
+        "a_wins": 3,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 156
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 4,
+        "b_wins": 2,
+        "both": 97,
+        "neither": 97
+      }
+    },
+    "shuffled": {
+      "popqa_acc": 0.215,
+      "triviaqa_acc": 0.485,
+      "popqa_vs_base": {
+        "a_wins": 3,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 156
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 2,
+        "b_wins": 4,
+        "both": 95,
+        "neither": 99
+      }
+    },
+    "true_vs_sham_popqa": {
+      "a_wins": 3,
+      "b_wins": 3,
+      "both": 40,
+      "neither": 154
+    },
+    "true_vs_sham_triviaqa": {
+      "a_wins": 5,
+      "b_wins": 1,
+      "both": 96,
+      "neither": 98
+    }
+  },
+  "top_20_enwiki_wins_true_vs_sham": [
+    {
+      "d_t_minus_s": -15.729,
+      "d_t_minus_b": -16.168,
+      "ctx": " Atlantic Ocean, about ",
+      "tgt": " west"
+    },
+    {
+      "d_t_minus_s": -11.546,
+      "d_t_minus_b": -11.486,
+      "ctx": " It is located about ",
+      "tgt": " from"
+    },
+    {
+      "d_t_minus_s": -9.315,
+      "d_t_minus_b": -10.463,
+      "ctx": " for the Conservative Party.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -9.223,
+      "d_t_minus_b": -9.522,
+      "ctx": " Preserve, is a ",
+      "tgt": " nature"
+    },
+    {
+      "d_t_minus_s": -8.623,
+      "d_t_minus_b": -5.134,
+      "ctx": " Shack is a 2",
+      "tgt": "D"
+    },
+    {
+      "d_t_minus_s": -8.579,
+      "d_t_minus_b": -6.725,
+      "ctx": "elia Lesmana.\n\n",
+      "tgt": "Les"
+    },
+    {
+      "d_t_minus_s": -8.55,
+      "d_t_minus_b": -8.231,
+      "ctx": "api Agha (",
+      "tgt": ","
+    },
+    {
+      "d_t_minus_s": -8.138,
+      "d_t_minus_b": -9.104,
+      "ctx": "1955.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -8.063,
+      "d_t_minus_b": -10.309,
+      "ctx": " after World War II.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -7.929,
+      "d_t_minus_b": -9.501,
+      "ctx": "ral bracts and ",
+      "tgt": " br"
+    },
+    {
+      "d_t_minus_s": -7.514,
+      "d_t_minus_b": -8.185,
+      "ctx": " to the United Nations.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -7.338,
+      "d_t_minus_b": -8.365,
+      "ctx": " than half of the ",
+      "tgt": " Cedar"
+    },
+    {
+      "d_t_minus_s": -7.331,
+      "d_t_minus_b": -6.296,
+      "ctx": "3 NFL Draft.\n\n",
+      "tgt": "B"
+    },
+    {
+      "d_t_minus_s": -7.288,
+      "d_t_minus_b": -8.371,
+      "ctx": " in Limerick.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -7.258,
+      "d_t_minus_b": -9.861,
+      "ctx": " covers an area of ",
+      "tgt": " and"
+    },
+    {
+      "d_t_minus_s": -7.058,
+      "d_t_minus_b": -5.57,
+      "ctx": "'s Hockey League.\n\n",
+      "tgt": "K"
+    },
+    {
+      "d_t_minus_s": -6.935,
+      "d_t_minus_b": -8.377,
+      "ctx": "we, sited ",
+      "tgt": " from"
+    },
+    {
+      "d_t_minus_s": -6.758,
+      "d_t_minus_b": -4.371,
+      "ctx": " Scottish Parliament election.\n\n",
+      "tgt": "She"
+    },
+    {
+      "d_t_minus_s": -6.685,
+      "d_t_minus_b": -6.691,
+      "ctx": "40-room, ",
+      "tgt": " mansion"
+    },
+    {
+      "d_t_minus_s": -6.648,
+      "d_t_minus_b": -6.446,
+      "ctx": "90.\n\nA",
+      "tgt": " left"
+    }
+  ]
+}

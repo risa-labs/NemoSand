@@ -1,0 +1,373 @@
+{
+  "tag": "arm3_donor_l2_l30_gated_lora",
+  "arm": "donor_gated",
+  "use_lora": true,
+  "match_gated": false,
+  "hooks": {
+    "2": 0,
+    "30": 1
+  },
+  "layer_out_scales": {
+    "2": 0.065,
+    "30": 1.069
+  },
+  "n_reader_params": 9840652,
+  "n_lora_params": 3145728,
+  "steps": 2500,
+  "tokens_seen": 5120000,
+  "lambda_kl": 20.0,
+  "wall_s": 6696.34,
+  "anchor_kl": {
+    "true": 0.000298,
+    "shuffled": 0.000361,
+    "dose_matched_sham": 0.000365,
+    "disabled": 0.000336
+  },
+  "enwiki_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.13229,
+      "delta_vs_base": -0.06669,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.37927,
+      "hi_delta_vs_base": -0.35688
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.13947,
+      "delta_vs_base": -0.05951,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.39942,
+      "hi_delta_vs_base": -0.33672
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.13932,
+      "delta_vs_base": -0.05966,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.39937,
+      "hi_delta_vs_base": -0.33678
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.13825,
+      "delta_vs_base": -0.06074,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.39929,
+      "hi_delta_vs_base": -0.33685
+    }
+  },
+  "paired_enwiki": {
+    "contrast": "true - dose_matched_sham",
+    "n_docs": 400,
+    "mean_dNLL": -0.007574,
+    "se": 0.004135,
+    "t_stat": -1.832,
+    "true_wins": 254,
+    "sham_wins": 146
+  },
+  "popqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.24957,
+      "delta_vs_base": -0.043,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.87954,
+      "hi_delta_vs_base": -0.19006
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.25389,
+      "delta_vs_base": -0.03869,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.8858,
+      "hi_delta_vs_base": -0.1838
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.25248,
+      "delta_vs_base": -0.04009,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.88402,
+      "hi_delta_vs_base": -0.18558
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.24742,
+      "delta_vs_base": -0.04516,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.88368,
+      "hi_delta_vs_base": -0.18592
+    }
+  },
+  "triviaqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.59295,
+      "delta_vs_base": -0.01954,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.38274,
+      "hi_delta_vs_base": -0.07099
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.58783,
+      "delta_vs_base": -0.02467,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.37097,
+      "hi_delta_vs_base": -0.08276
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.58786,
+      "delta_vs_base": -0.02464,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.37113,
+      "hi_delta_vs_base": -0.08261
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.57078,
+      "delta_vs_base": -0.04172,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.33708,
+      "hi_delta_vs_base": -0.11665
+    }
+  },
+  "qa_gen": {
+    "true": {
+      "popqa_acc": 0.215,
+      "triviaqa_acc": 0.495,
+      "popqa_vs_base": {
+        "a_wins": 3,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 156
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 5,
+        "both": 94,
+        "neither": 96
+      }
+    },
+    "shuffled": {
+      "popqa_acc": 0.22,
+      "triviaqa_acc": 0.495,
+      "popqa_vs_base": {
+        "a_wins": 4,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 155
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 5,
+        "both": 94,
+        "neither": 96
+      }
+    },
+    "dose_matched_sham": {
+      "popqa_acc": 0.22,
+      "triviaqa_acc": 0.495,
+      "popqa_vs_base": {
+        "a_wins": 4,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 155
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 5,
+        "both": 94,
+        "neither": 96
+      }
+    },
+    "disabled": {
+      "popqa_acc": 0.22,
+      "triviaqa_acc": 0.495,
+      "popqa_vs_base": {
+        "a_wins": 4,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 155
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 5,
+        "both": 94,
+        "neither": 96
+      }
+    },
+    "true_vs_sham_popqa": {
+      "a_wins": 0,
+      "b_wins": 1,
+      "both": 43,
+      "neither": 156
+    },
+    "true_vs_sham_triviaqa": {
+      "a_wins": 0,
+      "b_wins": 0,
+      "both": 99,
+      "neither": 101
+    }
+  },
+  "top_20_enwiki_wins_true_vs_sham": [
+    {
+      "d_t_minus_s": -10.042,
+      "d_t_minus_b": -9.968,
+      "ctx": "2013 Constitution",
+      "tgt": " prom"
+    },
+    {
+      "d_t_minus_s": -9.696,
+      "d_t_minus_b": -9.783,
+      "ctx": " fusion), which may be",
+      "tgt": " customized"
+    },
+    {
+      "d_t_minus_s": -9.423,
+      "d_t_minus_b": -10.339,
+      "ctx": " final tally after votes for",
+      "tgt": " low"
+    },
+    {
+      "d_t_minus_s": -8.929,
+      "d_t_minus_b": -7.728,
+      "ctx": "ulgated by the Military",
+      "tgt": "-backed"
+    },
+    {
+      "d_t_minus_s": -8.056,
+      "d_t_minus_b": -7.66,
+      "ctx": " promulgated by the",
+      "tgt": " Military"
+    },
+    {
+      "d_t_minus_s": -7.652,
+      "d_t_minus_b": -7.897,
+      "ctx": " to other candidates according to",
+      "tgt": " pre"
+    },
+    {
+      "d_t_minus_s": -7.643,
+      "d_t_minus_b": -8.0,
+      "ctx": "46 seats, called",
+      "tgt": " communal"
+    },
+    {
+      "d_t_minus_s": -7.543,
+      "d_t_minus_b": -9.239,
+      "ctx": "-polling candidates have been",
+      "tgt": " progressively"
+    },
+    {
+      "d_t_minus_s": -6.583,
+      "d_t_minus_b": -7.813,
+      "ctx": " electoral agreements (see electoral",
+      "tgt": " fusion"
+    },
+    {
+      "d_t_minus_s": -6.548,
+      "d_t_minus_b": -5.199,
+      "ctx": " electorate.\n\nIn the",
+      "tgt": " following"
+    },
+    {
+      "d_t_minus_s": -6.316,
+      "d_t_minus_b": -6.377,
+      "ctx": "97 Constitution, it",
+      "tgt": " came"
+    },
+    {
+      "d_t_minus_s": -6.236,
+      "d_t_minus_b": -6.99,
+      "ctx": " the following tables, the",
+      "tgt": " primary"
+    },
+    {
+      "d_t_minus_s": -5.94,
+      "d_t_minus_b": -6.118,
+      "ctx": " Education as being in District",
+      "tgt": " Factor"
+    },
+    {
+      "d_t_minus_s": -5.594,
+      "d_t_minus_b": -4.174,
+      "ctx": "999 and was",
+      "tgt": " used"
+    },
+    {
+      "d_t_minus_s": -5.572,
+      "d_t_minus_b": -5.823,
+      "ctx": " remaining 46 seats",
+      "tgt": ","
+    },
+    {
+      "d_t_minus_s": -5.357,
+      "d_t_minus_b": -5.808,
+      "ctx": " constituencies and established a",
+      "tgt": " form"
+    },
+    {
+      "d_t_minus_s": -5.274,
+      "d_t_minus_b": -5.624,
+      "ctx": "anged electoral agreements (see",
+      "tgt": " electoral"
+    },
+    {
+      "d_t_minus_s": -5.236,
+      "d_t_minus_b": -6.59,
+      "ctx": " to pre-arranged",
+      "tgt": " electoral"
+    },
+    {
+      "d_t_minus_s": -5.105,
+      "d_t_minus_b": -5.842,
+      "ctx": " elected by universal suffrage",
+      "tgt": " ("
+    },
+    {
+      "d_t_minus_s": -5.092,
+      "d_t_minus_b": -4.779,
+      "ctx": "ings. District Factor Groups",
+      "tgt": " organize"
+    }
+  ]
+}

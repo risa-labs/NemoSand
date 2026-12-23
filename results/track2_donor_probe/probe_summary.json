@@ -1,0 +1,2465 @@
+{
+  "n_layers": 32,
+  "alpha_frac": 0.03,
+  "v1_rms": 1.075478,
+  "v14_rms": 1.076325,
+  "mean_tokens": 44638,
+  "base_nll": 2.03224,
+  "layer_rms": {
+    "0": 0.0488,
+    "1": 0.0628,
+    "2": 0.0649,
+    "7": 0.1504,
+    "11": 0.1822,
+    "16": 0.2163,
+    "24": 0.5833,
+    "30": 1.0686
+  },
+  "zero_shot_depth_sweep": [
+    {
+      "donor_slot": "l1",
+      "inject_layer": 0,
+      "alpha": 0.00146,
+      "nll_true": 2.03224,
+      "nll_shuf": 2.03196,
+      "true_minus_shuf": 0.00028,
+      "true_minus_base": -0.0
+    },
+    {
+      "donor_slot": "l1",
+      "inject_layer": 1,
+      "alpha": 0.00189,
+      "nll_true": 2.03224,
+      "nll_shuf": 2.03193,
+      "true_minus_shuf": 0.00031,
+      "true_minus_base": -0.0
+    },
+    {
+      "donor_slot": "l1",
+      "inject_layer": 2,
+      "alpha": 0.00195,
+      "nll_true": 2.0317,
+      "nll_shuf": 2.03227,
+      "true_minus_shuf": -0.00057,
+      "true_minus_base": -0.00054
+    },
+    {
+      "donor_slot": "l14",
+      "inject_layer": 7,
+      "alpha": 0.00451,
+      "nll_true": 2.03227,
+      "nll_shuf": 2.03221,
+      "true_minus_shuf": 6e-05,
+      "true_minus_base": 3e-05
+    },
+    {
+      "donor_slot": "l14",
+      "inject_layer": 11,
+      "alpha": 0.00547,
+      "nll_true": 2.03201,
+      "nll_shuf": 2.03201,
+      "true_minus_shuf": 0.0,
+      "true_minus_base": -0.00023
+    },
+    {
+      "donor_slot": "l14",
+      "inject_layer": 16,
+      "alpha": 0.00649,
+      "nll_true": 2.03202,
+      "nll_shuf": 2.03213,
+      "true_minus_shuf": -0.00011,
+      "true_minus_base": -0.00022
+    },
+    {
+      "donor_slot": "l14",
+      "inject_layer": 24,
+      "alpha": 0.0175,
+      "nll_true": 2.03187,
+      "nll_shuf": 2.03311,
+      "true_minus_shuf": -0.00124,
+      "true_minus_base": -0.00037
+    },
+    {
+      "donor_slot": "l14",
+      "inject_layer": 30,
+      "alpha": 0.03206,
+      "nll_true": 2.03143,
+      "nll_shuf": 2.03307,
+      "true_minus_shuf": -0.00164,
+      "true_minus_base": -0.00081
+    }
+  ],
+  "probe_16_prompts": [
+    {
+      "prompt": "The capital of Burkina Faso is",
+      "last_token": " is",
+      "l1": {
+        "norm_true": 87.9401,
+        "norm_shuf": 91.1221,
+        "norm_ratio": 0.9651,
+        "cos_mean_true": 0.1958,
+        "cos_mean_shuf": 0.2314,
+        "true_embed_nn": [
+          "\u043a\u043d\u0443",
+          " \u0441\u043e\u0434\u0435\u0440",
+          " Syl",
+          "\u05d5\u05e0",
+          "\ufffd",
+          "\u624b\u827a",
+          "hei",
+          "a\u0142"
+        ],
+        "true_head_top": [
+          "idyl",
+          "agra",
+          "ioa",
+          " CIS",
+          "isis",
+          "URR",
+          "\u6210\u4e86\u4e00",
+          "\u7fe1"
+        ],
+        "shuf_embed_nn": [
+          "\u4f1a\u8bae\u5f3a\u8c03",
+          " \u0627\u0644\u0632\u0627\u0648\u064a\u0647",
+          "\u4e0a\u4e0b\u6e38",
+          " skincare",
+          " \u0627\u0644\u0645\u0633\u0644\u0645",
+          " Carlton",
+          " Wnt",
+          "\u5893\u846c"
+        ],
+        "shuf_head_top": [
+          "omba",
+          "_div",
+          "vely",
+          " tackled",
+          " Terminal",
+          "omm",
+          "\u548c\u65b0",
+          "\u4ff1\u4e50"
+        ]
+      },
+      "l14": {
+        "norm_true": 96.0527,
+        "norm_shuf": 102.5956,
+        "norm_ratio": 0.9362,
+        "cos_mean_true": 0.1811,
+        "cos_mean_shuf": 0.1732,
+        "true_embed_nn": [
+          "\u0e20\u0e32\ufffd",
+          "\u4ee3\u8868\u6027\u7684",
+          "\u4ee3\u8868\u6027",
+          "\u098f\u0987",
+          "\u4e2d\u578b",
+          "anske",
+          "\u0e01\u0e31\u0e19",
+          "\u3053\u3093\u306a"
+        ],
+        "true_head_top": [
+          "proto",
+          "\u91cd\u56de",
+          "\u5fc3\u8840",
+          " numbersaplenty",
+          "\u4e0d\u582a",
+          "\u5927\u738b",
+          " proto",
+          "zoa"
+        ],
+        "shuf_embed_nn": [
+          " \u09b8\u09be\u09a7",
+          "ickle",
+          " Yuta",
+          "aturity",
+          "\u03c4\u03ac",
+          " m\u00e9s",
+          "finished",
+          "\u677e\u9f20"
+        ],
+        "shuf_head_top": [
+          "alea",
+          "-digits",
+          "rib",
+          "__':\n",
+          " convin",
+          "\ufffd\ufffd",
+          "odea",
+          "\u590d"
+        ]
+      }
+    },
+    {
+      "prompt": "The Gunpowder",
+      "last_token": "der",
+      "l1": {
+        "norm_true": 96.669,
+        "norm_shuf": 91.7416,
+        "norm_ratio": 1.0537,
+        "cos_mean_true": 0.2297,
+        "cos_mean_shuf": 0.2014,
+        "true_embed_nn": [
+          " Powder",
+          " powder",
+          "\u7c89\u672b",
+          " powders",
+          " powdered",
+          "\u706b\u836f",
+          "\u7c89",
+          " Oil"
+        ],
+        "true_head_top": [
+          "\u5b97\u6559",
+          "\u7acb\u529f",
+          "\u68f1",
+          "uebl",
+          "road",
+          "\u68b3",
+          " Powder",
+          " Planning"
+        ],
+        "shuf_embed_nn": [
+          " voir",
+          "<|place_holder_mm_span_0370|>",
+          "venir",
+          "\u0639\u0644\u0642",
+          " voit",
+          " kelu",
+          " nonprofits",
+          "CRM"
+        ],
+        "shuf_head_top": [
+          "<\uff5cbox\uff5c>",
+          "agit",
+          " framed",
+          "akk",
+          " proportional",
+          " Proportional",
+          " Seymour",
+          "Descriptors"
+        ]
+      },
+      "l14": {
+        "norm_true": 80.2705,
+        "norm_shuf": 94.5608,
+        "norm_ratio": 0.8489,
+        "cos_mean_true": 0.1766,
+        "cos_mean_shuf": 0.1733,
+        "true_embed_nn": [
+          " tobacco",
+          "<|place_holder_mm_span_0306|>",
+          " toothpaste",
+          "\u541e\u5410",
+          "\u4fbf\u79d8",
+          " Tobacco",
+          "ocolate",
+          "\u95ea\u7535"
+        ],
+        "true_head_top": [
+          " \u043f\u043e\u0442\u0435",
+          "Plot",
+          " Plot",
+          " empires",
+          "plot",
+          "zne",
+          " Artillery",
+          " Editors"
+        ],
+        "shuf_embed_nn": [
+          "\u9662\u5185",
+          "layout",
+          " Dit",
+          "\u03c4\u03b9\u03bd",
+          "aster",
+          "pole",
+          "\u683c\u7684",
+          " watershed"
+        ],
+        "shuf_head_top": [
+          " fore",
+          "olson",
+          "zsche",
+          " hull",
+          "\ufffd",
+          "\u0e2b\u0e27\u0e31\u0e14",
+          "ede",
+          "olle"
+        ]
+      }
+    },
+    {
+      "prompt": "Valentinian III was",
+      "last_token": " was",
+      "l1": {
+        "norm_true": 80.047,
+        "norm_shuf": 92.3608,
+        "norm_ratio": 0.8667,
+        "cos_mean_true": 0.228,
+        "cos_mean_shuf": 0.2216,
+        "true_embed_nn": [
+          " \u043f\u043e\u0441\u0442\u043e\u0441\u043d\u043e\u0432\u043d\u0438\u043c",
+          "Nearly",
+          "\u6eda",
+          "\u8ff0\u804c",
+          "\ufffd",
+          " crater",
+          " Nonetheless",
+          " \u06a9\u0646\u062a\u0631\u0644"
+        ],
+        "true_head_top": [
+          "bao",
+          " fir",
+          "olester",
+          "\u0431\u0443\u0440",
+          " Fir",
+          " circulation",
+          "\u6c34\u5206",
+          "\u7430"
+        ],
+        "shuf_embed_nn": [
+          "\u043e\u0437\u044f\u0439",
+          "entlich",
+          " \u0633\u0645\u0627\u0648\u0649",
+          "ombonana",
+          "\u4e0d\u5584",
+          "ertools",
+          "\u0e31\u0e19\u0e17",
+          "\u526f\u5e02\u957f"
+        ],
+        "shuf_head_top": [
+          "ubl",
+          "\u6709\u9053",
+          "/dl",
+          " Stroke",
+          "Stroke",
+          " stroke",
+          " scaffolding",
+          "IOUS"
+        ]
+      },
+      "l14": {
+        "norm_true": 79.7484,
+        "norm_shuf": 103.9976,
+        "norm_ratio": 0.7668,
+        "cos_mean_true": 0.2009,
+        "cos_mean_shuf": 0.1735,
+        "true_embed_nn": [
+          " kilka",
+          " \ud658",
+          " awaited",
+          "\ufffd",
+          " frontal",
+          "\u51fa\u5176",
+          "+L",
+          " Ver\u00e4nder"
+        ],
+        "true_head_top": [
+          "isin",
+          "bility",
+          "akings",
+          "ForKey",
+          "anov",
+          "\u4eba\u4e0d",
+          " habil",
+          "tang"
+        ],
+        "shuf_embed_nn": [
+          "\u54c6",
+          "\u8fb9\u9632",
+          "lior",
+          "\u4ef7\u683c\u4e3a",
+          "\u56de\u8fc7",
+          "\u71c3\u6c14",
+          "\ufffd",
+          "\u7684\u5929"
+        ],
+        "shuf_head_top": [
+          "NG",
+          "dur",
+          " utility",
+          "loss",
+          "Dur",
+          " dur",
+          "inte",
+          "\u9a73"
+        ]
+      }
+    },
+    {
+      "prompt": "Honda Point",
+      "last_token": " Point",
+      "l1": {
+        "norm_true": 87.9149,
+        "norm_shuf": 91.6104,
+        "norm_ratio": 0.9597,
+        "cos_mean_true": 0.1863,
+        "cos_mean_shuf": 0.2045,
+        "true_embed_nn": [
+          " vall",
+          " pige",
+          "\u7403\u54e1",
+          "\u7403\u5458",
+          "\ufffd",
+          "\ufb01c",
+          " \ubcfc",
+          "]:"
+        ],
+        "true_head_top": [
+          "\u548c\u65e0",
+          " Papers",
+          "ETH",
+          " Knee",
+          " POW",
+          " Prep",
+          "\u665a\u4e86",
+          " Vec"
+        ],
+        "shuf_embed_nn": [
+          " \u0161",
+          " stray",
+          ".ro",
+          " permettent",
+          " coer",
+          "\u51b2\u7740",
+          "mier",
+          "Ger"
+        ],
+        "shuf_head_top": [
+          "ill\u00e9",
+          "Tweet",
+          " sal",
+          " exponents",
+          "clerotic",
+          " Tweet",
+          "\u6aac",
+          " distinctly"
+        ]
+      },
+      "l14": {
+        "norm_true": 96.8123,
+        "norm_shuf": 108.8347,
+        "norm_ratio": 0.8895,
+        "cos_mean_true": 0.1883,
+        "cos_mean_shuf": 0.1573,
+        "true_embed_nn": [
+          "\u957f\u5f81",
+          "\u0648\u0644\u0627",
+          "\u4e4b\u524d\u5728",
+          "062",
+          "\u0441\u0438\u0445",
+          "\u5149\u534e",
+          "\u504f\u79fb",
+          " \u043d\u043e\u0432\u044b\u0445"
+        ],
+        "true_head_top": [
+          "anova",
+          "<\uff5cbox\uff5c>",
+          "\u53bf\u653f\u5e9c",
+          " bites",
+          "INES",
+          " unimagin",
+          "bod",
+          " divert"
+        ],
+        "shuf_embed_nn": [
+          "rit\u00e9",
+          "\u81f4\u7684",
+          "585",
+          "\u5149\u5f71",
+          "\ufffd\u05ea",
+          " scanner",
+          "cedented",
+          "\u751a\u81f3\u8fde"
+        ],
+        "shuf_head_top": [
+          "enan",
+          " intim",
+          "kap",
+          "amba",
+          "Framework",
+          " Sty",
+          "avian",
+          "\u701b"
+        ]
+      }
+    },
+    {
+      "prompt": "The director of Jurassic Park is",
+      "last_token": " is",
+      "l1": {
+        "norm_true": 71.5878,
+        "norm_shuf": 92.4443,
+        "norm_ratio": 0.7744,
+        "cos_mean_true": 0.3125,
+        "cos_mean_shuf": 0.2183,
+        "true_embed_nn": [
+          " campground",
+          " \u0627\u0633\u062a\u0627\u0646",
+          " striped",
+          "\u666f\u533a",
+          "\u6211\u53bf",
+          " dioc",
+          "<|place_holder_mm_span_0382|>",
+          " rehab"
+        ],
+        "true_head_top": [
+          "edip",
+          "\u5e95\u7684",
+          "atform",
+          " FF",
+          "TreeLabel",
+          "ILabel",
+          "endra",
+          "515"
+        ],
+        "shuf_embed_nn": [
+          "<|place_holder_mm_span_0117|>",
+          "assemb",
+          "\u5feb\u901f\u5730",
+          "\u0251",
+          "ansson",
+          "\u5c06\u5b83",
+          "ukerken",
+          "\ufffd\u05d5\u05ea"
+        ],
+        "shuf_head_top": [
+          "/it",
+          " congen",
+          "gev",
+          "ensky",
+          "(#",
+          "\u95f9",
+          "\u7ae0\u7a0b",
+          "\u7bf7"
+        ]
+      },
+      "l14": {
+        "norm_true": 75.3967,
+        "norm_shuf": 106.7439,
+        "norm_ratio": 0.7063,
+        "cos_mean_true": 0.2359,
+        "cos_mean_shuf": 0.1478,
+        "true_embed_nn": [
+          " cysteine",
+          "mooth",
+          "\u043c\u043e\u0441",
+          " clots",
+          " cush",
+          "ucas",
+          "\u0443\u043b\u044c",
+          "\u0e04\u0e27\u0e32\u0e21\u0e04\u0e34\u0e14"
+        ],
+        "true_head_top": [
+          "ream",
+          "zzo",
+          "\u6e05\u98ce",
+          " Brick",
+          "\u56db\u65b9",
+          " fian",
+          "enix",
+          "\u6760\u6746"
+        ],
+        "shuf_embed_nn": [
+          "ispens",
+          " Talbot",
+          "illac",
+          " dzie",
+          " \u2018\u2019",
+          "\u5c0d\u4ed6",
+          " Vous",
+          "\u5bf9\u5979"
+        ],
+        "shuf_head_top": [
+          " combinatorial",
+          "\u8102",
+          " periods",
+          " Gum",
+          "iterator",
+          "anter",
+          " CODE",
+          " Bryant"
+        ]
+      }
+    },
+    {
+      "prompt": "The Battle of Thermopylae was fought in",
+      "last_token": " in",
+      "l1": {
+        "norm_true": 81.0199,
+        "norm_shuf": 88.4874,
+        "norm_ratio": 0.9156,
+        "cos_mean_true": 0.2598,
+        "cos_mean_shuf": 0.2267,
+        "true_embed_nn": [
+          " PTSD",
+          "\u53c2\u52a0\u8fc7",
+          " veterans",
+          " soldiers",
+          " trenches",
+          "\u620d",
+          " stationed",
+          "\u4f24\u6b8b"
+        ],
+        "true_head_top": [
+          " Kib",
+          " circuits",
+          " vault",
+          "\u8fb9\u8bf4",
+          "\u4eac\u6d25",
+          " gul",
+          "-gly",
+          " cov"
+        ],
+        "shuf_embed_nn": [
+          "\u61a7",
+          "\u8d44\u6e90\u914d\u7f6e",
+          "\ufffd",
+          " windshield",
+          "<\uff5cplace\u2581holder\u2581no\u2581629\uff5c>",
+          " t\u00e9r",
+          "\uff1a\u201c\u2026\u2026\u201d\n\n",
+          "\u0e21\u0e19"
+        ],
+        "shuf_head_top": [
+          " Gail",
+          "\u597d\u4e0d\u5bb9\u6613",
+          "\u8870\u5f31",
+          "ising",
+          " chron",
+          "\u4e0a\u4e0b\u6e38",
+          " upwards",
+          "\u7ed9\u4f60\u4eec"
+        ]
+      },
+      "l14": {
+        "norm_true": 74.9383,
+        "norm_shuf": 104.4293,
+        "norm_ratio": 0.7176,
+        "cos_mean_true": 0.1779,
+        "cos_mean_shuf": 0.1808,
+        "true_embed_nn": [
+          " \u043a\u0443\u043b\u044c",
+          "\u5c38\u4f53",
+          "<|place_holder_mm_span_0059|>",
+          " \u00e1l",
+          "\u00e9ducation",
+          "\ufffd",
+          " proble",
+          " \u00c1l"
+        ],
+        "true_head_top": [
+          "iero",
+          " Pist",
+          "\u65e0\u5904",
+          "\u65e0\u5904\u4e0d\u5728",
+          " dun",
+          " Vista",
+          "achs",
+          "ado"
+        ],
+        "shuf_embed_nn": [
+          "\u6de1\u6f20",
+          "Prep",
+          "\u51cc\u5389",
+          "\u0447\u0438\u0442\u0430",
+          " \u0434\u0435",
+          "\ufffd\u05e6",
+          "\u6de1",
+          " abandon"
+        ],
+        "shuf_head_top": [
+          "uari",
+          " Hubbard",
+          "\u5bc6",
+          "InstanceState",
+          " fri",
+          "hopper",
+          "usc",
+          "usta"
+        ]
+      }
+    },
+    {
+      "prompt": "Marie Curie discovered",
+      "last_token": " discovered",
+      "l1": {
+        "norm_true": 88.4466,
+        "norm_shuf": 92.161,
+        "norm_ratio": 0.9597,
+        "cos_mean_true": 0.261,
+        "cos_mean_shuf": 0.2034,
+        "true_embed_nn": [
+          "\u0632\u064a\u0627\u062d",
+          "omatous",
+          "\u51cf\u4ea7",
+          " Kanpo",
+          "\u09bf\u0995\u09be",
+          " zegt",
+          "\ufffd",
+          "\u4e2d\u6700"
+        ],
+        "true_head_top": [
+          " quadril",
+          "ggio",
+          " Dollars",
+          "anmar",
+          "uco",
+          " riding",
+          "ubicin",
+          " Riding"
+        ],
+        "shuf_embed_nn": [
+          "\u6025\u5306\u5306",
+          " szyb",
+          " gamers",
+          "\u0e40\u0e15\u0e23",
+          " broccoli",
+          " zm\u011b",
+          " snork",
+          " \u0442\u0440\u0435\u043d\u0438"
+        ],
+        "shuf_head_top": [
+          "\u8bc5",
+          "racking",
+          "yo",
+          "yard",
+          " ------",
+          "verd",
+          " disposition",
+          " Kew"
+        ]
+      },
+      "l14": {
+        "norm_true": 93.4698,
+        "norm_shuf": 96.097,
+        "norm_ratio": 0.9727,
+        "cos_mean_true": 0.1602,
+        "cos_mean_shuf": 0.1905,
+        "true_embed_nn": [
+          "\u540a\u9500",
+          "raut",
+          ".erase",
+          "erven",
+          "seed",
+          "\u011b\u017e",
+          "Heap",
+          "erase"
+        ],
+        "true_head_top": [
+          "\u795e\u4ed9",
+          "\u4e0d\u5e73",
+          "\u541e\u5410",
+          " underneath",
+          " Industrial",
+          " Dover",
+          "\u99a5",
+          "ihad"
+        ],
+        "shuf_embed_nn": [
+          "\u0cb2\u0ccd\u0cb2",
+          " streamlined",
+          "\u101d",
+          "\u5143\u548c",
+          " medals",
+          "\u0643\u0627\u0631",
+          "\u103a\ufffd",
+          "\u0636\u0631"
+        ],
+        "shuf_head_top": [
+          "\u548c\u6797",
+          "\u4ee5\u5927",
+          "\u4e2d\u56fd\u4f20\u7edf",
+          "Found",
+          "\u5728\u9999\u6e2f",
+          "\u82b3\u9999",
+          " chin",
+          "\u548c\u674e"
+        ]
+      }
+    },
+    {
+      "prompt": "The river flowing through Cairo is",
+      "last_token": " is",
+      "l1": {
+        "norm_true": 85.1587,
+        "norm_shuf": 89.2938,
+        "norm_ratio": 0.9537,
+        "cos_mean_true": 0.2455,
+        "cos_mean_shuf": 0.2308,
+        "true_embed_nn": [
+          " gi\u1ea3i",
+          "MathStep",
+          " vrijgegeven",
+          " ongeveer",
+          " ganglion",
+          "\u80ce\u513f",
+          " dizziness",
+          "\u97f3\u8282"
+        ],
+        "true_head_top": [
+          "ega",
+          "ianus",
+          "NM",
+          " NM",
+          "\u53d7\u4f24",
+          "987",
+          "926",
+          "\u53d7\u50b7"
+        ],
+        "shuf_embed_nn": [
+          "<|place_holder_mm_span_0221|>",
+          "upyter",
+          "\u6298\u817e",
+          " suficiente",
+          "\u1edd",
+          "\u0643\u0627\u0641\u0626",
+          "lehem",
+          " riche"
+        ],
+        "shuf_head_top": [
+          "ylate",
+          "yembre",
+          "enie",
+          "-table",
+          "ableView",
+          " dynamically",
+          "rious",
+          " Norfolk"
+        ]
+      },
+      "l14": {
+        "norm_true": 94.2709,
+        "norm_shuf": 100.8741,
+        "norm_ratio": 0.9345,
+        "cos_mean_true": 0.2072,
+        "cos_mean_shuf": 0.1864,
+        "true_embed_nn": [
+          "\u6e56\u8fb9",
+          " apoy",
+          "\u9633\u5149\u4e0b",
+          "\u5916\u5c42",
+          "\u9760\u8fd1",
+          " loader",
+          "\u4e2a\u6708\u524d",
+          "\u8377\u53f6"
+        ],
+        "true_head_top": [
+          " Whit",
+          " shuff",
+          " preparatory",
+          " shuffle",
+          "ountable",
+          " Prepar",
+          " resolving",
+          "sev"
+        ],
+        "shuf_embed_nn": [
+          "Ju",
+          "859",
+          " Dus",
+          "Gent",
+          "\u3059\u3059",
+          "qs",
+          "\u043c\u043e\u0442\u0440",
+          "apu"
+        ],
+        "shuf_head_top": [
+          "\u589e\u957f\u4e86",
+          " turmeric",
+          "\u589e\u957f",
+          "elage",
+          "\u589e\u9577",
+          "transfer",
+          "-transfer",
+          "_option"
+        ]
+      }
+    },
+    {
+      "prompt": "Alexander the Great was born in",
+      "last_token": " in",
+      "l1": {
+        "norm_true": 75.3752,
+        "norm_shuf": 88.3835,
+        "norm_ratio": 0.8528,
+        "cos_mean_true": 0.3087,
+        "cos_mean_shuf": 0.1801,
+        "true_embed_nn": [
+          "\u51fa\u751f\u4e8e",
+          "\u6bd5\u4e1a\u4e8e",
+          " birthplace",
+          "\u751f\u4e8e",
+          " geboren",
+          "Born",
+          " born",
+          "-born"
+        ],
+        "true_head_top": [
+          "\u548c\u4e13\u4e1a",
+          "\u548c\u8d28\u91cf",
+          "\u873f",
+          "otech",
+          "rei",
+          "\u548c\u76ee\u6807",
+          "\u548c\u80fd\u529b",
+          "\u5f00\u6c34"
+        ],
+        "shuf_embed_nn": [
+          "iente",
+          " \u062a\u062d\u0644\u06cc\u0644",
+          "\u7b14\u5f55",
+          "\u65e0\u51e0",
+          "numara",
+          "\u0432\u0440\u043e\u043f",
+          "licks",
+          "\u6bcb\u5eb8"
+        ],
+        "shuf_head_top": [
+          " foci",
+          "\u6587\u5316\u9057\u4ea7",
+          "iola",
+          " academically",
+          "\u4e00\u5904",
+          "\u90a3\u7247",
+          " publ",
+          "OSP"
+        ]
+      },
+      "l14": {
+        "norm_true": 60.8569,
+        "norm_shuf": 102.0196,
+        "norm_ratio": 0.5965,
+        "cos_mean_true": 0.219,
+        "cos_mean_shuf": 0.1791,
+        "true_embed_nn": [
+          "emiah",
+          " Anglic",
+          "\u0e40\u0e23\u0e35\u0e22\u0e01",
+          " courtesy",
+          "cephalus",
+          "Lincoln",
+          "agles",
+          " ventric"
+        ],
+        "true_head_top": [
+          " BET",
+          "\u7684\u4e2a\u4eba",
+          "acos",
+          "}{|",
+          " Fit",
+          " assures",
+          " Flynn",
+          "\u4e0b\u4e00\u6b21"
+        ],
+        "shuf_embed_nn": [
+          "626",
+          " \u0647\u0648",
+          "\ufffd",
+          "\u8367\u5149",
+          "fruit",
+          " caso",
+          "621",
+          "\u812f"
+        ],
+        "shuf_head_top": [
+          "ongen",
+          "\u542c\u7684",
+          " Vij",
+          "\u4e09\u4e03",
+          "\u5230\u6b64",
+          "-alt",
+          " hemispheres",
+          " bifur"
+        ]
+      }
+    },
+    {
+      "prompt": "The author of Don Quixote is",
+      "last_token": " is",
+      "l1": {
+        "norm_true": 79.9449,
+        "norm_shuf": 91.5145,
+        "norm_ratio": 0.8736,
+        "cos_mean_true": 0.2628,
+        "cos_mean_shuf": 0.2132,
+        "true_embed_nn": [
+          " Hotels",
+          " hotels",
+          " Hotel",
+          " \u0413\u043e\u0440",
+          " hotel",
+          "Hotel",
+          " Torino",
+          " \u0627\u0644\u0627\u0646"
+        ],
+        "true_head_top": [
+          " exponents",
+          "\u5728\u533b\u9662",
+          " Exponentiation",
+          "dera",
+          "terness",
+          "\u5c81\u6708",
+          "{Doxy",
+          "radesh"
+        ],
+        "shuf_embed_nn": [
+          " glimpse",
+          "\u6012\u706b",
+          "\uc870\ud68c",
+          " \u0445\u043e\u043b",
+          " clung",
+          "uitive",
+          "igers",
+          " \u0645\u0642\u0627\u0644\u0627\u062a"
+        ],
+        "shuf_head_top": [
+          "tab",
+          "bok",
+          " tab",
+          " pace",
+          " numbersaplenty",
+          "-sal",
+          " Pace",
+          "hub"
+        ]
+      },
+      "l14": {
+        "norm_true": 80.2336,
+        "norm_shuf": 100.7954,
+        "norm_ratio": 0.796,
+        "cos_mean_true": 0.1974,
+        "cos_mean_shuf": 0.1813,
+        "true_embed_nn": [
+          "\u53d8\u6cd5",
+          " \u0142",
+          " \u0641\u0644",
+          "rophe",
+          " WD",
+          "%B",
+          "\\d",
+          "laught"
+        ],
+        "true_head_top": [
+          "mma",
+          "met",
+          "meters",
+          " reference",
+          "metry",
+          " ACS",
+          "chanics",
+          "lb"
+        ],
+        "shuf_embed_nn": [
+          "strat",
+          "light",
+          "\u4f1a\u53d1\u751f",
+          " illumin",
+          "\u4e5f\u5df2\u7ecf",
+          "\u3068",
+          "'ex",
+          "\u4ea4\u6613\u6240"
+        ],
+        "shuf_head_top": [
+          "branch",
+          "\u5206\u652f",
+          "\u5206\u652f\u673a\u6784",
+          "algae",
+          " branch",
+          " bran",
+          " algae",
+          "Branch"
+        ]
+      }
+    },
+    {
+      "prompt": "The capital of Kazakhstan is",
+      "last_token": " is",
+      "l1": {
+        "norm_true": 87.9477,
+        "norm_shuf": 88.4196,
+        "norm_ratio": 0.9947,
+        "cos_mean_true": 0.2489,
+        "cos_mean_shuf": 0.2352,
+        "true_embed_nn": [
+          " \u0432\u043d\u0435\u0448",
+          " shoppers",
+          "<\uff5cplace\u2581holder\u2581no\u2581335\uff5c>",
+          "\ufffd\ufffd",
+          "\u8fd9\u79cd\u60c5\u51b5\u4e0b",
+          " Jacqu",
+          " Briton",
+          " \u043e\u043f\u0442\u0438"
+        ],
+        "true_head_top": [
+          " Eff",
+          " Hack",
+          " Fair",
+          " brave",
+          "\u4e0d\u5b9c",
+          "fair",
+          "\u5e72\u9884",
+          "\u53d6\u51b3"
+        ],
+        "shuf_embed_nn": [
+          " refrain",
+          "{item",
+          "\u904d\u5730",
+          " adulter",
+          "\ufffd\u103b\u1031\u1038\u101b\u103d",
+          "\u09c0\u09a4\u09c7",
+          "\u8bdd\u4e86",
+          "\u9752\u83dc"
+        ],
+        "shuf_head_top": [
+          " passively",
+          "raman",
+          " crucifix",
+          " passive",
+          "eneg",
+          "omu",
+          "elig",
+          " Passive"
+        ]
+      },
+      "l14": {
+        "norm_true": 94.0154,
+        "norm_shuf": 101.2019,
+        "norm_ratio": 0.929,
+        "cos_mean_true": 0.1746,
+        "cos_mean_shuf": 0.1665,
+        "true_embed_nn": [
+          "\u00e8ncia",
+          " Spacewatch",
+          " Mais",
+          "Infobox",
+          "_In",
+          " \u062e\u0627\u0646\u0647",
+          "roscopic",
+          "rac"
+        ],
+        "true_head_top": [
+          " Producers",
+          "\u9519",
+          "AU",
+          "\u0445\u0430\u043d",
+          "ELL",
+          " distilled",
+          "SUM",
+          " producers"
+        ],
+        "shuf_embed_nn": [
+          "\u7ef3",
+          "\u7194\u70b9",
+          " Eun",
+          "52",
+          "62",
+          " escre",
+          "<|place_holder_mm_span_0283|>",
+          "utenberg"
+        ],
+        "shuf_head_top": [
+          "\u5728\u9762\u5bf9",
+          "angen",
+          "\u4e3a\u4e2d\u56fd",
+          "ahuan",
+          "ucha",
+          "\u56fa\u5b9a",
+          " sooner",
+          "\u8131\u6c34"
+        ]
+      }
+    },
+    {
+      "prompt": "Isaac Newton published the Principia",
+      "last_token": "ia",
+      "l1": {
+        "norm_true": 93.092,
+        "norm_shuf": 92.2998,
+        "norm_ratio": 1.0086,
+        "cos_mean_true": 0.2051,
+        "cos_mean_shuf": 0.2043,
+        "true_embed_nn": [
+          "\u725b\u987f",
+          "Newton",
+          " calculus",
+          " Newton",
+          " Calculus",
+          " Wittgenstein",
+          " Hume",
+          " newton"
+        ],
+        "true_head_top": [
+          "jvu",
+          " Mass",
+          " nont",
+          " Skinner",
+          "moz",
+          "\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c",
+          "\ufffd",
+          "RQ"
+        ],
+        "shuf_embed_nn": [
+          "\ufffd\u05d5",
+          "\u043a\u043d\u0443",
+          "\u56fd\u8425",
+          " Even",
+          "\u06af\u0632",
+          "\u09bf\u09df\u09c7",
+          "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+          "\u5976\u6cb9"
+        ],
+        "shuf_head_top": [
+          "ades",
+          "umont",
+          "igus",
+          "\u5ea7\u4e0a",
+          "\ufffd\ufffd",
+          "umn",
+          " transf",
+          "opat"
+        ]
+      },
+      "l14": {
+        "norm_true": 88.0727,
+        "norm_shuf": 96.3556,
+        "norm_ratio": 0.914,
+        "cos_mean_true": 0.2248,
+        "cos_mean_shuf": 0.1752,
+        "true_embed_nn": [
+          "heon",
+          "ianhi",
+          "\u7663",
+          "sticks",
+          "\u09cd\u09aa",
+          "\u3052",
+          "\u4e27",
+          "ligen"
+        ],
+        "true_head_top": [
+          "\u4e0b\u4e00\u4e2a",
+          "\u81ea\u5a92\u4f53",
+          " Hydrology",
+          " endocrine",
+          " suc",
+          " Montes",
+          "\u8fd9\u4e2a\u6982\u5ff5",
+          " chia"
+        ],
+        "shuf_embed_nn": [
+          "oblastoma",
+          " lob",
+          "\u4e34\u754c",
+          " lobes",
+          " n\u00edvel",
+          " \u043e\u043a",
+          " ann",
+          " benign"
+        ],
+        "shuf_head_top": [
+          "Kahenera",
+          "\u6b3a\u8bc8",
+          " Singles",
+          "Berry",
+          "refresh",
+          " strains",
+          "kp",
+          "endi"
+        ]
+      }
+    },
+    {
+      "prompt": "The Treaty of Westphalia ended the",
+      "last_token": " the",
+      "l1": {
+        "norm_true": 78.2917,
+        "norm_shuf": 89.1,
+        "norm_ratio": 0.8787,
+        "cos_mean_true": 0.2909,
+        "cos_mean_shuf": 0.1763,
+        "true_embed_nn": [
+          " declining",
+          " ended",
+          " ending",
+          " Ended",
+          " Ends",
+          " \u067e\u0627\u06cc\u0627\u0646",
+          "\u7d50\u675f",
+          "\u7ed3\u675f\u4e86"
+        ],
+        "true_head_top": [
+          " kinainitan",
+          " Requ",
+          "IPT",
+          "OTS",
+          "AGT",
+          "OTT",
+          "REM",
+          "argas"
+        ],
+        "shuf_embed_nn": [
+          " \u0447\u0440\u0435\u0437",
+          "\u0e1b\u0e31\u0e0d",
+          "\u52c7\u4e8e",
+          " efek",
+          "\u094d\ufffd",
+          "\u093f",
+          "\u6293\u7740",
+          "\u518d\u63a5"
+        ],
+        "shuf_head_top": [
+          "agd",
+          "uil",
+          "aparte",
+          "oys",
+          "oreg",
+          "\u8ba1\u6570",
+          "amines",
+          "\u4e00\u4e32"
+        ]
+      },
+      "l14": {
+        "norm_true": 76.6307,
+        "norm_shuf": 106.299,
+        "norm_ratio": 0.7209,
+        "cos_mean_true": 0.2136,
+        "cos_mean_shuf": 0.1561,
+        "true_embed_nn": [
+          "wof",
+          "\u0983",
+          "\u9761",
+          " ale",
+          "\u0648\u06cc\u0633",
+          "\u5ec9\u6d01",
+          " \u0639\u0636",
+          "matical"
+        ],
+        "true_head_top": [
+          " exchanged",
+          "exchange",
+          "\u7825",
+          "\u4f1e",
+          " exchange",
+          " exch",
+          "\u548c\u670b\u53cb",
+          "ox"
+        ],
+        "shuf_embed_nn": [
+          " llegar",
+          "\u5404\u4e2a\u73af\u8282",
+          " Bei",
+          "\u8089\u8eab",
+          "ABA",
+          " testify",
+          "\u306a\u3089\u306a\u3044",
+          " Baylor"
+        ],
+        "shuf_head_top": [
+          " senses",
+          "URS",
+          " Ri",
+          "Ws",
+          "osil",
+          "ITES",
+          "Ri",
+          "Balt"
+        ]
+      }
+    },
+    {
+      "prompt": "Leonardo da Vinci painted the Mona",
+      "last_token": " Mona",
+      "l1": {
+        "norm_true": 86.7174,
+        "norm_shuf": 86.9829,
+        "norm_ratio": 0.9969,
+        "cos_mean_true": 0.2098,
+        "cos_mean_shuf": 0.2301,
+        "true_embed_nn": [
+          " Frankenstein",
+          "opyright",
+          "\u7684\u5fae\u7b11",
+          "upyter",
+          " \u043e\u0440\u0438\u0433\u0438",
+          " sunglasses",
+          " Erasmus",
+          " Achilles"
+        ],
+        "true_head_top": [
+          " Mell",
+          " inqu",
+          " fuse",
+          "ensky",
+          "-private",
+          " persu",
+          "-Pr",
+          " Collector"
+        ],
+        "shuf_embed_nn": [
+          "\u0e21\u0e37\u0e2d\u0e19",
+          "\u6559\u80b2\u51fa\u7248\u793e",
+          "embl",
+          " \u0985\u09aa",
+          ".question",
+          "\u9a82\u9053",
+          " Ytterligare",
+          " \u0434\u043e\u0441\u0442\u0430"
+        ],
+        "shuf_head_top": [
+          "utar",
+          "/library",
+          "atif",
+          "dfs",
+          "agt",
+          "aty",
+          "/gen",
+          "haps"
+        ]
+      },
+      "l14": {
+        "norm_true": 92.2092,
+        "norm_shuf": 103.1116,
+        "norm_ratio": 0.8943,
+        "cos_mean_true": 0.1922,
+        "cos_mean_shuf": 0.1847,
+        "true_embed_nn": [
+          "\u7b97\u8ba1",
+          "\u5212\u7b97",
+          "umbs",
+          "\u4e45\u4e4b",
+          "\u9707\u60ca",
+          " waterfalls",
+          "ridden",
+          "%%%%"
+        ],
+        "true_head_top": [
+          "arity",
+          " facets",
+          "\u82e5\u5e72\u4e2a",
+          "\u5f97\u591a",
+          "appy",
+          "cts",
+          " strained",
+          "emu"
+        ],
+        "shuf_embed_nn": [
+          "bouw",
+          "heat",
+          "\u063a\u0644",
+          "Heat",
+          "hands",
+          "&P",
+          "\u5112\u5bb6",
+          "\u1ea1o"
+        ],
+        "shuf_head_top": [
+          " Paglinawan",
+          "mine",
+          "etimes",
+          "imid",
+          "\u8336\u7684",
+          "kit",
+          "\u8868\u73b0\u4e86",
+          "onica"
+        ]
+      }
+    },
+    {
+      "prompt": "The highest mountain in Africa is Mount",
+      "last_token": " Mount",
+      "l1": {
+        "norm_true": 83.2141,
+        "norm_shuf": 87.4471,
+        "norm_ratio": 0.9516,
+        "cos_mean_true": 0.2419,
+        "cos_mean_shuf": 0.2318,
+        "true_embed_nn": [
+          " shru",
+          " \u09aa\u09c1\u09b0",
+          "\u5e74\u521d",
+          "\ufffd\u05d6",
+          "\u9664\u5915",
+          " \">\n",
+          " Redirect",
+          "\u5f53\u6708"
+        ],
+        "true_head_top": [
+          "genstein",
+          "342",
+          "ibur",
+          " toler",
+          " republican",
+          "***\n\n",
+          " Patri",
+          " Musa"
+        ],
+        "shuf_embed_nn": [
+          " awakening",
+          "\u8a62\u554f",
+          "orical",
+          " Isles",
+          "\u9080\u8bf7\u4e86",
+          "\u3069\u3093\u306a",
+          " custody",
+          "\u4f8b\u53e5"
+        ],
+        "shuf_head_top": [
+          "\u98de\u53bb",
+          "\u0443\u0448\u043a\u043e",
+          " cabo",
+          "arka",
+          "akis",
+          "arki",
+          "rios",
+          "Bang"
+        ]
+      },
+      "l14": {
+        "norm_true": 89.8896,
+        "norm_shuf": 105.1978,
+        "norm_ratio": 0.8545,
+        "cos_mean_true": 0.2021,
+        "cos_mean_shuf": 0.1606,
+        "true_embed_nn": [
+          "\u69df",
+          " gilt",
+          "epa",
+          "\u7f77\u4e86",
+          "CCA",
+          "\u0631\u0649",
+          "<|place_holder_mm_span_0153|>",
+          "\u62c8"
+        ],
+        "true_head_top": [
+          "chio",
+          "oku",
+          "\u5168\u56fd\u4eba\u6c11",
+          "States",
+          "mee",
+          "\u7ed3\u6784\u6027",
+          "\u5965\u79d8",
+          " States"
+        ],
+        "shuf_embed_nn": [
+          "\u0e2f",
+          "\ufffd\ufffd",
+          "\u552f",
+          "\u88e1",
+          " Gue",
+          "iav",
+          "\u0647\u0646",
+          "\u62f4"
+        ],
+        "shuf_head_top": [
+          " untouched",
+          " bathrooms",
+          " unim",
+          " Raven",
+          " soups",
+          " immersive",
+          " cascade",
+          "iquot"
+        ]
+      }
+    },
+    {
+      "prompt": "The element with atomic number 79 is",
+      "last_token": " is",
+      "l1": {
+        "norm_true": 86.2356,
+        "norm_shuf": 86.4354,
+        "norm_ratio": 0.9977,
+        "cos_mean_true": 0.216,
+        "cos_mean_shuf": 0.2529,
+        "true_embed_nn": [
+          "<|place_holder_mm_span_0076|>",
+          "\u915d\u917f",
+          "\u00e9r\u00eat",
+          "ccio",
+          " \u010dlov",
+          "onnen",
+          "\u0e34\u0e48\u0e21",
+          "\u8a0e\u8ad6"
+        ],
+        "true_head_top": [
+          "\u529f\u81e3",
+          " chrom",
+          "asuk",
+          "ithms",
+          "romo",
+          " Crom",
+          "/O",
+          ":t"
+        ],
+        "shuf_embed_nn": [
+          "\u5478",
+          " lentils",
+          "\u8db3\u8db3",
+          "\u5bb6\u88e1",
+          "\u534a\u6b65",
+          "\u9774",
+          " \u0627\u0644\u0641\u0644\u0643\u0649",
+          "<\uff5cplace\u2581holder\u2581no\u2581616\uff5c>"
+        ],
+        "shuf_head_top": [
+          "\u8001\u5934\u5b50",
+          "\u8001\u592b",
+          "\u8001\u982d",
+          " miniature",
+          " Wort",
+          "\u8001\u5934",
+          "beda",
+          "dec"
+        ]
+      },
+      "l14": {
+        "norm_true": 88.4461,
+        "norm_shuf": 93.8777,
+        "norm_ratio": 0.9421,
+        "cos_mean_true": 0.1744,
+        "cos_mean_shuf": 0.1862,
+        "true_embed_nn": [
+          "\u7a7f\u63d2",
+          "\u09be\u0993",
+          "\u56f2",
+          "isp",
+          "\u0e34\u0e21",
+          "\u09c0\u09ac",
+          "omics",
+          "\ub824"
+        ],
+        "true_head_top": [
+          "isis",
+          " SEL",
+          "_SE",
+          "esi",
+          "anser",
+          "Pay",
+          "\u56db\u7ea7",
+          "\u76f8\u8fd1"
+        ],
+        "shuf_embed_nn": [
+          "\u65e0\u80fd",
+          "pail",
+          " pyl",
+          " pener",
+          ".persistence",
+          "pliance",
+          "smanship",
+          "Pool"
+        ],
+        "shuf_head_top": [
+          "ake",
+          "stal",
+          "\u94c1\u7684",
+          "arag",
+          " straw",
+          "utant",
+          "\u96c6\u4e2d",
+          "-ep"
+        ]
+      }
+    }
+  ],
+  "qwen35_layer_arch": [
+    {
+      "layer": 0,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 1,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 2,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 3,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 4,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 5,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 6,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 7,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 8,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 9,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 10,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 11,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 12,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 13,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 14,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 15,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 16,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 17,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 18,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 19,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 20,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 21,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 22,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 23,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 24,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 25,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 26,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 27,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    },
+    {
+      "layer": 28,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 29,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 30,
+      "attn_kind": "linear_attn",
+      "attn_projs": {
+        "out_proj": [
+          2560,
+          4096
+        ],
+        "in_proj_qkv": [
+          8192,
+          2560
+        ],
+        "in_proj_z": [
+          4096,
+          2560
+        ],
+        "in_proj_b": [
+          32,
+          2560
+        ],
+        "in_proj_a": [
+          32,
+          2560
+        ]
+      }
+    },
+    {
+      "layer": 31,
+      "attn_kind": "self_attn",
+      "attn_projs": {
+        "q_proj": [
+          8192,
+          2560
+        ],
+        "k_proj": [
+          1024,
+          2560
+        ],
+        "v_proj": [
+          1024,
+          2560
+        ],
+        "o_proj": [
+          2560,
+          4096
+        ]
+      }
+    }
+  ],
+  "elapsed_s": 102.89
+}

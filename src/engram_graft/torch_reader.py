@@ -141,9 +141,15 @@ class FFNOnlyControl(nn.Module):
         h: torch.Tensor,
         e_true: torch.Tensor | None = None,
         *,
+        mode: str = "true",
         return_gate: bool = False,
         **_: object,
     ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        if mode == "disabled":
+            if return_gate:
+                zeros = torch.zeros((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
+                return h, zeros
+            return h
         orig_dtype = h.dtype
         h_n = self.norm_h(h)
         v = self.w_out(F.silu(self.w_1(h_n)) * self.w_2(h_n))
@@ -197,3 +203,272 @@ class UngatedLinearEngramReader(nn.Module):
             ones = torch.ones((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
             return out, ones
         return out
+
+
+class DonorProjectedLinearReader(nn.Module):
+    """Strictly zero-mean, bias-free, always-on linear reader over donor-projected v_donor [B, L, d_donor].
+
+    Uses DeepSeek-V4.1's pretrained W_V output centered by empirical v_mean and optionally initialized along
+    the closed-form shared-vocabulary ridge bridge W_align_lex [d_donor, d_model].
+    Zero-initialized alpha and w_up guarantee exact KL == 0.0 at step 0, and strict linearity in centered
+    v_c ensures E[v(e_shuf)] == 0 (immune to SwiGLU constant-bias cheating).
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        d_donor: int = 5120,
+        rank: int = 512,
+        v_mean: torch.Tensor | None = None,
+        w_align_lex: torch.Tensor | None = None,
+        out_scale: float = 1.0,
+    ) -> None:
+        super().__init__()
+        self.d_model = d_model
+        self.d_donor = d_donor
+        self.rank = rank
+        self.out_scale = float(out_scale)
+
+        vm = torch.zeros(d_donor, dtype=torch.float32) if v_mean is None else v_mean.detach().float().clone()
+        self.register_buffer("v_mean", vm)
+        if w_align_lex is None:
+            wa = torch.zeros(d_donor, d_model, dtype=torch.float32)
+        else:
+            wa = w_align_lex.detach().float().clone()
+            # Normalize output RMS per donor RMS-normed unit vector to stable residual scale
+            col_norm = wa.pow(2).mean().sqrt().clamp(min=1e-6)
+            wa = wa / col_norm
+        self.register_buffer("w_align_lex", wa)
+
+        self.alpha = nn.Parameter(torch.zeros(1, dtype=torch.float32))
+        self.w_down = nn.Linear(d_donor, rank, bias=False)
+        self.w_up = nn.Linear(rank, d_model, bias=False)
+        nn.init.zeros_(self.w_up.weight)
+
+    @staticmethod
+    def _center_rms(v: torch.Tensor, v_mean: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
+        vc = v.float() - v_mean.float()
+        return vc * torch.rsqrt(vc.pow(2).mean(dim=-1, keepdim=True) + eps)
+
+    def _compute_value(self, v_donor: torch.Tensor) -> torch.Tensor:
+        vc = self._center_rms(v_donor, self.v_mean)
+        return self.out_scale * (self.alpha * (vc @ self.w_align_lex) + self.w_up(self.w_down(vc)))
+
+    def forward(
+        self,
+        h: torch.Tensor,
+        v_true: torch.Tensor,
+        *,
+        v_shuf: torch.Tensor | None = None,
+        mode: str = "true",
+        return_gate: bool = False,
+        **_: object,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        orig_dtype = h.dtype
+        if mode == "disabled":
+            if return_gate:
+                return h, torch.zeros((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
+            return h
+        if mode == "true":
+            vd = v_true
+        elif mode in ("shuffled", "dose_matched_sham"):
+            if v_shuf is None:
+                raise ValueError(f"{mode} mode requires v_shuf")
+            vd = v_shuf
+        else:
+            raise ValueError(f"Unknown mode: {mode!r}")
+
+        v = self._compute_value(vd)
+        out = (h.float() + v).to(orig_dtype)
+        if return_gate:
+            ones = torch.ones((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
+            return out, ones
+        return out
+
+
+class DonorProjectedGatedReader(nn.Module):
+    """Donor-key-aligned sparse sentinel gate x strictly zero-mean linear value reader.
+
+    Combines:
+      - Gate: DeepSeek-V4.1 HC-stream keys k_donor [B, L, hc, d_donor] collapsed by learnable s_k [hc],
+        projected through (W_align_lex + w_k_down @ w_k_up) so keys start semantically aligned at step 0,
+        scored with signed-sqrt sigmoid against rms_norm(h) * w_g, plus annealed hard deadzone tau.
+      - Value: Strictly zero-mean, bias-free linear map over centered v_donor [B, L, d_donor].
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        d_donor: int = 5120,
+        hc_mult: int = 4,
+        rank: int = 512,
+        k_rank: int = 128,
+        tau: float = 0.10,
+        init_bias: float = -0.5,
+        v_mean: torch.Tensor | None = None,
+        w_align_lex: torch.Tensor | None = None,
+        out_scale: float = 1.0,
+    ) -> None:
+        super().__init__()
+        self.d_model = d_model
+        self.d_donor = d_donor
+        self.hc_mult = hc_mult
+        self.rank = rank
+        self.k_rank = k_rank
+        self.tau = tau
+        self.out_scale = float(out_scale)
+
+        vm = torch.zeros(d_donor, dtype=torch.float32) if v_mean is None else v_mean.detach().float().clone()
+        self.register_buffer("v_mean", vm)
+        if w_align_lex is None:
+            wa = torch.zeros(d_donor, d_model, dtype=torch.float32)
+        else:
+            wa = w_align_lex.detach().float().clone()
+            col_norm = wa.pow(2).mean().sqrt().clamp(min=1e-6)
+            wa = wa / col_norm
+        self.register_buffer("w_align_lex", wa)
+
+        # Gate parameters
+        self.norm_h = RMSNormFP32(d_model, learnable=True)
+        self.s_k = nn.Parameter(torch.full((hc_mult,), 1.0 / hc_mult, dtype=torch.float32))
+        self.w_k_down = nn.Linear(d_donor, k_rank, bias=False)
+        self.w_k_up = nn.Linear(k_rank, d_model, bias=False)
+        nn.init.zeros_(self.w_k_up.weight)
+        self.w_g = nn.Parameter(torch.ones(d_model, dtype=torch.float32))
+        self.gate_bias = nn.Parameter(torch.tensor(init_bias, dtype=torch.float32))
+
+        # Strictly zero-mean linear value parameters
+        self.alpha = nn.Parameter(torch.zeros(1, dtype=torch.float32))
+        self.w_down = nn.Linear(d_donor, rank, bias=False)
+        self.w_up = nn.Linear(rank, d_model, bias=False)
+        nn.init.zeros_(self.w_up.weight)
+
+    def _compute_gate(
+        self,
+        h: torch.Tensor,
+        k_donor: torch.Tensor,
+        *,
+        tau: float | None = None,
+        hard_deadzone: bool = True,
+        eps: float = 1e-6,
+    ) -> torch.Tensor:
+        h_n = self.norm_h(h)
+        k_mix = torch.einsum("j,bljd->bld", self.s_k.float(), k_donor.float())
+        k_proj = (k_mix @ self.w_align_lex) + self.w_k_up(self.w_k_down(k_mix))
+        k_n = k_proj * torch.rsqrt(k_proj.pow(2).mean(dim=-1, keepdim=True) + eps)
+        dot = (h_n * self.w_g.float() * k_n).sum(dim=-1, keepdim=True) / (self.d_model ** 0.5)
+        mag = torch.sqrt(torch.clamp(dot.abs(), min=1e-6))
+        signed = torch.where(dot < 0.0, -mag, mag)
+        g_raw = torch.sigmoid(signed + self.gate_bias.float())
+        eff_tau = self.tau if tau is None else tau
+        if hard_deadzone and eff_tau > 0.0:
+            return F.relu(g_raw - eff_tau) / max(1e-6, 1.0 - eff_tau)
+        return g_raw
+
+    def _compute_value(self, v_donor: torch.Tensor) -> torch.Tensor:
+        vc = DonorProjectedLinearReader._center_rms(v_donor, self.v_mean)
+        return self.out_scale * (self.alpha * (vc @ self.w_align_lex) + self.w_up(self.w_down(vc)))
+
+    def forward(
+        self,
+        h: torch.Tensor,
+        v_true: torch.Tensor,
+        *,
+        k_true: torch.Tensor | None = None,
+        v_shuf: torch.Tensor | None = None,
+        k_shuf: torch.Tensor | None = None,
+        mode: str = "true",
+        tau: float | None = None,
+        hard_deadzone: bool = True,
+        return_gate: bool = False,
+        **_: object,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        orig_dtype = h.dtype
+        if mode == "disabled":
+            if return_gate:
+                return h, torch.zeros((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
+            return h
+        if mode == "true":
+            if k_true is None:
+                raise ValueError("true mode requires k_true")
+            k_sel, v_sel = k_true, v_true
+        elif mode == "shuffled":
+            if k_shuf is None or v_shuf is None:
+                raise ValueError("shuffled mode requires k_shuf and v_shuf")
+            k_sel, v_sel = k_shuf, v_shuf
+        elif mode == "dose_matched_sham":
+            if k_true is None or v_shuf is None:
+                raise ValueError("dose_matched_sham mode requires k_true and v_shuf")
+            k_sel, v_sel = k_true, v_shuf
+        else:
+            raise ValueError(f"Unknown mode: {mode!r}")
+
+        g = self._compute_gate(h, k_sel, tau=tau, hard_deadzone=hard_deadzone)
+        v = self._compute_value(v_sel)
+        out = (h.float() + g * v).to(orig_dtype)
+        if return_gate:
+            return out, g
+        return out
+
+
+class LoRALinearWrapper(nn.Module):
+    """Volta-safe FP32 LoRA wrapper around a frozen FP16 nn.Linear layer (exact identity at step 0)."""
+
+    def __init__(self, base: nn.Linear, rank: int = 16, alpha: float = 16.0) -> None:
+        super().__init__()
+        self.base = base
+        for p in self.base.parameters():
+            p.requires_grad_(False)
+        self.rank = rank
+        self.scaling = alpha / max(1, rank)
+        self.enabled = True
+        self.lora_a = nn.Parameter(torch.empty(rank, base.in_features, dtype=torch.float32))
+        self.lora_b = nn.Parameter(torch.zeros(base.out_features, rank, dtype=torch.float32))
+        nn.init.kaiming_uniform_(self.lora_a, a=5.0 ** 0.5)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        out = self.base(x)
+        if not self.enabled:
+            return out
+        xf = x.float()
+        delta = F.linear(F.linear(xf, self.lora_a), self.lora_b) * self.scaling
+        return (out.float() + delta).to(out.dtype)
+
+
+def set_lora_enabled(wrappers: nn.ModuleList, enabled: bool) -> None:
+    """Enable or bypass all LoRALinearWrapper modules in place (e.g. for clean base KL eval)."""
+    for w in wrappers:
+        if isinstance(w, LoRALinearWrapper):
+            w.enabled = enabled
+
+
+def attach_matched_lora(
+    layers: nn.ModuleList,
+    start_layer: int,
+    target_proj_names: tuple[str, ...],
+    *,
+    rank: int = 16,
+    alpha: float = 16.0,
+) -> nn.ModuleList:
+    """Wrap matching nn.Linear projections inside layers[start_layer:] with FP32 LoRALinearWrapper.
+
+    Returns a ModuleList holding references to all newly created wrappers for optimizer/saving.
+    """
+    wrappers = nn.ModuleList()
+    target_set = frozenset(target_proj_names)
+    for li in range(start_layer, len(layers)):
+        lyr = layers[li]
+        for sub_name in ("self_attn", "linear_attn"):
+            sub = getattr(lyr, sub_name, None)
+            if sub is None:
+                continue
+            for pname in list(dict(sub.named_children()).keys()):
+                if pname in target_set:
+                    pmod = getattr(sub, pname)
+                    if isinstance(pmod, nn.Linear):
+                        w = LoRALinearWrapper(pmod, rank=rank, alpha=alpha).to(
+                            device=pmod.weight.device
+                        )
+                        setattr(sub, pname, w)
+                        wrappers.append(w)
+    return wrappers

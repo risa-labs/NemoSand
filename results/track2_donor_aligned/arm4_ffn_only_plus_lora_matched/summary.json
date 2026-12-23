@@ -1,0 +1,132 @@
+{
+  "tag": "arm4_ffn_only_plus_lora_matched",
+  "arm": "ffn_only",
+  "use_lora": true,
+  "match_gated": true,
+  "hooks": {
+    "2": 0,
+    "30": 1
+  },
+  "layer_out_scales": {
+    "2": 0.065,
+    "30": 1.069
+  },
+  "n_reader_params": 9835520,
+  "n_lora_params": 3145728,
+  "steps": 2500,
+  "tokens_seen": 5120000,
+  "lambda_kl": 20.0,
+  "wall_s": 5599.81,
+  "anchor_kl": {
+    "true": 0.005872,
+    "disabled": 0.001532
+  },
+  "enwiki_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 100509,
+      "base_nll": 2.199,
+      "mean_nll": 2.13902,
+      "delta_vs_base": -0.05998,
+      "hi_surprisal_tokens": 19592,
+      "hi_base_nll": 6.73535,
+      "hi_mean_nll": 6.39845,
+      "hi_delta_vs_base": -0.3369
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 100509,
+      "base_nll": 2.199,
+      "mean_nll": 2.18271,
+      "delta_vs_base": -0.01628,
+      "hi_surprisal_tokens": 19592,
+      "hi_base_nll": 6.73535,
+      "hi_mean_nll": 6.65855,
+      "hi_delta_vs_base": -0.0768
+    }
+  },
+  "paired_enwiki": null,
+  "popqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 671,
+      "base_nll": 3.29271,
+      "mean_nll": 3.22163,
+      "delta_vs_base": -0.07108,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.06991,
+      "hi_mean_nll": 6.77849,
+      "hi_delta_vs_base": -0.29142
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 671,
+      "base_nll": 3.29271,
+      "mean_nll": 3.22337,
+      "delta_vs_base": -0.06935,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.06991,
+      "hi_mean_nll": 6.89226,
+      "hi_delta_vs_base": -0.17765
+    }
+  },
+  "triviaqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 872,
+      "base_nll": 4.61215,
+      "mean_nll": 4.35834,
+      "delta_vs_base": -0.25381,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45346,
+      "hi_mean_nll": 8.86391,
+      "hi_delta_vs_base": -0.58955
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 872,
+      "base_nll": 4.61215,
+      "mean_nll": 4.50424,
+      "delta_vs_base": -0.10791,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45346,
+      "hi_mean_nll": 9.22297,
+      "hi_delta_vs_base": -0.23049
+    }
+  },
+  "qa_gen": {
+    "true": {
+      "popqa_acc": 0.205,
+      "triviaqa_acc": 0.5,
+      "popqa_vs_base": {
+        "a_wins": 3,
+        "b_wins": 3,
+        "both": 38,
+        "neither": 156
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 4,
+        "both": 95,
+        "neither": 96
+      }
+    },
+    "disabled": {
+      "popqa_acc": 0.21,
+      "triviaqa_acc": 0.515,
+      "popqa_vs_base": {
+        "a_wins": 1,
+        "b_wins": 0,
+        "both": 41,
+        "neither": 158
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 4,
+        "b_wins": 0,
+        "both": 99,
+        "neither": 97
+      }
+    }
+  },
+  "top_20_enwiki_wins_true_vs_sham": []
+}
