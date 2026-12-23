@@ -1,0 +1,71 @@
+{
+  "tag": "smoke_mh_ctx_l2_l10_l22",
+  "arm": "donor_mh_ctx",
+  "hook_layers": [
+    2,
+    10,
+    22
+  ],
+  "hook_slots": [
+    0,
+    1,
+    1
+  ],
+  "steps": 20,
+  "surprisal_beta": 0.0,
+  "reader_params": 34444815,
+  "reader_trainable": 34444815,
+  "lora_trainable": 0,
+  "peak_vram_gb": 19.18,
+  "step0_anchor": {
+    "overall_kl": 8e-06,
+    "by_stratum": {
+      "chat": {
+        "kl": 9e-06,
+        "mean_g": 0.592
+      },
+      "code": {
+        "kl": 6e-06,
+        "mean_g": 0.6065
+      },
+      "math": {
+        "kl": 9e-06,
+        "mean_g": 0.5444
+      },
+      "prose": {
+        "kl": 8e-06,
+        "mean_g": 0.5468
+      }
+    }
+  },
+  "final_enwiki_perm_sham": {
+    "base_nll": 2.03025,
+    "true_nll": 1.99848,
+    "true_minus_base": -0.03178,
+    "perm_sham_nll": 2.03631,
+    "perm_sham_minus_base": 0.00606,
+    "true_minus_perm_sham": -0.03783
+  },
+  "final_anchor_by_stratum": {
+    "overall_kl": 0.001172,
+    "by_stratum": {
+      "chat": {
+        "kl": 0.001937,
+        "mean_g": 0.5917
+      },
+      "code": {
+        "kl": 0.000433,
+        "mean_g": 0.6057
+      },
+      "math": {
+        "kl": 0.000759,
+        "mean_g": 0.5437
+      },
+      "prose": {
+        "kl": 0.001765,
+        "mean_g": 0.5463
+      }
+    }
+  },
+  "elapsed_s": 58.79
+}

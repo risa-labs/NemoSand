@@ -1,0 +1,780 @@
+{
+  "alpha_frac": 0.03,
+  "snr_by_domain": {
+    "enwiki": {
+      "l1": {
+        "n_tokens": 25007,
+        "mean_norm_true": 77.3858,
+        "mean_norm_shuf": 89.6743,
+        "norm_ratio": 0.863,
+        "mean_centered_norm_true": 74.6365,
+        "mean_centered_norm_shuf": 87.5372
+      },
+      "l14": {
+        "n_tokens": 25007,
+        "mean_norm_true": 77.1858,
+        "mean_norm_shuf": 103.0495,
+        "norm_ratio": 0.749,
+        "mean_centered_norm_true": 75.2787,
+        "mean_centered_norm_shuf": 101.4695
+      }
+    },
+    "zhwiki": {
+      "l1": {
+        "n_tokens": 25600,
+        "mean_norm_true": 84.4975,
+        "mean_norm_shuf": 89.6125,
+        "norm_ratio": 0.9429,
+        "mean_centered_norm_true": 82.0625,
+        "mean_centered_norm_shuf": 87.4782
+      },
+      "l14": {
+        "n_tokens": 25600,
+        "mean_norm_true": 90.3925,
+        "mean_norm_shuf": 102.9114,
+        "norm_ratio": 0.8784,
+        "mean_centered_norm_true": 88.6559,
+        "mean_centered_norm_shuf": 101.3274
+      }
+    },
+    "pubmed": {
+      "l1": {
+        "n_tokens": 25600,
+        "mean_norm_true": 78.4205,
+        "mean_norm_shuf": 89.74,
+        "norm_ratio": 0.8739,
+        "mean_centered_norm_true": 75.7622,
+        "mean_centered_norm_shuf": 87.5916
+      },
+      "l14": {
+        "n_tokens": 25600,
+        "mean_norm_true": 79.4269,
+        "mean_norm_shuf": 103.0049,
+        "norm_ratio": 0.7711,
+        "mean_centered_norm_true": 77.5585,
+        "mean_centered_norm_shuf": 101.4176
+      }
+    },
+    "tech_docs": {
+      "l1": {
+        "n_tokens": 25400,
+        "mean_norm_true": 79.3735,
+        "mean_norm_shuf": 89.7245,
+        "norm_ratio": 0.8846,
+        "mean_centered_norm_true": 76.7766,
+        "mean_centered_norm_shuf": 87.5845
+      },
+      "l14": {
+        "n_tokens": 25400,
+        "mean_norm_true": 78.9718,
+        "mean_norm_shuf": 102.9818,
+        "norm_ratio": 0.7669,
+        "mean_centered_norm_true": 77.1342,
+        "mean_centered_norm_shuf": 101.3944
+      }
+    },
+    "popqa_bottom3": {
+      "l1": {
+        "n_tokens": 849,
+        "mean_norm_true": 78.8189,
+        "mean_norm_shuf": 90.4504,
+        "norm_ratio": 0.8714,
+        "mean_centered_norm_true": 76.0878,
+        "mean_centered_norm_shuf": 88.2859
+      },
+      "l14": {
+        "n_tokens": 849,
+        "mean_norm_true": 79.5398,
+        "mean_norm_shuf": 103.7597,
+        "norm_ratio": 0.7666,
+        "mean_centered_norm_true": 77.6584,
+        "mean_centered_norm_shuf": 102.2429
+      }
+    },
+    "ood_nonce": {
+      "l1": {
+        "n_tokens": 196,
+        "mean_norm_true": 84.674,
+        "mean_norm_shuf": 89.9299,
+        "norm_ratio": 0.9416,
+        "mean_centered_norm_true": 82.3361,
+        "mean_centered_norm_shuf": 87.7606
+      },
+      "l14": {
+        "n_tokens": 196,
+        "mean_norm_true": 88.9606,
+        "mean_norm_shuf": 103.6151,
+        "norm_ratio": 0.8586,
+        "mean_centered_norm_true": 87.219,
+        "mean_centered_norm_shuf": 102.0473
+      }
+    }
+  },
+  "zero_shot_l2_l10_l22_perm_sham": {
+    "enwiki": [
+      {
+        "donor_slot": "l1",
+        "inject_layer": 2,
+        "layer_rms": 0.0651,
+        "alpha": 0.00195,
+        "nll_true": 2.14925,
+        "nll_perm_sham": 2.14986,
+        "base_nll": 2.14946,
+        "true_minus_perm_sham": -0.00061,
+        "true_minus_base": -0.00021
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 10,
+        "layer_rms": 0.1792,
+        "alpha": 0.00538,
+        "nll_true": 2.1494,
+        "nll_perm_sham": 2.14964,
+        "base_nll": 2.14946,
+        "true_minus_perm_sham": -0.00024,
+        "true_minus_base": -6e-05
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 22,
+        "layer_rms": 0.4657,
+        "alpha": 0.01397,
+        "nll_true": 2.1495,
+        "nll_perm_sham": 2.15006,
+        "base_nll": 2.14946,
+        "true_minus_perm_sham": -0.00056,
+        "true_minus_base": 4e-05
+      }
+    ],
+    "zhwiki": [
+      {
+        "donor_slot": "l1",
+        "inject_layer": 2,
+        "layer_rms": 0.071,
+        "alpha": 0.00213,
+        "nll_true": 2.77921,
+        "nll_perm_sham": 2.77911,
+        "base_nll": 2.77903,
+        "true_minus_perm_sham": 0.0001,
+        "true_minus_base": 0.00018
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 10,
+        "layer_rms": 0.1754,
+        "alpha": 0.00526,
+        "nll_true": 2.77908,
+        "nll_perm_sham": 2.77937,
+        "base_nll": 2.77903,
+        "true_minus_perm_sham": -0.00029,
+        "true_minus_base": 5e-05
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 22,
+        "layer_rms": 0.4731,
+        "alpha": 0.01419,
+        "nll_true": 2.77887,
+        "nll_perm_sham": 2.77959,
+        "base_nll": 2.77903,
+        "true_minus_perm_sham": -0.00072,
+        "true_minus_base": -0.00016
+      }
+    ],
+    "pubmed": [
+      {
+        "donor_slot": "l1",
+        "inject_layer": 2,
+        "layer_rms": 0.0655,
+        "alpha": 0.00196,
+        "nll_true": 1.98678,
+        "nll_perm_sham": 1.98689,
+        "base_nll": 1.98695,
+        "true_minus_perm_sham": -0.00011,
+        "true_minus_base": -0.00017
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 10,
+        "layer_rms": 0.1789,
+        "alpha": 0.00537,
+        "nll_true": 1.98706,
+        "nll_perm_sham": 1.98699,
+        "base_nll": 1.98695,
+        "true_minus_perm_sham": 7e-05,
+        "true_minus_base": 0.00011
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 22,
+        "layer_rms": 0.4829,
+        "alpha": 0.01449,
+        "nll_true": 1.98712,
+        "nll_perm_sham": 1.98698,
+        "base_nll": 1.98695,
+        "true_minus_perm_sham": 0.00014,
+        "true_minus_base": 0.00017
+      }
+    ],
+    "tech_docs": [
+      {
+        "donor_slot": "l1",
+        "inject_layer": 2,
+        "layer_rms": 0.0662,
+        "alpha": 0.00199,
+        "nll_true": 2.08026,
+        "nll_perm_sham": 2.07997,
+        "base_nll": 2.08025,
+        "true_minus_perm_sham": 0.00029,
+        "true_minus_base": 1e-05
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 10,
+        "layer_rms": 0.178,
+        "alpha": 0.00534,
+        "nll_true": 2.07993,
+        "nll_perm_sham": 2.08004,
+        "base_nll": 2.08025,
+        "true_minus_perm_sham": -0.00011,
+        "true_minus_base": -0.00032
+      },
+      {
+        "donor_slot": "l14",
+        "inject_layer": 22,
+        "layer_rms": 0.4891,
+        "alpha": 0.01467,
+        "nll_true": 2.07992,
+        "nll_perm_sham": 2.08039,
+        "base_nll": 2.08025,
+        "true_minus_perm_sham": -0.00047,
+        "true_minus_base": -0.00033
+      }
+    ]
+  },
+  "logit_lens_examples": {
+    "enwiki": [
+      {
+        "excerpt": " administrative personnel held in academia at Danish institutions",
+        "l14_embed_nn": [
+          " Pere",
+          "ylate",
+          "لاع",
+          "teins",
+          "asties"
+        ],
+        "l14_head_top": [
+          "efe",
+          "obia",
+          "ebe",
+          "bones",
+          "ccal"
+        ]
+      },
+      {
+        "excerpt": " in Ebersberg in the parish of",
+        "l14_embed_nn": [
+          " Mull",
+          " بیماری",
+          " przes",
+          " множе",
+          " клет"
+        ],
+        "l14_head_top": [
+          "ië",
+          "mani",
+          " Composite",
+          " Alien",
+          "Composite"
+        ]
+      },
+      {
+        "excerpt": " non-political, non-profit, non",
+        "l14_embed_nn": [
+          " TI",
+          "元和",
+          "aleb",
+          "uminate",
+          "��"
+        ],
+        "l14_head_top": [
+          "ebra",
+          " stra",
+          "刀",
+          " Pers",
+          "acic"
+        ]
+      },
+      {
+        "excerpt": " a former British right-handed foil fencer",
+        "l14_embed_nn": [
+          "áncer",
+          "<｜place▁holder▁no▁372｜>",
+          "Sr",
+          "德斯",
+          "<｜place▁holder▁no▁320｜>"
+        ],
+        "l14_head_top": [
+          "ydro",
+          "oa",
+          " cad",
+          "acked",
+          " discouraged"
+        ]
+      },
+      {
+        "excerpt": " from her role as chairman on February ",
+        "l14_embed_nn": [
+          " February",
+          "二月",
+          " Feb",
+          " Februar",
+          " февраля"
+        ],
+        "l14_head_top": [
+          " redundancy",
+          "teg",
+          "pes",
+          " Tid",
+          "-ci"
+        ]
+      }
+    ],
+    "zhwiki": [
+      {
+        "excerpt": "）製作的一個晚間新聞節目，",
+        "l14_embed_nn": [
+          "дь",
+          "ním",
+          " NSW",
+          "льта",
+          " impecc"
+        ],
+        "l14_head_top": [
+          "ning",
+          " Adaptation",
+          " Revision",
+          "販",
+          " Pitch"
+        ]
+      },
+      {
+        "excerpt": "，江西省抚州市临川区人，",
+        "l14_embed_nn": [
+          "որ�",
+          " Crescent",
+          "事實",
+          "安危",
+          "�"
+        ],
+        "l14_head_top": [
+          "和省",
+          "洼",
+          "鹉",
+          " scattering",
+          "bots"
+        ]
+      },
+      {
+        "excerpt": "年埃瓦吉地震或20",
+        "l14_embed_nn": [
+          "免疫力",
+          "狼",
+          "雪花",
+          " DY",
+          "сол"
+        ],
+        "l14_head_top": [
+          "jes",
+          " bench",
+          "两张",
+          "Kondado",
+          " Clarendon"
+        ]
+      },
+      {
+        "excerpt": "他在他的房子里開始設計極限",
+        "l14_embed_nn": [
+          " neighbor",
+          "<|place_holder_mm_span_0202|>",
+          "开场",
+          "�্ক",
+          "spun"
+        ],
+        "l14_head_top": [
+          "odal",
+          "adura",
+          "efa",
+          " Hopkins",
+          "ort"
+        ]
+      },
+      {
+        "excerpt": "文：），此经在上座部",
+        "l14_embed_nn": [
+          "টা",
+          "那么就",
+          "大會",
+          "真的要",
+          "Wake"
+        ],
+        "l14_head_top": [
+          " unflagged",
+          "zor",
+          " dripping",
+          "宁可",
+          "结"
+        ]
+      }
+    ],
+    "pubmed": [
+      {
+        "excerpt": " dynamic network that is continuously remodeling throughout each",
+        "l14_embed_nn": [
+          " може",
+          "也不會",
+          "ieten",
+          "ียด",
+          " Jewel"
+        ],
+        "l14_head_top": [
+          "uron",
+          " Schutz",
+          " anchored",
+          "生出",
+          "毙"
+        ]
+      },
+      {
+        "excerpt": " metabolism, and development are affected by both",
+        "l14_embed_nn": [
+          " Kup",
+          "iset",
+          "kon",
+          " Baxter",
+          "牺"
+        ],
+        "l14_head_top": [
+          "bul",
+          " bul",
+          "Bul",
+          "bullet",
+          " Bul"
+        ]
+      },
+      {
+        "excerpt": ". Around one billion people worldwide have a",
+        "l14_embed_nn": [
+          "杀的",
+          "等其他",
+          " crítica",
+          " competent",
+          " muerte"
+        ],
+        "l14_head_top": [
+          "ulp",
+          "两支",
+          "iru",
+          "iliter",
+          "conds"
+        ]
+      },
+      {
+        "excerpt": " \"wet\" or \"exudative",
+        "l14_embed_nn": [
+          "224",
+          "24",
+          "ায়",
+          "ょ",
+          "Hon"
+        ],
+        "l14_head_top": [
+          " EW",
+          " Age",
+          " JP",
+          "catch",
+          "对本"
+        ]
+      },
+      {
+        "excerpt": " widespread applications in both academic research and industry",
+        "l14_embed_nn": [
+          "<|place_holder_mm_span_0044|>",
+          "이고",
+          " �",
+          "φο",
+          " déc"
+        ],
+        "l14_head_top": [
+          " licence",
+          "ygen",
+          " license",
+          " Asia",
+          "lld"
+        ]
+      }
+    ],
+    "tech_docs": [
+      {
+        "excerpt": ".\nIf you have an issue with",
+        "l14_embed_nn": [
+          "Equ",
+          "世事",
+          "荣誉称号",
+          "尚书",
+          "生殖"
+        ],
+        "l14_head_top": [
+          "倡",
+          "ilen",
+          " depolar",
+          "jour",
+          " Campaign"
+        ]
+      },
+      {
+        "excerpt": "notebook](https://github.com/j",
+        "l14_embed_nn": [
+          "平县",
+          " ತ",
+          "<｜place▁holder▁no▁357｜>",
+          " ਜ",
+          "蓄"
+        ],
+        "l14_head_top": [
+          "uli",
+          "inz",
+          "pill",
+          " Rud",
+          "rud"
+        ]
+      },
+      {
+        "excerpt": " provides setters and getters for all active values",
+        "l14_embed_nn": [
+          "rizz",
+          "ൂ",
+          "gart",
+          "解决",
+          "stav"
+        ],
+        "l14_head_top": [
+          " Desk",
+          "pek",
+          " desk",
+          "awl",
+          " pk"
+        ]
+      },
+      {
+        "excerpt": "/membrane-caps-audio-m",
+        "l14_embed_nn": [
+          "<｜place▁holder▁no▁747｜>",
+          "achev",
+          "úa",
+          "otros",
+          "<｜place▁holder▁no▁616｜>"
+        ],
+        "l14_head_top": [
+          "不利",
+          " lic",
+          "�",
+          "两岸",
+          "钩"
+        ]
+      },
+      {
+        "excerpt": " for Amazon Chime SDK Meetings.\n\n",
+        "l14_embed_nn": [
+          "製品",
+          " مُعرِّف",
+          "\\\\\\\\\\\\\\\\",
+          "SOC",
+          "Rad"
+        ],
+        "l14_head_top": [
+          "glass",
+          "-glass",
+          " distracted",
+          " distract",
+          "eh"
+        ]
+      }
+    ],
+    "popqa_bottom3": [
+      {
+        "excerpt": " was the composer of Look Around You?",
+        "l14_embed_nn": [
+          " Kud",
+          "�",
+          " Umb",
+          "contents",
+          " Exodus"
+        ],
+        "l14_head_top": [
+          "的公",
+          "omot",
+          " Standing",
+          " BER",
+          " grat"
+        ]
+      },
+      {
+        "excerpt": "Who is the author of Next?",
+        "l14_embed_nn": [
+          "<|place_holder_mm_span_0240|>",
+          " শুরু",
+          " আছে",
+          "最喜欢的",
+          " Sparks"
+        ],
+        "l14_head_top": [
+          "(Console",
+          "Spin",
+          "庄",
+          "741",
+          "IDA"
+        ]
+      },
+      {
+        "excerpt": "Who was the producer of Setup?",
+        "l14_embed_nn": [
+          "至关重要的",
+          " índ",
+          "路易",
+          " Jad",
+          "个月内"
+        ],
+        "l14_head_top": [
+          "Beskjeftigelse",
+          "emat",
+          "̃",
+          "Kasipak",
+          "esus"
+        ]
+      },
+      {
+        "excerpt": " the producer of The Wedding Banquet?",
+        "l14_embed_nn": [
+          "<|place_holder_mm_span_0025|>",
+          "回憶",
+          "rably",
+          "ríguez",
+          "我真"
+        ],
+        "l14_head_top": [
+          "{Doxy",
+          "umi",
+          "-fer",
+          " Polly",
+          " supr"
+        ]
+      },
+      {
+        "excerpt": " screenwriter for 15 Minutes?",
+        "l14_embed_nn": [
+          " Belie",
+          "ungi",
+          " Aleg",
+          "าการ",
+          " laut"
+        ],
+        "l14_head_top": [
+          " dwell",
+          "-na",
+          " Indo",
+          "000",
+          "880"
+        ]
+      }
+    ],
+    "ood_nonce": [
+      {
+        "excerpt": "jvkpw mtrbfhld",
+        "l14_embed_nn": [
+          "礁",
+          "meg",
+          " acciones",
+          "iative",
+          "习性"
+        ],
+        "l14_head_top": [
+          " Central",
+          "ogn",
+          "Central",
+          "全院",
+          " modular"
+        ]
+      },
+      {
+        "excerpt": "2 zzz00471",
+        "l14_embed_nn": [
+          " illegally",
+          "Inform",
+          "不及待",
+          "相较于",
+          "gro"
+        ],
+        "l14_head_top": [
+          "塔尔",
+          "ctu",
+          "utu",
+          "bial",
+          "gb"
+        ]
+      },
+      {
+        "excerpt": "fkrtn xomqvzpw",
+        "l14_embed_nn": [
+          "bouw",
+          "paces",
+          "peed",
+          "سرعة",
+          "ięcy"
+        ],
+        "l14_head_top": [
+          "<｜/box｜>",
+          " Benton",
+          "osit",
+          "犹如",
+          "Elev"
+        ]
+      },
+      {
+        "excerpt": "kjhgfdsa poiuytre",
+        "l14_embed_nn": [
+          "为人民",
+          "/\">",
+          "》",
+          ".display",
+          ")–"
+        ],
+        "l14_head_top": [
+          "Mini",
+          " mini",
+          " Mini",
+          "宠",
+          "mini"
+        ]
+      },
+      {
+        "excerpt": "vbnmzxas qwertypl",
+        "l14_embed_nn": [
+          "quist",
+          "下手",
+          "叼",
+          "gester",
+          " Parl"
+        ],
+        "l14_head_top": [
+          "_term",
+          "013",
+          "撑着",
+          "当家",
+          " Horace"
+        ]
+      }
+    ]
+  },
+  "elapsed_s": 193.02
+}

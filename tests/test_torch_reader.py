@@ -245,3 +245,93 @@ def test_context_modulated_donor_reader_anti_cheat_and_sham() -> None:
     loss.backward()
     for p in (r.w_ctx.weight, r.w_k_up.weight, r.w_up.weight, r.alpha, r.gate_bias):
         assert p.grad is not None and torch.isfinite(p.grad).all()
+
+
+def test_multihead_context_donor_reader_anti_cheat_and_zero_mean() -> None:
+    from engram_graft.torch_reader import MultiHeadContextDonorReader
+
+    torch.manual_seed(11)
+    wa = torch.randn(128, 64, dtype=torch.float32)
+    # Construct a bimodal scale-correlated distribution where raw rms_norm(v - v_mean) has large non-zero mean
+    base_raw = torch.randn(256, 128, dtype=torch.float32) * 0.2
+    hi_mask = torch.arange(256).unsqueeze(1) < 51
+    v_skew = torch.where(hi_mask, base_raw * 5.0 + 4.0, base_raw - 1.0)
+    vm_true = v_skew.mean(dim=0)
+    vc_raw = v_skew - vm_true
+    vc_raw = vc_raw * torch.rsqrt(vc_raw.pow(2).mean(dim=-1, keepdim=True) + 1e-6)
+    vpm_true = vc_raw.mean(dim=0)
+    # Verify the bimodal scale-skew actually produces a large post-RMS mean that v_post_mean removes
+    assert float(vpm_true.abs().mean().item()) > 0.05
+
+    shuf_raw = torch.randn(256, 128, dtype=torch.float32) * 1.4 - 0.9
+    vm_shuf = shuf_raw.mean(dim=0)
+    vsc_raw = shuf_raw - vm_shuf
+    vsc_raw = vsc_raw * torch.rsqrt(vsc_raw.pow(2).mean(dim=-1, keepdim=True) + 1e-6)
+    vpm_shuf = vsc_raw.mean(dim=0)
+
+    r = MultiHeadContextDonorReader(
+        d_model=64,
+        d_donor=128,
+        hc_mult=4,
+        rank=32,
+        k_rank=8,
+        tau=0.0,
+        init_bias=0.0,
+        v_mean=vm_true,
+        v_post_mean=vpm_true,
+        v_mean_shuf=vm_shuf,
+        v_post_mean_shuf=vpm_shuf,
+        w_align_lex=wa,
+        out_scale=0.5,
+    )
+    h = torch.randn(3, 6, 64, dtype=torch.float16)
+    v_t = v_skew[:18].view(3, 6, 128)
+    v_s = shuf_raw[:18].view(3, 6, 128)
+    k_t = torch.randn(3, 6, 4, 128, dtype=torch.float32)
+    k_s = torch.randn(3, 6, 4, 128, dtype=torch.float32)
+
+    # Exact identity at step 0 and distinct per-head gates
+    out0, g0 = r(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    assert out0.dtype == torch.float16
+    assert torch.equal(out0, h)
+    assert g0.shape == (3, 6, 4)
+    assert torch.all((g0 > 0.0) & (g0 < 1.0))
+    assert not torch.allclose(g0[..., 0], g0[..., 1])
+
+    with torch.no_grad():
+        r.alpha.fill_(0.05)
+        r.w_ctx.weight.normal_(std=0.2)
+        r.w_up.weight.normal_(std=0.05)
+
+    out_t, g_t = r(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    out_perm, g_perm = r(h, v_t, k_true=k_t, v_shuf=v_s, mode="perm_sham", return_gate=True)
+    out_sham, g_sham = r(h, v_t, k_true=k_t, v_shuf=v_s, mode="dose_matched_sham", return_gate=True)
+    out_shuf, g_shuf = r(h, v_t, k_shuf=k_s, v_shuf=v_s, mode="shuffled", return_gate=True)
+    out_dis, g_dis = r(h, v_t, k_true=k_t, mode="disabled", return_gate=True)
+
+    # Bit-identical 4-head gates across true, perm_sham, and dose_matched_sham
+    assert torch.equal(g_t, g_perm)
+    assert torch.equal(g_t, g_sham)
+    assert not torch.equal(g_t, g_shuf)
+    assert not torch.allclose(out_t.float(), out_perm.float())
+    assert not torch.allclose(out_t.float(), out_sham.float())
+    assert torch.equal(out_dis, h)
+    assert g_dis.shape == (3, 6, 4)
+    assert torch.all(g_dis == 0.0)
+
+    # Exact post-RMS zero-mean immunity on BOTH skewed true/perm_sham and shifted shuf distributions
+    h_fixed = torch.randn(1, 1, 64, dtype=torch.float32).expand(256, 1, 64).contiguous()
+    k_fixed = torch.randn(1, 1, 4, 128, dtype=torch.float32).expand(256, 1, 4, 128).contiguous()
+    v_skew_b = v_skew.view(256, 1, 128)
+    v_shuf_b = shuf_raw.view(256, 1, 128)
+
+    out_skew_perm = r(h_fixed, v_skew_b, k_true=k_fixed, v_shuf=v_skew_b, mode="perm_sham")
+    assert abs(float((out_skew_perm - h_fixed).mean().item())) < 1e-5
+    out_skew_sham = r(h_fixed, v_skew_b, k_true=k_fixed, v_shuf=v_shuf_b, mode="dose_matched_sham")
+    assert abs(float((out_skew_sham - h_fixed).mean().item())) < 1e-5
+
+    # Clean backward pass on all learnable parameters
+    loss = r(h, v_t, k_true=k_t, mode="true").float().pow(2).mean()
+    loss.backward()
+    for p in (r.w_g, r.gate_bias, r.w_k_down.weight, r.w_k_up.weight, r.w_ctx.weight, r.w_down.weight, r.w_up.weight, r.alpha):
+        assert p.grad is not None and torch.isfinite(p.grad).all()

@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "max_len": 256,
+  "chat_serializer": "rec_tok.apply_chat_template(enable_thinking=False)",
+  "train_total": 12000,
+  "eval_total": 800,
+  "train_eval_sha256_overlap": 0,
+  "strata": {
+    "code": {
+      "raw_rows": 44377,
+      "skipped": 0,
+      "train_rows": 3000,
+      "eval_rows": 200,
+      "train_tokens_capped": 683672,
+      "eval_tokens_capped": 45873
+    },
+    "math": {
+      "raw_rows": 25807,
+      "skipped": 0,
+      "train_rows": 3000,
+      "eval_rows": 200,
+      "train_tokens_capped": 690489,
+      "eval_tokens_capped": 46547
+    },
+    "prose": {
+      "raw_rows": 50842,
+      "skipped": 0,
+      "train_rows": 3000,
+      "eval_rows": 200,
+      "train_tokens_capped": 758512,
+      "eval_tokens_capped": 50645
+    },
+    "chat": {
+      "raw_rows": 50000,
+      "skipped": 152,
+      "train_rows": 3000,
+      "eval_rows": 200,
+      "train_tokens_capped": 364624,
+      "eval_tokens_capped": 22940
+    }
+  },
+  "elapsed_s": 24.96
+}

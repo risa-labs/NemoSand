@@ -571,6 +571,187 @@ class ContextModulatedDonorReader(nn.Module):
         return out
 
 
+class MultiHeadContextDonorReader(nn.Module):
+    """4-stream multi-head HC-gated, post-RMS zero-mean context-modulated donor Engram reader.
+
+    Each of DeepSeek-V4.1's ``hc_mult`` (default 4) hyper-connection key streams independently
+    gates one rank/hc_mult subspace of the context-modulated donor value:
+      vc = rms_norm(v - v_mean) - v_post_mean
+      q(h) = 2 * sigmoid(W_ctx(norm_h(h)))                       [B, L, rank]
+      g(h, k) = gate_fn(norm_h(h), k_proj)                       [B, L, hc_mult]
+      z = g.unsqueeze(-1) * (q(h) * W_down(vc)).view(..., hc, r)
+      Delta h = out_scale * (alpha * g.mean(-1, True) * (vc @ W_align) + W_up(z.reshape(..., rank)))
+
+    Modes:
+      - ``"true"``:             k_true, v_true, (v_mean, v_post_mean)
+      - ``"perm_sham"``:        k_true, v_shuf (cross-doc permuted real v), (v_mean, v_post_mean)
+      - ``"dose_matched_sham"``:k_true, v_shuf (uniform random hash v), (v_mean_shuf, v_post_mean_shuf)
+      - ``"shuffled"``:         k_shuf, v_shuf (uniform random hash v), (v_mean_shuf, v_post_mean_shuf)
+      - ``"disabled"``:         exact identity (h, zeros([B, L, hc_mult]))
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        d_donor: int = 5120,
+        hc_mult: int = 4,
+        rank: int = 1024,
+        k_rank: int = 128,
+        tau: float = 0.0,
+        init_bias: float = 0.0,
+        v_mean: torch.Tensor | None = None,
+        v_post_mean: torch.Tensor | None = None,
+        v_mean_shuf: torch.Tensor | None = None,
+        v_post_mean_shuf: torch.Tensor | None = None,
+        w_align_lex: torch.Tensor | None = None,
+        out_scale: float = 1.0,
+    ) -> None:
+        super().__init__()
+        if rank % hc_mult != 0:
+            raise ValueError(f"rank ({rank}) must be divisible by hc_mult ({hc_mult})")
+        self.d_model = d_model
+        self.d_donor = d_donor
+        self.hc_mult = hc_mult
+        self.rank = rank
+        self.head_rank = rank // hc_mult
+        self.k_rank = k_rank
+        self.tau = tau
+        self.out_scale = float(out_scale)
+
+        vm = torch.zeros(d_donor, dtype=torch.float32) if v_mean is None else v_mean.detach().float().clone()
+        vpm = torch.zeros(d_donor, dtype=torch.float32) if v_post_mean is None else v_post_mean.detach().float().clone()
+        vms = vm.clone() if v_mean_shuf is None else v_mean_shuf.detach().float().clone()
+        vpms = vpm.clone() if v_post_mean_shuf is None else v_post_mean_shuf.detach().float().clone()
+        self.register_buffer("v_mean", vm)
+        self.register_buffer("v_post_mean", vpm)
+        self.register_buffer("v_mean_shuf", vms)
+        self.register_buffer("v_post_mean_shuf", vpms)
+
+        if w_align_lex is None:
+            wa = torch.zeros(d_donor, d_model, dtype=torch.float32)
+        else:
+            wa = w_align_lex.detach().float().clone()
+            col_norm = wa.pow(2).mean().sqrt().clamp(min=1e-6)
+            wa = wa / col_norm
+        self.register_buffer("w_align_lex", wa)
+
+        # Multi-head gate parameters (DeepSeek-native signed-sqrt sigmoid per HC stream)
+        self.norm_h = RMSNormFP32(d_model, learnable=True)
+        self.w_k_down = nn.Linear(d_donor, k_rank, bias=False)
+        self.w_k_up = nn.Linear(k_rank, d_model, bias=False)
+        nn.init.zeros_(self.w_k_up.weight)
+        self.w_g = nn.Parameter(torch.ones(hc_mult, d_model, dtype=torch.float32))
+        self.gate_bias = nn.Parameter(torch.full((hc_mult,), float(init_bias), dtype=torch.float32))
+
+        # Context-modulated strictly zero-mean linear value parameters
+        self.w_ctx = nn.Linear(d_model, rank, bias=False)
+        nn.init.zeros_(self.w_ctx.weight)
+        self.alpha = nn.Parameter(torch.zeros(1, dtype=torch.float32))
+        self.w_down = nn.Linear(d_donor, rank, bias=False)
+        self.w_up = nn.Linear(rank, d_model, bias=False)
+        nn.init.zeros_(self.w_up.weight)
+
+    @staticmethod
+    def _center_rms_zero_mean(
+        v: torch.Tensor,
+        v_mean: torch.Tensor,
+        v_post_mean: torch.Tensor,
+        eps: float = 1e-6,
+    ) -> torch.Tensor:
+        vc = v.float() - v_mean.float()
+        vc = vc * torch.rsqrt(vc.pow(2).mean(dim=-1, keepdim=True) + eps)
+        return vc - v_post_mean.float()
+
+    def _compute_gate(
+        self,
+        h_n: torch.Tensor,
+        k_donor: torch.Tensor,
+        *,
+        tau: float | None = None,
+        hard_deadzone: bool = True,
+        eps: float = 1e-6,
+    ) -> torch.Tensor:
+        kf = k_donor.float()
+        k_proj = (kf @ self.w_align_lex) + self.w_k_up(self.w_k_down(kf))
+        k_n = k_proj * torch.rsqrt(k_proj.pow(2).mean(dim=-1, keepdim=True) + eps)
+        dot = (h_n.unsqueeze(2) * self.w_g.view(1, 1, self.hc_mult, self.d_model) * k_n).sum(dim=-1) / (
+            self.d_model ** 0.5
+        )
+        mag = torch.sqrt(torch.clamp(dot.abs(), min=1e-6))
+        signed = torch.where(dot < 0.0, -mag, mag)
+        g_raw = torch.sigmoid(signed + self.gate_bias.view(1, 1, self.hc_mult).float())
+        eff_tau = self.tau if tau is None else tau
+        if hard_deadzone and eff_tau > 0.0:
+            return F.relu(g_raw - eff_tau) / max(1e-6, 1.0 - eff_tau)
+        return g_raw
+
+    def _compute_value(
+        self,
+        h_n: torch.Tensor,
+        v_donor: torch.Tensor,
+        g: torch.Tensor,
+        v_mean: torch.Tensor,
+        v_post_mean: torch.Tensor,
+    ) -> torch.Tensor:
+        bsz, seq_len, _ = h_n.shape
+        vc = self._center_rms_zero_mean(v_donor, v_mean, v_post_mean)
+        q_h = 2.0 * torch.sigmoid(self.w_ctx(h_n))
+        z = (q_h * self.w_down(vc)).view(bsz, seq_len, self.hc_mult, self.head_rank)
+        z_gated = (g.unsqueeze(-1) * z).reshape(bsz, seq_len, self.rank)
+        g_lex = g.mean(dim=-1, keepdim=True)
+        return self.out_scale * (self.alpha * g_lex * (vc @ self.w_align_lex) + self.w_up(z_gated))
+
+    def forward(
+        self,
+        h: torch.Tensor,
+        v_true: torch.Tensor,
+        *,
+        k_true: torch.Tensor | None = None,
+        v_shuf: torch.Tensor | None = None,
+        k_shuf: torch.Tensor | None = None,
+        mode: str = "true",
+        tau: float | None = None,
+        hard_deadzone: bool = True,
+        return_gate: bool = False,
+        **_: object,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        orig_dtype = h.dtype
+        if mode == "disabled":
+            if return_gate:
+                return h, torch.zeros((*h.shape[:-1], self.hc_mult), dtype=torch.float32, device=h.device)
+            return h
+        if mode == "true":
+            if k_true is None:
+                raise ValueError("true mode requires k_true")
+            k_sel, v_sel = k_true, v_true
+            vm, vpm = self.v_mean, self.v_post_mean
+        elif mode == "perm_sham":
+            if k_true is None or v_shuf is None:
+                raise ValueError("perm_sham mode requires k_true and v_shuf")
+            k_sel, v_sel = k_true, v_shuf
+            vm, vpm = self.v_mean, self.v_post_mean
+        elif mode == "dose_matched_sham":
+            if k_true is None or v_shuf is None:
+                raise ValueError("dose_matched_sham mode requires k_true and v_shuf")
+            k_sel, v_sel = k_true, v_shuf
+            vm, vpm = self.v_mean_shuf, self.v_post_mean_shuf
+        elif mode == "shuffled":
+            if k_shuf is None or v_shuf is None:
+                raise ValueError("shuffled mode requires k_shuf and v_shuf")
+            k_sel, v_sel = k_shuf, v_shuf
+            vm, vpm = self.v_mean_shuf, self.v_post_mean_shuf
+        else:
+            raise ValueError(f"Unknown mode: {mode!r}")
+
+        h_n = self.norm_h(h)
+        g = self._compute_gate(h_n, k_sel, tau=tau, hard_deadzone=hard_deadzone)
+        delta = self._compute_value(h_n, v_sel, g, vm, vpm)
+        out = (h.float() + delta).to(orig_dtype)
+        if return_gate:
+            return out, g
+        return out
+
+
 def attach_matched_lora(
     layers: nn.ModuleList,
     start_layer: int,

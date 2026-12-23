@@ -1,0 +1,139 @@
+{
+  "model_dir": "/home/ces/nemosand/models/Qwen3.5-4B",
+  "max_len": 256,
+  "layer_rms": {
+    "2": 0.0651,
+    "7": 0.148,
+    "10": 0.1792,
+    "11": 0.1802,
+    "14": 0.2019,
+    "15": 0.2075,
+    "18": 0.2642,
+    "22": 0.4657,
+    "23": 0.4984,
+    "27": 0.7323,
+    "30": 1.0466
+  },
+  "prose": {
+    "enwiki_clean_1k": {
+      "docs": 1000,
+      "n_tokens": 250193,
+      "base_nll": 2.22627,
+      "hi_surprisal_tokens": 49593,
+      "hi_surprisal_frac": 0.1982,
+      "hi_base_nll": 6.75467
+    },
+    "zhwiki_clean_500": {
+      "docs": 500,
+      "n_tokens": 127500,
+      "base_nll": 2.81714,
+      "hi_surprisal_tokens": 36589,
+      "hi_surprisal_frac": 0.287,
+      "hi_base_nll": 6.86769
+    },
+    "pubmed_eval_500": {
+      "docs": 500,
+      "n_tokens": 127425,
+      "base_nll": 2.02616,
+      "hi_surprisal_tokens": 22394,
+      "hi_surprisal_frac": 0.1757,
+      "hi_base_nll": 6.61254
+    },
+    "tech_docs_eval_500": {
+      "docs": 500,
+      "n_tokens": 126300,
+      "base_nll": 2.08588,
+      "hi_surprisal_tokens": 24160,
+      "hi_surprisal_frac": 0.1913,
+      "hi_base_nll": 6.8055
+    }
+  },
+  "kv_cache_parity": {
+    "n_items": 20,
+    "cache_b1_exact_tok": 20,
+    "cache_b1_elapsed_s": 4.35,
+    "cache_b16_exact_tok": 20,
+    "cache_b16_exact_text": 20,
+    "cache_b16_elapsed_s": 1.71,
+    "selected_mode": "cache_b16"
+  },
+  "qa": {
+    "popqa-1000": {
+      "n": 1000,
+      "correct": 226,
+      "acc": 0.226,
+      "elapsed_s": 36.61,
+      "by_popularity_decile": {
+        "1": {
+          "n": 100,
+          "correct": 44,
+          "acc": 0.44
+        },
+        "2": {
+          "n": 100,
+          "correct": 23,
+          "acc": 0.23
+        },
+        "3": {
+          "n": 100,
+          "correct": 15,
+          "acc": 0.15
+        },
+        "4": {
+          "n": 100,
+          "correct": 17,
+          "acc": 0.17
+        },
+        "5": {
+          "n": 100,
+          "correct": 12,
+          "acc": 0.12
+        },
+        "6": {
+          "n": 100,
+          "correct": 7,
+          "acc": 0.07
+        },
+        "7": {
+          "n": 100,
+          "correct": 10,
+          "acc": 0.1
+        },
+        "8": {
+          "n": 100,
+          "correct": 14,
+          "acc": 0.14
+        },
+        "9": {
+          "n": 100,
+          "correct": 22,
+          "acc": 0.22
+        },
+        "10": {
+          "n": 100,
+          "correct": 62,
+          "acc": 0.62
+        }
+      }
+    },
+    "triviaqa-1000": {
+      "n": 1000,
+      "correct": 512,
+      "acc": 0.512,
+      "elapsed_s": 43.92
+    },
+    "entityquestions-1000": {
+      "n": 1000,
+      "correct": 235,
+      "acc": 0.235,
+      "elapsed_s": 37.01
+    },
+    "simpleqa-1000": {
+      "n": 1000,
+      "correct": 51,
+      "acc": 0.051,
+      "elapsed_s": 56.4
+    }
+  },
+  "elapsed_s": 424.78
+}
