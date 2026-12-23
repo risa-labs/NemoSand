@@ -31,7 +31,7 @@ from engram_graft.torch_reader import (
 
 QA_SYSTEM_PROMPT = "Answer with only the short entity or name, no extra words."
 LAYER_HOOK_DEFAULTS = (2, 30)
-LAYER_OUT_SCALES = {2: 0.065, 30: 1.069}
+LAYER_OUT_SCALES = {2: 0.065, 10: 0.175, 11: 0.182, 30: 1.069}
 
 
 def get_decoder_layers(model: torch.nn.Module) -> torch.nn.ModuleList:
@@ -209,6 +209,7 @@ def generate_qa_greedy(
     qa_items: list[dict],
     ctx: dict,
     *,
+    slot_for_layer: dict[int, int] | None = None,
     mode: str,
     tau: float,
     max_new_tokens: int = 16,
@@ -219,6 +220,7 @@ def generate_qa_greedy(
     nl_ids = set(rec_tok.encode("\n", add_special_tokens=False))
     correct = 0
     recs = []
+    sl_map = slot_for_layer if slot_for_layer is not None else {2: 0, 30: 1}
     for item in qa_items:
         ids = item["prefix_ids"].astype(np.int64).tolist()
         p_len = len(ids)
@@ -226,7 +228,7 @@ def generate_qa_greedy(
             x = torch.tensor([ids], dtype=torch.long, device=device)
             if need_engram and bridge is not None and table is not None:
                 v_t, v_s, k_t, k_s = {}, {}, {}, {}
-                for li, slot in ((2, 0), (30, 1)):
+                for li, slot in sl_map.items():
                     wv, wk, qkw = donor_mats[li]
                     rt = bridge.hash_sequence(ids, slot=slot, shuffled=False)[None, :, :]
                     vt, kt = project_donor_rows(table, rt, wv, wk, qkw, device)
@@ -307,6 +309,8 @@ def main() -> None:
     ap.add_argument("--token-map-bin", required=True)
     ap.add_argument("--build-cache-and-base-eval", action="store_true")
     ap.add_argument("--arm", choices=["donor_linear", "donor_gated", "ffn_only"], default="donor_linear")
+    ap.add_argument("--hook-layers", default="2,30")
+    ap.add_argument("--resume-readers-from", default="")
     ap.add_argument("--match-gated", action="store_true")
     ap.add_argument("--use-lora", action="store_true")
     ap.add_argument("--lora-rank", type=int, default=16)
@@ -380,10 +384,13 @@ def main() -> None:
 
     layers = get_decoder_layers(model)
     d_model = get_hidden_size(model)
-    hook_layers = LAYER_HOOK_DEFAULTS  # (2, 30)
-    slot_for_layer = {2: 0, 30: 1}
+    parsed_hooks = tuple(int(s.strip()) for s in args.hook_layers.split(",") if s.strip())
+    assert len(parsed_hooks) == 2, f"Expected 2 comma-separated hook layers, got {args.hook_layers!r}"
+    hook_layers = parsed_hooks
+    slot_for_layer = {hook_layers[0]: 0, hook_layers[1]: 1}
     is_ffn = args.arm == "ffn_only"
     is_gated = args.arm == "donor_gated"
+    active_out_scales = {li: LAYER_OUT_SCALES.get(li, 0.2) for li in hook_layers}
 
     # Load donor weights on GPU
     donor_dir = pathlib.Path(args.donor_dir)
@@ -393,11 +400,17 @@ def main() -> None:
     if not is_ffn:
         vm_ckpt = torch.load(donor_dir / "v_means.pt", map_location="cpu", weights_only=False)
         wa_ckpt = torch.load(donor_dir / "W_align_lex.pt", map_location="cpu", weights_only=False)
-        v_means[2] = vm_ckpt["v1_mean"].float()
-        v_means[30] = vm_ckpt["v14_mean"].float()
-        w_aligns[2] = wa_ckpt["W_align_embed"].float()
-        w_aligns[30] = wa_ckpt["W_align_head"].float()
-        for li, dtag in ((2, "l1"), (30, "l14")):
+        slot_vmean = {0: vm_ckpt["v1_mean"].float(), 1: vm_ckpt["v14_mean"].float()}
+        slot_dtag = {0: "l1", 1: "l14"}
+        for li, sl in slot_for_layer.items():
+            v_means[li] = slot_vmean[sl]
+            if li <= 4:
+                w_aligns[li] = wa_ckpt["W_align_embed"].float()
+            elif li >= 24:
+                w_aligns[li] = wa_ckpt["W_align_head"].float()
+            else:
+                w_aligns[li] = wa_ckpt["W_align_lex"].float()
+            dtag = slot_dtag[sl]
             wv = torch.from_numpy(np.load(donor_dir / f"{dtag}_w_v_f16.npy")).to(device=device, dtype=torch.float16)
             wk = None
             qkw = None
@@ -409,7 +422,7 @@ def main() -> None:
     readers = torch.nn.ModuleDict()
     reader_map: dict[int, torch.nn.Module] = {}
     for li in hook_layers:
-        out_s = LAYER_OUT_SCALES[li]
+        out_s = active_out_scales[li]
         if is_ffn:
             if args.match_gated:
                 ref = DonorProjectedGatedReader(d_model=d_model, d_donor=5120, hc_mult=4, rank=args.rank, k_rank=args.k_rank)
@@ -431,6 +444,12 @@ def main() -> None:
             ).to(device=device, dtype=torch.float32)
         readers[str(li)] = mod
         reader_map[li] = mod
+
+    if args.resume_readers_from:
+        r_ckpt = torch.load(args.resume_readers_from, map_location="cpu", weights_only=False)
+        readers.load_state_dict(r_ckpt["readers"], strict=True)
+        print(f"[{tag}] Warm-started readers from {args.resume_readers_from}", flush=True)
+    print(f"[{tag}] hook_layers={hook_layers} out_scales={active_out_scales}", flush=True)
 
     lora_wrappers = torch.nn.ModuleList()
     if args.use_lora:
@@ -500,7 +519,7 @@ def main() -> None:
         tot_tok = 0
         sub_ew = enwiki_eval[:n_docs]
         for it in sub_ew:
-            x = torch.tensor([it["ids"].astype(np.int64)], device=device)
+            x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             set_lora_enabled(lora_wrappers, False)
             ctx["mode"] = "disabled"
             bl = model(input_ids=x, use_cache=False).logits.float()
@@ -518,7 +537,7 @@ def main() -> None:
         kl_sum = 0.0
         kl_tok = 0
         for it in anchor_eval[:50]:
-            x = torch.tensor([it["ids"].astype(np.int64)], device=device)
+            x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             set_lora_enabled(lora_wrappers, False)
             ctx["mode"] = "disabled"
             blp = F.log_softmax(model(input_ids=x, use_cache=False).logits.float(), dim=-1)
@@ -647,7 +666,7 @@ def main() -> None:
         ctx["mode"] = "disabled"
         out = []
         for it in items:
-            x = torch.tensor([it["ids"].astype(np.int64)], device=device)
+            x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             logits = model(input_ids=x, use_cache=False).logits.float()
             ls = it["loss_start"]
             nll = F.cross_entropy(logits[:, ls:-1].reshape(-1, logits.size(-1)), x[:, ls + 1:].reshape(-1), reduction="none").cpu()
@@ -664,7 +683,7 @@ def main() -> None:
         set_lora_enabled(lora_wrappers, False)
         ctx["mode"] = "disabled"
         for it in anchor_eval:
-            x = torch.tensor([it["ids"].astype(np.int64)], device=device)
+            x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             lp = F.log_softmax(model(input_ids=x, use_cache=False).logits.float(), dim=-1).cpu()
             base_anc_lp.append((lp.exp(), lp))
         set_lora_enabled(lora_wrappers, True)
@@ -676,7 +695,7 @@ def main() -> None:
         doc_nlls = []
         tok_recs = []
         for di, (it, bn) in enumerate(zip(items, base_nlls)):
-            x = torch.tensor([it["ids"].astype(np.int64)], device=device)
+            x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             rd = {"r0": it["r0"][None], "r1": it["r1"][None]}
             need_s = mode in ("shuffled", "dose_matched_sham") and (not is_ffn)
             if need_s:
@@ -723,7 +742,7 @@ def main() -> None:
         ks = 0.0
         kt = 0
         for it, (bp, blp) in zip(anchor_eval, base_anc_lp):
-            x = torch.tensor([it["ids"].astype(np.int64)], device=device)
+            x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             rd = {"r0": it["r0"][None], "r1": it["r1"][None]}
             need_s = mode in ("shuffled", "dose_matched_sham") and (not is_ffn)
             if need_s:
@@ -778,6 +797,59 @@ def main() -> None:
         pairs.sort(key=lambda z: z["d_t_minus_s"])
         top_wins = pairs[:20]
 
+    # Per-slot ablation on first 100 enwiki_eval docs for non-FFN arms
+    slot_ablation: dict = {}
+    if not is_ffn:
+        for hdl in handles:
+            hdl.remove()
+        sub_ew = enwiki_eval[:100]
+        sub_base = base_ew[:100]
+        for label, active_layers in [(f"layer_{hook_layers[0]}_only", (hook_layers[0],)), (f"layer_{hook_layers[1]}_only", (hook_layers[1],)), ("both", hook_layers)]:
+            sub_handles = []
+            for li in active_layers:
+                def mk_abl(layer_idx: int, rmod: torch.nn.Module):
+                    def hk(_m, _inp, out):
+                        is_t = isinstance(out, tuple)
+                        h = out[0] if is_t else out
+                        hn, _ = rmod(
+                            h, ctx["v_true"].get(layer_idx),
+                            k_true=ctx["k_true"].get(layer_idx),
+                            v_shuf=ctx["v_shuf"].get(layer_idx),
+                            k_shuf=ctx["k_shuf"].get(layer_idx),
+                            mode=ctx["mode"], tau=args.tau_final, hard_deadzone=True, return_gate=True,
+                        )
+                        return (hn,) + out[1:] if is_t else hn
+                    return hk
+                sub_handles.append(layers[li].register_forward_hook(mk_abl(li, reader_map[li])))
+            s_t, _, _ = eval_nll_suite(sub_ew, sub_base, "true")
+            s_s, _, _ = eval_nll_suite(sub_ew, sub_base, sham_key)
+            slot_ablation[label] = {
+                "base_nll": s_t["base_nll"],
+                "true_nll": s_t["mean_nll"],
+                "sham_nll": s_s["mean_nll"],
+                "true_minus_sham": round(s_t["mean_nll"] - s_s["mean_nll"], 5),
+                "true_minus_base": s_t["delta_vs_base"],
+            }
+            for hdl in sub_handles:
+                hdl.remove()
+        for li, mod in reader_map.items():
+            def make_hook_restore(layer_idx: int, rmod: torch.nn.Module):
+                def hook(_m, _inp, out):
+                    is_t = isinstance(out, tuple)
+                    h = out[0] if is_t else out
+                    h_new, g = rmod(
+                        h, ctx["v_true"].get(layer_idx),
+                        k_true=ctx["k_true"].get(layer_idx),
+                        v_shuf=ctx["v_shuf"].get(layer_idx),
+                        k_shuf=ctx["k_shuf"].get(layer_idx),
+                        mode=ctx["mode"], tau=ctx["tau"], hard_deadzone=ctx["hard_deadzone"], return_gate=True,
+                    )
+                    ctx["gates"].append(g)
+                    return (h_new,) + out[1:] if is_t else h_new
+                return hook
+            handles.append(layers[li].register_forward_hook(make_hook_restore(li, mod)))
+        print(f"[{tag}] slot_ablation={json.dumps(slot_ablation)}", flush=True)
+
     # Greedy generative QA eval
     qa_gen_summary = {}
     if not args.skip_qa_gen:
@@ -785,10 +857,12 @@ def main() -> None:
         for m in eval_modes:
             p_acc, p_recs = generate_qa_greedy(
                 model, rec_tok, bridge, table, donor_mats, popqa_eval, ctx,
+                slot_for_layer=slot_for_layer,
                 mode=m, tau=args.tau_final, device=device, need_engram=(not is_ffn and m != "disabled"),
             )
             t_acc, t_recs = generate_qa_greedy(
                 model, rec_tok, bridge, table, donor_mats, triviaqa_eval, ctx,
+                slot_for_layer=slot_for_layer,
                 mode=m, tau=args.tau_final, device=device, need_engram=(not is_ffn and m != "disabled"),
             )
             gen_recs_by_mode["popqa"][m] = p_recs
@@ -809,7 +883,8 @@ def main() -> None:
         "use_lora": args.use_lora,
         "match_gated": args.match_gated,
         "hooks": slot_for_layer,
-        "layer_out_scales": LAYER_OUT_SCALES,
+        "layer_out_scales": active_out_scales,
+        "resume_readers_from": args.resume_readers_from,
         "n_reader_params": n_reader_params,
         "n_lora_params": n_lora_params,
         "steps": args.steps,
@@ -819,6 +894,7 @@ def main() -> None:
         "anchor_kl": anc_kls,
         "enwiki_eval": ew_res,
         "paired_enwiki": paired_ew,
+        "slot_ablation": slot_ablation,
         "popqa_nll": pop_nll,
         "triviaqa_nll": tqa_nll,
         "qa_gen": qa_gen_summary,

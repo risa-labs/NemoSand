@@ -1,0 +1,297 @@
+{
+  "tag": "s1_donor_l2_l10_r1024",
+  "arm": "donor_linear",
+  "use_lora": false,
+  "match_gated": false,
+  "hooks": {
+    "2": 0,
+    "10": 1
+  },
+  "layer_out_scales": {
+    "2": 0.065,
+    "10": 0.175
+  },
+  "resume_readers_from": "",
+  "n_reader_params": 15728642,
+  "n_lora_params": 0,
+  "steps": 2500,
+  "tokens_seen": 5120000,
+  "lambda_kl": 20.0,
+  "wall_s": 5754.93,
+  "anchor_kl": {
+    "true": 0.032575,
+    "shuffled": 0.042371
+  },
+  "enwiki_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.15147,
+      "delta_vs_base": -0.04752,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.43891,
+      "hi_delta_vs_base": -0.29724
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.19496,
+      "delta_vs_base": -0.00403,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.61013,
+      "hi_delta_vs_base": -0.12601
+    }
+  },
+  "paired_enwiki": {
+    "contrast": "true - shuffled",
+    "n_docs": 400,
+    "mean_dNLL": -0.043596,
+    "se": 0.002287,
+    "t_stat": -19.06,
+    "true_wins": 346,
+    "sham_wins": 54
+  },
+  "slot_ablation": {
+    "layer_2_only": {
+      "base_nll": 2.22836,
+      "true_nll": 2.18268,
+      "sham_nll": 2.21733,
+      "true_minus_sham": -0.03465,
+      "true_minus_base": -0.04568
+    },
+    "layer_10_only": {
+      "base_nll": 2.22836,
+      "true_nll": 2.21823,
+      "sham_nll": 2.23349,
+      "true_minus_sham": -0.01526,
+      "true_minus_base": -0.01012
+    },
+    "both": {
+      "base_nll": 2.22836,
+      "true_nll": 2.18472,
+      "sham_nll": 2.22365,
+      "true_minus_sham": -0.03893,
+      "true_minus_base": -0.04364
+    }
+  },
+  "popqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.33606,
+      "delta_vs_base": 0.04349,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.87145,
+      "hi_delta_vs_base": -0.19815
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.29984,
+      "delta_vs_base": 0.00727,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.83996,
+      "hi_delta_vs_base": -0.22964
+    }
+  },
+  "triviaqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.47895,
+      "delta_vs_base": -0.13354,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 8.98271,
+      "hi_delta_vs_base": -0.47103
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.47531,
+      "delta_vs_base": -0.13719,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.02687,
+      "hi_delta_vs_base": -0.42687
+    }
+  },
+  "qa_gen": {
+    "true": {
+      "popqa_acc": 0.2,
+      "triviaqa_acc": 0.47,
+      "popqa_vs_base": {
+        "a_wins": 3,
+        "b_wins": 4,
+        "both": 37,
+        "neither": 156
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 6,
+        "b_wins": 11,
+        "both": 88,
+        "neither": 95
+      }
+    },
+    "shuffled": {
+      "popqa_acc": 0.195,
+      "triviaqa_acc": 0.485,
+      "popqa_vs_base": {
+        "a_wins": 2,
+        "b_wins": 4,
+        "both": 37,
+        "neither": 157
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 7,
+        "both": 92,
+        "neither": 96
+      }
+    },
+    "true_vs_sham_popqa": {
+      "a_wins": 5,
+      "b_wins": 4,
+      "both": 35,
+      "neither": 156
+    },
+    "true_vs_sham_triviaqa": {
+      "a_wins": 6,
+      "b_wins": 9,
+      "both": 88,
+      "neither": 97
+    }
+  },
+  "top_20_enwiki_wins_true_vs_sham": [
+    {
+      "d_t_minus_s": -16.994,
+      "d_t_minus_b": -17.471,
+      "ctx": " Atlantic Ocean, about ",
+      "tgt": " west"
+    },
+    {
+      "d_t_minus_s": -10.365,
+      "d_t_minus_b": -9.318,
+      "ctx": " than half of the ",
+      "tgt": " Cedar"
+    },
+    {
+      "d_t_minus_s": -9.736,
+      "d_t_minus_b": -10.515,
+      "ctx": " for the Conservative Party.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -9.566,
+      "d_t_minus_b": -10.623,
+      "ctx": " Preserve, is a ",
+      "tgt": " nature"
+    },
+    {
+      "d_t_minus_s": -8.714,
+      "d_t_minus_b": -9.105,
+      "ctx": "A ",
+      "tgt": " (;"
+    },
+    {
+      "d_t_minus_s": -8.545,
+      "d_t_minus_b": -10.881,
+      "ctx": "vy Ray Smith and ",
+      "tgt": " in"
+    },
+    {
+      "d_t_minus_s": -8.487,
+      "d_t_minus_b": -9.663,
+      "ctx": "1978.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -8.208,
+      "d_t_minus_b": -8.404,
+      "ctx": " is a distance of ",
+      "tgt": " set"
+    },
+    {
+      "d_t_minus_s": -8.069,
+      "d_t_minus_b": -7.666,
+      "ctx": " The three-story, ",
+      "tgt": " building"
+    },
+    {
+      "d_t_minus_s": -7.749,
+      "d_t_minus_b": -7.571,
+      "ctx": " It is located about ",
+      "tgt": " from"
+    },
+    {
+      "d_t_minus_s": -7.656,
+      "d_t_minus_b": -9.26,
+      "ctx": "ral bracts and ",
+      "tgt": " br"
+    },
+    {
+      "d_t_minus_s": -7.553,
+      "d_t_minus_b": -9.208,
+      "ctx": " covers an area of ",
+      "tgt": " and"
+    },
+    {
+      "d_t_minus_s": -7.531,
+      "d_t_minus_b": -8.27,
+      "ctx": " Fayette County, about ",
+      "tgt": " east"
+    },
+    {
+      "d_t_minus_s": -7.529,
+      "d_t_minus_b": -8.867,
+      "ctx": "2001.",
+      "tgt": "\n\n"
+    },
+    {
+      "d_t_minus_s": -7.431,
+      "d_t_minus_b": -9.821,
+      "ctx": "4 days and covered approximately",
+      "tgt": " ."
+    },
+    {
+      "d_t_minus_s": -7.352,
+      "d_t_minus_b": -5.731,
+      "ctx": " has ever been.\"\n\n",
+      "tgt": "Lock"
+    },
+    {
+      "d_t_minus_s": -7.313,
+      "d_t_minus_b": -7.691,
+      "ctx": " Order of Saint Benedict (",
+      "tgt": ","
+    },
+    {
+      "d_t_minus_s": -7.301,
+      "d_t_minus_b": -8.427,
+      "ctx": "The ",
+      "tgt": " ("
+    },
+    {
+      "d_t_minus_s": -7.209,
+      "d_t_minus_b": -8.319,
+      "ctx": " band's first album since",
+      "tgt": " Cooler"
+    },
+    {
+      "d_t_minus_s": -7.163,
+      "d_t_minus_b": -7.984,
+      "ctx": " to the United Nations.",
+      "tgt": "\n\n"
+    }
+  ]
+}

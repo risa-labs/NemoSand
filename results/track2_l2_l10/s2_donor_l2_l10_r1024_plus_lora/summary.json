@@ -1,0 +1,347 @@
+{
+  "tag": "s2_donor_l2_l10_r1024_plus_lora",
+  "arm": "donor_linear",
+  "use_lora": true,
+  "match_gated": false,
+  "hooks": {
+    "2": 0,
+    "10": 1
+  },
+  "layer_out_scales": {
+    "2": 0.065,
+    "10": 0.175
+  },
+  "resume_readers_from": "/home/ces/nemosand/results/track2_l2_l10/s1_donor_l2_l10_r1024/checkpoint.pt",
+  "n_reader_params": 15728642,
+  "n_lora_params": 3145728,
+  "steps": 2500,
+  "tokens_seen": 5120000,
+  "lambda_kl": 20.0,
+  "wall_s": 6413.81,
+  "anchor_kl": {
+    "true": 0.02425,
+    "shuffled": 0.030322,
+    "disabled": 0.00763
+  },
+  "enwiki_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.14704,
+      "delta_vs_base": -0.05194,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.38717,
+      "hi_delta_vs_base": -0.34897
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.15906,
+      "delta_vs_base": -0.03992,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.42713,
+      "hi_delta_vs_base": -0.30902
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.14088,
+      "delta_vs_base": -0.0581,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.43647,
+      "hi_delta_vs_base": -0.29968
+    }
+  },
+  "paired_enwiki": {
+    "contrast": "true - shuffled",
+    "n_docs": 400,
+    "mean_dNLL": -0.012235,
+    "se": 0.002899,
+    "t_stat": -4.22,
+    "true_wins": 252,
+    "sham_wins": 148
+  },
+  "slot_ablation": {
+    "layer_2_only": {
+      "base_nll": 2.22836,
+      "true_nll": 2.17982,
+      "sham_nll": 2.18749,
+      "true_minus_sham": -0.00767,
+      "true_minus_base": -0.04853
+    },
+    "layer_10_only": {
+      "base_nll": 2.22836,
+      "true_nll": 2.17852,
+      "sham_nll": 2.18352,
+      "true_minus_sham": -0.005,
+      "true_minus_base": -0.04984
+    },
+    "both": {
+      "base_nll": 2.22836,
+      "true_nll": 2.18197,
+      "sham_nll": 2.19369,
+      "true_minus_sham": -0.01172,
+      "true_minus_base": -0.04639
+    }
+  },
+  "popqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.25901,
+      "delta_vs_base": -0.03356,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.75302,
+      "hi_delta_vs_base": -0.31658
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.31892,
+      "delta_vs_base": 0.02634,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.88754,
+      "hi_delta_vs_base": -0.18206
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.1964,
+      "delta_vs_base": -0.09618,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.80033,
+      "hi_delta_vs_base": -0.26927
+    }
+  },
+  "triviaqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.44715,
+      "delta_vs_base": -0.16535,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 8.97739,
+      "hi_delta_vs_base": -0.47634
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.47177,
+      "delta_vs_base": -0.14072,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.05462,
+      "hi_delta_vs_base": -0.39911
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.50008,
+      "delta_vs_base": -0.11241,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.22157,
+      "hi_delta_vs_base": -0.23216
+    }
+  },
+  "qa_gen": {
+    "true": {
+      "popqa_acc": 0.215,
+      "triviaqa_acc": 0.49,
+      "popqa_vs_base": {
+        "a_wins": 4,
+        "b_wins": 2,
+        "both": 39,
+        "neither": 155
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 8,
+        "b_wins": 9,
+        "both": 90,
+        "neither": 93
+      }
+    },
+    "shuffled": {
+      "popqa_acc": 0.2,
+      "triviaqa_acc": 0.495,
+      "popqa_vs_base": {
+        "a_wins": 2,
+        "b_wins": 3,
+        "both": 38,
+        "neither": 157
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 7,
+        "b_wins": 7,
+        "both": 92,
+        "neither": 94
+      }
+    },
+    "disabled": {
+      "popqa_acc": 0.21,
+      "triviaqa_acc": 0.5,
+      "popqa_vs_base": {
+        "a_wins": 2,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 157
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 4,
+        "both": 95,
+        "neither": 96
+      }
+    },
+    "true_vs_sham_popqa": {
+      "a_wins": 5,
+      "b_wins": 2,
+      "both": 38,
+      "neither": 155
+    },
+    "true_vs_sham_triviaqa": {
+      "a_wins": 3,
+      "b_wins": 4,
+      "both": 95,
+      "neither": 98
+    }
+  },
+  "top_20_enwiki_wins_true_vs_sham": [
+    {
+      "d_t_minus_s": -13.906,
+      "d_t_minus_b": -13.813,
+      "ctx": " It is located about ",
+      "tgt": " from"
+    },
+    {
+      "d_t_minus_s": -13.396,
+      "d_t_minus_b": -17.73,
+      "ctx": " Atlantic Ocean, about ",
+      "tgt": " west"
+    },
+    {
+      "d_t_minus_s": -10.976,
+      "d_t_minus_b": -6.551,
+      "ctx": " Shack is a 2",
+      "tgt": "D"
+    },
+    {
+      "d_t_minus_s": -10.258,
+      "d_t_minus_b": -11.864,
+      "ctx": "A ",
+      "tgt": " (;"
+    },
+    {
+      "d_t_minus_s": -10.082,
+      "d_t_minus_b": -5.683,
+      "ctx": " Order of Saint Benedict (",
+      "tgt": ","
+    },
+    {
+      "d_t_minus_s": -9.259,
+      "d_t_minus_b": -11.557,
+      "ctx": "vy Ray Smith and ",
+      "tgt": " in"
+    },
+    {
+      "d_t_minus_s": -7.769,
+      "d_t_minus_b": -8.392,
+      "ctx": "-polling candidates have been",
+      "tgt": " progressively"
+    },
+    {
+      "d_t_minus_s": -7.749,
+      "d_t_minus_b": -15.604,
+      "ctx": " Preserve, is a ",
+      "tgt": " nature"
+    },
+    {
+      "d_t_minus_s": -7.506,
+      "d_t_minus_b": -6.866,
+      "ctx": " promulgated by the",
+      "tgt": " Military"
+    },
+    {
+      "d_t_minus_s": -7.186,
+      "d_t_minus_b": -8.73,
+      "ctx": " final tally after votes for",
+      "tgt": " low"
+    },
+    {
+      "d_t_minus_s": -7.065,
+      "d_t_minus_b": -15.916,
+      "ctx": " covers an area of ",
+      "tgt": " and"
+    },
+    {
+      "d_t_minus_s": -6.257,
+      "d_t_minus_b": -0.813,
+      "ctx": "juk domination, Sultan II",
+      "tgt": "."
+    },
+    {
+      "d_t_minus_s": -6.251,
+      "d_t_minus_b": -7.724,
+      "ctx": " to other candidates according to",
+      "tgt": " pre"
+    },
+    {
+      "d_t_minus_s": -6.236,
+      "d_t_minus_b": -3.914,
+      "ctx": "06. It was",
+      "tgt": " located"
+    },
+    {
+      "d_t_minus_s": -6.161,
+      "d_t_minus_b": -6.355,
+      "ctx": " Ghost or DJ Ghost,",
+      "tgt": " formed"
+    },
+    {
+      "d_t_minus_s": -6.077,
+      "d_t_minus_b": -9.36,
+      "ctx": " is a distance of ",
+      "tgt": " set"
+    },
+    {
+      "d_t_minus_s": -5.854,
+      "d_t_minus_b": -1.088,
+      "ctx": " global chart success.\n\n",
+      "tgt": "\""
+    },
+    {
+      "d_t_minus_s": -5.792,
+      "d_t_minus_b": -5.751,
+      "ctx": " physics, the Bohr model",
+      "tgt": " or"
+    },
+    {
+      "d_t_minus_s": -5.715,
+      "d_t_minus_b": -8.591,
+      "ctx": "40-room, ",
+      "tgt": " mansion"
+    },
+    {
+      "d_t_minus_s": -5.703,
+      "d_t_minus_b": -0.061,
+      "ctx": " New York City, New",
+      "tgt": " York"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "tag": "s2_ffn_l2_l10_plus_lora_matched",
+  "arm": "ffn_only",
+  "use_lora": true,
+  "match_gated": false,
+  "hooks": {
+    "2": 0,
+    "10": 1
+  },
+  "layer_out_scales": {
+    "2": 0.065,
+    "10": 0.175
+  },
+  "resume_readers_from": "/home/ces/nemosand/results/track2_l2_l10/s1_ffn_l2_l10_matched/checkpoint.pt",
+  "n_reader_params": 15733760,
+  "n_lora_params": 3145728,
+  "steps": 2500,
+  "tokens_seen": 5120000,
+  "lambda_kl": 20.0,
+  "wall_s": 5627.97,
+  "anchor_kl": {
+    "true": 0.006683,
+    "disabled": 0.000325
+  },
+  "enwiki_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 100509,
+      "base_nll": 2.19898,
+      "mean_nll": 2.12835,
+      "delta_vs_base": -0.07063,
+      "hi_surprisal_tokens": 19591,
+      "hi_base_nll": 6.73544,
+      "hi_mean_nll": 6.35627,
+      "hi_delta_vs_base": -0.37917
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 100509,
+      "base_nll": 2.19898,
+      "mean_nll": 2.20915,
+      "delta_vs_base": 0.01016,
+      "hi_surprisal_tokens": 19591,
+      "hi_base_nll": 6.73544,
+      "hi_mean_nll": 6.71341,
+      "hi_delta_vs_base": -0.02203
+    }
+  },
+  "paired_enwiki": null,
+  "slot_ablation": {},
+  "popqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 671,
+      "base_nll": 3.29294,
+      "mean_nll": 3.26405,
+      "delta_vs_base": -0.02888,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.07006,
+      "hi_mean_nll": 6.89804,
+      "hi_delta_vs_base": -0.17203
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 671,
+      "base_nll": 3.29294,
+      "mean_nll": 3.21592,
+      "delta_vs_base": -0.07702,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.07006,
+      "hi_mean_nll": 6.87822,
+      "hi_delta_vs_base": -0.19184
+    }
+  },
+  "triviaqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 872,
+      "base_nll": 4.61248,
+      "mean_nll": 4.42646,
+      "delta_vs_base": -0.18603,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.4536,
+      "hi_mean_nll": 9.00427,
+      "hi_delta_vs_base": -0.44932
+    },
+    "disabled": {
+      "mode": "disabled",
+      "n_tokens": 872,
+      "base_nll": 4.61248,
+      "mean_nll": 4.48483,
+      "delta_vs_base": -0.12765,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.4536,
+      "hi_mean_nll": 9.1768,
+      "hi_delta_vs_base": -0.27679
+    }
+  },
+  "qa_gen": {
+    "true": {
+      "popqa_acc": 0.215,
+      "triviaqa_acc": 0.515,
+      "popqa_vs_base": {
+        "a_wins": 2,
+        "b_wins": 0,
+        "both": 41,
+        "neither": 157
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 8,
+        "b_wins": 4,
+        "both": 95,
+        "neither": 93
+      }
+    },
+    "disabled": {
+      "popqa_acc": 0.205,
+      "triviaqa_acc": 0.51,
+      "popqa_vs_base": {
+        "a_wins": 0,
+        "b_wins": 0,
+        "both": 41,
+        "neither": 159
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 5,
+        "b_wins": 2,
+        "both": 97,
+        "neither": 96
+      }
+    }
+  },
+  "top_20_enwiki_wins_true_vs_sham": []
+}
