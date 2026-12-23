@@ -27,7 +27,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from engram_graft.q8_mmap import EngramMmapTable
 from engram_graft.torch_bridge import DS41CrossTokenizerBridge, load_ds41_engram_meta
-from engram_graft.torch_reader import FFNOnlyControl, GatedEngramReader
+from engram_graft.torch_reader import FFNOnlyControl, GatedEngramReader, UngatedLinearEngramReader
 
 
 def get_decoder_layers(model: torch.nn.Module) -> torch.nn.ModuleList:
@@ -90,11 +90,8 @@ def main() -> None:
     ap.add_argument("--popqa-eval-jsonl", default="")
     ap.add_argument("--anchor-train-jsonl", required=True)
     ap.add_argument("--anchor-eval-jsonl", required=True)
-    ap.add_argument(
-        "--arm",
-        choices=["l1_only", "l14_only", "l1_plus_l14", "trained_shuffled", "ffn_only"],
-        required=True,
-    )
+    ap.add_argument("--arm", choices=["l1_only", "l14_only", "l1_plus_l14", "trained_shuffled", "ffn_only"], required=True)
+    ap.add_argument("--reader-type", choices=["gated", "ungated_linear"], default="gated")
     ap.add_argument("--steps", type=int, default=3000)
     ap.add_argument("--max-len", type=int, default=256)
     ap.add_argument("--lr", type=float, default=3e-4)
@@ -155,10 +152,15 @@ def main() -> None:
             reader_map[li] = mod
     else:
         for li in slot_for_layer:
-            mod = GatedEngramReader(
-                d_model=d_model, d_eng=d_eng, d_gate=256, d_mid=args.d_mid,
-                tau=args.tau_final, init_bias=args.init_bias,
-            ).to(device=device, dtype=torch.float32)
+            if args.reader_type == "ungated_linear":
+                mod = UngatedLinearEngramReader(d_model=d_model, d_eng=d_eng, rank=args.d_mid).to(
+                    device=device, dtype=torch.float32
+                )
+            else:
+                mod = GatedEngramReader(
+                    d_model=d_model, d_eng=d_eng, d_gate=256, d_mid=args.d_mid,
+                    tau=args.tau_final, init_bias=args.init_bias,
+                ).to(device=device, dtype=torch.float32)
             readers[str(li)] = mod
             reader_map[li] = mod
 
@@ -330,14 +332,15 @@ def main() -> None:
     @torch.no_grad()
     def eval_suite(items: list[dict], base_nlls: list[torch.Tensor], mode: str, *, collect_tokens: bool = False):
         if not items:
-            return None, []
+            return None, [], []
         tot_nll = tot_base = 0.0
         tot_tok = fired_cnt = silent_cnt = 0
         fired_nll = fired_base = silent_nll = silent_base = 0.0
         tot_g = 0.0
         n_g = 0
         tok_records: list[dict] = []
-        for item, b_nll in zip(items, base_nlls):
+        doc_nlls: list[float] = []
+        for doc_i, (item, b_nll) in enumerate(zip(items, base_nlls)):
             x, e_t, e_s = fetch_item_tensors(item, need_shuf=(mode in ("shuffled", "dose_matched_sham")))
             ctx.update({"e_true": e_t, "e_shuf": e_s, "mode": mode, "tau": args.tau_final, "hard_deadzone": True, "gates": []})
             logits = model(input_ids=x, use_cache=False).logits.float()
@@ -346,6 +349,7 @@ def main() -> None:
             tot_nll += float(tok_nll.sum().item())
             tot_base += float(b_nll.sum().item())
             tot_tok += int(tok_nll.numel())
+            doc_nlls.append(float(tok_nll.mean().item()))
             if ctx["gates"]:
                 g_all = torch.stack([g[:, ls:-1, 0] for g in ctx["gates"]], dim=0).max(dim=0).values[0].cpu()
                 fmask = g_all > 0.0
@@ -358,6 +362,7 @@ def main() -> None:
                         for rel_i in torch.nonzero(fmask, as_tuple=False).reshape(-1).tolist():
                             pos = ls + rel_i
                             tok_records.append({
+                                "doc_i": doc_i,
                                 "pos": pos,
                                 "nll": float(tok_nll[rel_i].item()),
                                 "base_nll": float(b_nll[rel_i].item()),
@@ -387,7 +392,7 @@ def main() -> None:
             "fired_delta_nll": (fired_nll - fired_base) / fired_cnt if fired_cnt else None,
             "silent_tokens": silent_cnt,
             "silent_delta_nll": (silent_nll - silent_base) / silent_cnt if silent_cnt else None,
-        }, tok_records
+        }, tok_records, doc_nlls
 
     @torch.no_grad()
     def eval_anchor_kl(mode: str) -> float:
@@ -402,30 +407,49 @@ def main() -> None:
             kl_tok += int(kl_t.numel())
         return kl_sum / max(1, kl_tok)
 
-    eval_modes = ["true"] if args.arm == "ffn_only" else ["true", "shuffled", "dose_matched_sham"]
+    eval_modes = ["true"] if args.arm == "ffn_only" else (["true", "shuffled"] if args.reader_type == "ungated_linear" else ["true", "shuffled", "dose_matched_sham"])
     wiki_res = {}
     tqa_res = {}
     popqa_res = {}
     anchor_kls = {}
     tok_by_mode: dict[str, list[dict]] = {}
+    doc_by_mode: dict[str, list[float]] = {}
 
     for m in eval_modes:
-        w, tr = eval_suite(wiki_eval_items, base_wiki, m, collect_tokens=(m in ("true", "dose_matched_sham")))
+        w, tr, dn = eval_suite(wiki_eval_items, base_wiki, m, collect_tokens=(m in ("true", "shuffled", "dose_matched_sham")))
         wiki_res[m] = w
         tok_by_mode[m] = tr
+        doc_by_mode[m] = dn
         if tqa_eval_items:
-            tqa_res[m], _ = eval_suite(tqa_eval_items, base_tqa, m)
+            tqa_res[m], _, _ = eval_suite(tqa_eval_items, base_tqa, m)
         if popqa_eval_items:
-            popqa_res[m], _ = eval_suite(popqa_eval_items, base_popqa, m)
+            popqa_res[m], _, _ = eval_suite(popqa_eval_items, base_popqa, m)
         anchor_kls[m] = eval_anchor_kl(m)
 
+    paired_true_vs_sham = None
+    sham_key = "shuffled" if args.reader_type == "ungated_linear" else "dose_matched_sham"
+    if "true" in doc_by_mode and sham_key in doc_by_mode and len(doc_by_mode["true"]) > 1:
+        diffs = [a - b for a, b in zip(doc_by_mode["true"], doc_by_mode[sham_key])]
+        mean_d = sum(diffs) / len(diffs)
+        sd = math.sqrt(sum((d - mean_d) ** 2 for d in diffs) / max(1, len(diffs) - 1))
+        se = sd / math.sqrt(len(diffs))
+        paired_true_vs_sham = {
+            "contrast": f"true - {sham_key}",
+            "n_docs": len(diffs),
+            "mean_dNLL": round(mean_d, 6),
+            "se": round(se, 6),
+            "t_stat": round(mean_d / max(1e-12, se), 3),
+            "true_wins": sum(1 for d in diffs if d < 0),
+            "sham_wins": sum(1 for d in diffs if d > 0),
+        }
+
     top_fired_wins = []
-    if "true" in tok_by_mode and "dose_matched_sham" in tok_by_mode:
+    if "true" in tok_by_mode and sham_key in tok_by_mode:
         t_list = tok_by_mode["true"]
-        s_list = tok_by_mode["dose_matched_sham"]
+        s_list = tok_by_mode[sham_key]
         pairs = []
         for a, b in zip(t_list, s_list):
-            if a["pos"] == b["pos"] and a["tgt"] == b["tgt"]:
+            if a.get("doc_i") == b.get("doc_i") and a["pos"] == b["pos"] and a["tgt"] == b["tgt"]:
                 pairs.append({
                     "d_true_minus_sham": round(a["nll"] - b["nll"], 3),
                     "d_true_minus_base": round(a["nll"] - a["base_nll"], 3),
@@ -434,10 +458,30 @@ def main() -> None:
                     "tgt": a["tgt"],
                 })
         pairs.sort(key=lambda z: z["d_true_minus_sham"])
-        top_fired_wins = pairs[:15]
+        top_fired_wins = pairs[:20]
+
+    # Per-slot ablation when both slots are active
+    slot_ablation = {}
+    if len(reader_map) == 2 and args.reader_type == "ungated_linear":
+        for hdl in handles:
+            hdl.remove()
+        for li in list(reader_map.keys()):
+            sub_handles = build_reader_hooks(layers, {li: reader_map[li]}, ctx)
+            sub_t, _, _ = eval_suite(wiki_eval_items, base_wiki, "true")
+            sub_s, _, _ = eval_suite(wiki_eval_items, base_wiki, "shuffled")
+            slot_ablation[f"layer_{li}_only"] = {
+                "true_nll": sub_t["mean_nll"],
+                "shuf_nll": sub_s["mean_nll"],
+                "true_minus_shuf": sub_t["mean_nll"] - sub_s["mean_nll"],
+                "true_minus_base": sub_t["delta_nll_vs_base"],
+            }
+            for hdl in sub_handles:
+                hdl.remove()
+        handles = build_reader_hooks(layers, reader_map, ctx)
 
     summary = {
         "arm": args.arm,
+        "reader_type": args.reader_type,
         "hooks": slot_for_layer,
         "n_train_params": n_train_params,
         "steps": args.steps,
@@ -447,10 +491,12 @@ def main() -> None:
         "init_bias": args.init_bias,
         "wall_s": round(time.perf_counter() - t_start, 2),
         "anchor_kl": anchor_kls,
+        "paired_wiki_true_vs_sham": paired_true_vs_sham,
+        "slot_ablation": slot_ablation,
         "wiki_clean_eval": wiki_res,
         "triviaqa_eval": tqa_res,
         "popqa_eval": popqa_res,
-        "top_15_fired_wins_true_vs_sham": top_fired_wins,
+        "top_20_fired_wins_true_vs_sham": top_fired_wins,
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"[{args.arm}] DONE summary={json.dumps(summary)}", flush=True)

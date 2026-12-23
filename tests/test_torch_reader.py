@@ -46,3 +46,26 @@ def test_ffn_only_control_param_match_and_zero_init() -> None:
     out = ctrl(h)
     assert out.dtype == torch.float16
     assert torch.equal(out, h)
+
+
+def test_ungated_linear_reader_zero_init_and_zero_mean() -> None:
+    from engram_graft.torch_reader import UngatedLinearEngramReader
+
+    torch.manual_seed(0)
+    r = UngatedLinearEngramReader(d_model=64, d_eng=128, rank=16)
+    h = torch.randn(4, 8, 64, dtype=torch.float16)
+    e_true = torch.randn(4, 8, 128, dtype=torch.float32)
+    e_shuf = torch.randn(4, 8, 128, dtype=torch.float32)
+
+    out0, g0 = r(h, e_true, mode="true", return_gate=True)
+    assert out0.dtype == torch.float16
+    assert torch.equal(out0, h)
+    assert torch.all(g0 == 1.0)
+
+    with torch.no_grad():
+        r.w_up.weight.normal_(std=0.05)
+    e_zero_mean = torch.randn(64, 16, 128, dtype=torch.float32)
+    e_zero_mean = e_zero_mean - e_zero_mean.mean(dim=0, keepdim=True)
+    h_big = torch.zeros(64, 16, 64, dtype=torch.float32)
+    v = r(h_big, e_zero_mean, e_shuf=e_zero_mean, mode="shuffled")
+    assert abs(float(v.mean().item())) < 1e-2

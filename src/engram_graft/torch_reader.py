@@ -152,3 +152,48 @@ class FFNOnlyControl(nn.Module):
             zeros = torch.zeros((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
             return out, zeros
         return out
+
+
+class UngatedLinearEngramReader(nn.Module):
+    """Always-on (g=1.0), zero-mean, bias-free linear Engram reader.
+
+    Eliminates both gate-delimiter cheating and SwiGLU's non-zero expectation leak:
+    because ``g == 1.0`` on 100% of tokens, ``mode="shuffled"`` is strictly 100% dose-matched!
+    """
+
+    def __init__(self, d_model: int, d_eng: int = 6144, rank: int = 512) -> None:
+        super().__init__()
+        self.d_model = d_model
+        self.d_eng = d_eng
+        self.rank = rank
+        self.w_down = nn.Linear(d_eng, rank, bias=False)
+        self.w_up = nn.Linear(rank, d_model, bias=False)
+        nn.init.zeros_(self.w_up.weight)
+
+    def forward(
+        self,
+        h: torch.Tensor,
+        e_true: torch.Tensor,
+        *,
+        e_shuf: torch.Tensor | None = None,
+        mode: str = "true",
+        return_gate: bool = False,
+        **_: object,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        orig_dtype = h.dtype
+        if mode == "true":
+            e = e_true
+        elif mode in ("shuffled", "dose_matched_sham"):
+            if e_shuf is None:
+                raise ValueError(f"{mode} mode requires e_shuf")
+            e = e_shuf
+        else:
+            raise ValueError(f"Unknown mode: {mode!r}")
+
+        e_n = F.layer_norm(e.float(), (self.d_eng,), weight=None, bias=None)
+        v = self.w_up(self.w_down(e_n))
+        out = (h.float() + v).to(orig_dtype)
+        if return_gate:
+            ones = torch.ones((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
+            return out, ones
+        return out

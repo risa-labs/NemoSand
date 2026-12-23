@@ -1,0 +1,244 @@
+{
+  "arm": "l1_plus_l14",
+  "hooks": {
+    "1": 0,
+    "7": 1
+  },
+  "n_train_params": 19665922,
+  "steps": 3000,
+  "lambda_kl": 10.0,
+  "lambda_sp": 0.02,
+  "tau_final": 0.2,
+  "init_bias": -0.5,
+  "wall_s": 2121.13,
+  "anchor_kl": {
+    "true": 0.004283177692848152,
+    "shuffled": 0.0,
+    "dose_matched_sham": 0.001991402371836606
+  },
+  "wiki_clean_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 46450,
+      "base_nll": 2.038884908719263,
+      "mean_nll": 2.0355746177451604,
+      "delta_nll_vs_base": -0.0033102909741025144,
+      "ppl": 7.656650508913944,
+      "fire_rate": 0.0002798708288482239,
+      "mean_gate": 0.00013928789609498148,
+      "fired_tokens": 13,
+      "fired_delta_nll": -1.8821077080300221,
+      "silent_tokens": 46437,
+      "silent_delta_nll": -0.002784317114850328
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 46450,
+      "base_nll": 2.038884908719263,
+      "mean_nll": 2.038884908719263,
+      "delta_nll_vs_base": 0.0,
+      "ppl": 7.682038247202626,
+      "fire_rate": 0.0,
+      "mean_gate": 0.0,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 46450,
+      "silent_delta_nll": 0.0
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 46450,
+      "base_nll": 2.038884908719263,
+      "mean_nll": 2.0392128025215075,
+      "delta_nll_vs_base": 0.0003278938022446276,
+      "ppl": 7.684557552942287,
+      "fire_rate": 0.0002798708288482239,
+      "mean_gate": 0.00013928789609498148,
+      "fired_tokens": 13,
+      "fired_delta_nll": 0.07919195838845693,
+      "silent_tokens": 46437,
+      "silent_delta_nll": 0.0003058168626605334
+    }
+  },
+  "triviaqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 1.8955342988584112,
+      "delta_nll_vs_base": -2.0915973596047515,
+      "ppl": 6.6561038033891595,
+      "fire_rate": 0.0038910505836575876,
+      "mean_gate": 0.028896503121485784,
+      "fired_tokens": 2,
+      "fired_delta_nll": 4.320387601852417,
+      "silent_tokens": 512,
+      "silent_delta_nll": -2.116644177664881
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 3.9790093764836687,
+      "delta_nll_vs_base": -0.008122281979494161,
+      "ppl": 53.46404524526038,
+      "fire_rate": 0.0,
+      "mean_gate": 6.313794157211035e-05,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 514,
+      "silent_delta_nll": -0.008122281979494057
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 1.8906988553463433,
+      "delta_nll_vs_base": -2.0964328031168193,
+      "ppl": 6.623996279057706,
+      "fire_rate": 0.0038910505836575876,
+      "mean_gate": 0.028683053365808633,
+      "fired_tokens": 2,
+      "fired_delta_nll": -1.3483529090881348,
+      "silent_tokens": 512,
+      "silent_delta_nll": -2.099354991919995
+    }
+  },
+  "popqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 3.639522418948035,
+      "delta_nll_vs_base": -0.8875174507740784,
+      "ppl": 38.07364912931574,
+      "fire_rate": 0.0,
+      "mean_gate": 0.030307041905393843,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 581,
+      "silent_delta_nll": -0.8875174507740788
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 4.51517308312316,
+      "delta_nll_vs_base": -0.01186678659895346,
+      "ppl": 91.39338330571506,
+      "fire_rate": 0.0,
+      "mean_gate": 0.00017027840943923094,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 581,
+      "silent_delta_nll": -0.01186678659895406
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 3.383761993797517,
+      "delta_nll_vs_base": -1.1432778759245963,
+      "ppl": 29.48147186926603,
+      "fire_rate": 0.0,
+      "mean_gate": 0.030307041905393843,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 581,
+      "silent_delta_nll": -1.1432778759245967
+    }
+  },
+  "top_15_fired_wins_true_vs_sham": [
+    {
+      "d_true_minus_sham": -4.374,
+      "d_true_minus_base": -4.78,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": " \n"
+    },
+    {
+      "d_true_minus_sham": -4.367,
+      "d_true_minus_base": -4.784,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": " \n"
+    },
+    {
+      "d_true_minus_sham": -4.367,
+      "d_true_minus_base": -4.784,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": " \n"
+    },
+    {
+      "d_true_minus_sham": -4.367,
+      "d_true_minus_base": -4.784,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": " \n"
+    },
+    {
+      "d_true_minus_sham": -4.367,
+      "d_true_minus_base": -4.784,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": " \n"
+    },
+    {
+      "d_true_minus_sham": -3.039,
+      "d_true_minus_base": -0.167,
+      "g": 1.0,
+      "ctx": " Austin, the capital city",
+      "tgt": "."
+    },
+    {
+      "d_true_minus_sham": -0.102,
+      "d_true_minus_base": -0.065,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": "\n\n"
+    },
+    {
+      "d_true_minus_sham": -0.102,
+      "d_true_minus_base": -0.065,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": "\n\n"
+    },
+    {
+      "d_true_minus_sham": -0.102,
+      "d_true_minus_base": -0.065,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": "\n\n"
+    },
+    {
+      "d_true_minus_sham": -0.102,
+      "d_true_minus_base": -0.065,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": "\n\n"
+    },
+    {
+      "d_true_minus_sham": -0.102,
+      "d_true_minus_base": -0.065,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": "\n\n"
+    },
+    {
+      "d_true_minus_sham": -0.102,
+      "d_true_minus_base": -0.065,
+      "g": 1.0,
+      "ctx": "Events",
+      "tgt": "\n\n"
+    },
+    {
+      "d_true_minus_sham": -0.006,
+      "d_true_minus_base": 0.006,
+      "g": 1.0,
+      "ctx": "olis is the capital city",
+      "tgt": " of"
+    }
+  ]
+}
