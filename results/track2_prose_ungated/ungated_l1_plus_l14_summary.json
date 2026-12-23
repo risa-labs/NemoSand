@@ -1,0 +1,274 @@
+{
+  "arm": "l1_plus_l14",
+  "reader_type": "ungated_linear",
+  "hooks": {
+    "1": 0,
+    "7": 1
+  },
+  "n_train_params": 8912896,
+  "steps": 3000,
+  "lambda_kl": 5.0,
+  "lambda_sp": 0.0,
+  "tau_final": 0.2,
+  "init_bias": -0.5,
+  "wall_s": 2248.46,
+  "anchor_kl": {
+    "true": 0.336056575512598,
+    "shuffled": 0.9413235049173133
+  },
+  "paired_wiki_true_vs_sham": {
+    "contrast": "true - shuffled",
+    "n_docs": 300,
+    "mean_dNLL": -0.532878,
+    "se": 0.013076,
+    "t_stat": -40.753,
+    "true_wins": 300,
+    "sham_wins": 0
+  },
+  "slot_ablation": {
+    "layer_1_only": {
+      "true_nll": 2.2115774366616416,
+      "shuf_nll": 2.8988506531925755,
+      "true_minus_shuf": -0.6872732165309339,
+      "true_minus_base": 0.2105478292699834
+    },
+    "layer_7_only": {
+      "true_nll": 2.084965682015989,
+      "shuf_nll": 2.130836742317036,
+      "true_minus_shuf": -0.04587106030104682,
+      "true_minus_base": 0.08393607462433073
+    }
+  },
+  "wiki_clean_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 65962,
+      "base_nll": 2.0010296073916582,
+      "mean_nll": 2.242576657415488,
+      "delta_nll_vs_base": 0.2415470500238297,
+      "ppl": 9.417565892890503,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": 0.24154705002383,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 65962,
+      "base_nll": 2.0010296073916582,
+      "mean_nll": 2.7807362403984137,
+      "delta_nll_vs_base": 0.7797066330067555,
+      "ppl": 16.130892792161728,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": 0.7797066330067555,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "triviaqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 4.678320327621489,
+      "delta_nll_vs_base": 0.6911886691583264,
+      "ppl": 107.58920609800519,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": 0.691188669158327,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 4.676765819931773,
+      "delta_nll_vs_base": 0.6896341614686099,
+      "ppl": 107.42208777680642,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": 0.6896341614686098,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "popqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 5.509644870298454,
+      "delta_nll_vs_base": 0.9826050005763411,
+      "ppl": 247.06337194477913,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.982605000576341,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 5.370972902352141,
+      "delta_nll_vs_base": 0.8439330326300274,
+      "ppl": 215.0720100147387,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.8439330326300275,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "top_20_fired_wins_true_vs_sham": [
+    {
+      "d_true_minus_sham": -13.953,
+      "d_true_minus_base": 0.117,
+      "g": 1.0,
+      "ctx": " movie Gorillas in the",
+      "tgt": " Mist"
+    },
+    {
+      "d_true_minus_sham": -13.121,
+      "d_true_minus_base": -8.363,
+      "g": 1.0,
+      "ctx": ", Countess of Provence",
+      "tgt": " marry"
+    },
+    {
+      "d_true_minus_sham": -11.942,
+      "d_true_minus_base": 2.012,
+      "g": 1.0,
+      "ctx": "Tenochtit",
+      "tgt": "lan"
+    },
+    {
+      "d_true_minus_sham": -11.35,
+      "d_true_minus_base": 2.655,
+      "g": 1.0,
+      "ctx": " at the Columbus Zoo and",
+      "tgt": " Aquarium"
+    },
+    {
+      "d_true_minus_sham": -11.34,
+      "d_true_minus_base": -0.026,
+      "g": 1.0,
+      "ctx": "icates the throne.\n\n",
+      "tgt": "1"
+    },
+    {
+      "d_true_minus_sham": -11.099,
+      "d_true_minus_base": 0.398,
+      "g": 1.0,
+      "ctx": " The Rise and Fall of",
+      "tgt": " Zig"
+    },
+    {
+      "d_true_minus_sham": -11.053,
+      "d_true_minus_base": -3.134,
+      "g": 1.0,
+      "ctx": " Empire under Selim I",
+      "tgt": " defeats"
+    },
+    {
+      "d_true_minus_sham": -10.706,
+      "d_true_minus_base": -0.013,
+      "g": 1.0,
+      "ctx": " The Confederate ironclad",
+      "tgt": " CSS"
+    },
+    {
+      "d_true_minus_sham": -10.631,
+      "d_true_minus_base": 0.975,
+      "g": 1.0,
+      "ctx": " the Alhambra",
+      "tgt": " Dec"
+    },
+    {
+      "d_true_minus_sham": -10.593,
+      "d_true_minus_base": 0.455,
+      "g": 1.0,
+      "ctx": " or newsagent is a",
+      "tgt": " shop"
+    },
+    {
+      "d_true_minus_sham": -10.562,
+      "d_true_minus_base": -0.607,
+      "g": 1.0,
+      "ctx": " Catalan Countries.\n\nThe",
+      "tgt": " language"
+    },
+    {
+      "d_true_minus_sham": -10.527,
+      "d_true_minus_base": 0.98,
+      "g": 1.0,
+      "ctx": "96 movie Mission:",
+      "tgt": " Impossible"
+    },
+    {
+      "d_true_minus_sham": -10.479,
+      "d_true_minus_base": -0.076,
+      "g": 1.0,
+      "ctx": " Battle of Edgecote",
+      "tgt": " Moor"
+    },
+    {
+      "d_true_minus_sham": -10.303,
+      "d_true_minus_base": 0.335,
+      "g": 1.0,
+      "ctx": " forces defeating the French and",
+      "tgt": " taking"
+    },
+    {
+      "d_true_minus_sham": -10.26,
+      "d_true_minus_base": -1.535,
+      "g": 1.0,
+      "ctx": "ville Wright, with Thomas",
+      "tgt": " Self"
+    },
+    {
+      "d_true_minus_sham": -10.247,
+      "d_true_minus_base": -0.003,
+      "g": 1.0,
+      "ctx": " of Texas, replacing Sam",
+      "tgt": " Houston"
+    },
+    {
+      "d_true_minus_sham": -10.192,
+      "d_true_minus_base": 0.538,
+      "g": 1.0,
+      "ctx": " (representing the goddess",
+      "tgt": " Ma"
+    },
+    {
+      "d_true_minus_sham": -10.072,
+      "d_true_minus_base": 0.38,
+      "g": 1.0,
+      "ctx": " the area under the y",
+      "tgt": "=x"
+    },
+    {
+      "d_true_minus_sham": -10.029,
+      "d_true_minus_base": 0.006,
+      "g": 1.0,
+      "ctx": " full Free and Hanse",
+      "tgt": "atic"
+    },
+    {
+      "d_true_minus_sham": -9.822,
+      "d_true_minus_base": 0.894,
+      "g": 1.0,
+      "ctx": "39 - War of",
+      "tgt": " Jenkins"
+    }
+  ]
+}

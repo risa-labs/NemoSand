@@ -1,0 +1,260 @@
+{
+  "arm": "l14_only",
+  "reader_type": "ungated_linear",
+  "hooks": {
+    "7": 1
+  },
+  "n_train_params": 4456448,
+  "steps": 3000,
+  "lambda_kl": 5.0,
+  "lambda_sp": 0.0,
+  "tau_final": 0.2,
+  "init_bias": -0.5,
+  "wall_s": 1874.24,
+  "anchor_kl": {
+    "true": 0.09293104192404225,
+    "shuffled": 0.10177413088941507
+  },
+  "paired_wiki_true_vs_sham": {
+    "contrast": "true - shuffled",
+    "n_docs": 300,
+    "mean_dNLL": -0.037685,
+    "se": 0.002508,
+    "t_stat": -15.025,
+    "true_wins": 251,
+    "sham_wins": 49
+  },
+  "slot_ablation": {},
+  "wiki_clean_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 65962,
+      "base_nll": 2.001010515861827,
+      "mean_nll": 1.978286740156812,
+      "delta_nll_vs_base": -0.022723775705014937,
+      "ppl": 7.230344908046462,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": -0.022723775705014996,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 65962,
+      "base_nll": 2.001010515861827,
+      "mean_nll": 2.015036964086863,
+      "delta_nll_vs_base": 0.01402644822503607,
+      "ppl": 7.501004643865765,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": 0.014026448225035994,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "triviaqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 514,
+      "base_nll": 3.9871293795711797,
+      "mean_nll": 4.014847007243086,
+      "delta_nll_vs_base": 0.027717627671905998,
+      "ppl": 55.41481668834043,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": 0.027717627671905994,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 514,
+      "base_nll": 3.9871293795711797,
+      "mean_nll": 3.8448900107279824,
+      "delta_nll_vs_base": -0.14223936884319732,
+      "ppl": 46.753541680084425,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": -0.14223936884319735,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "popqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 581,
+      "base_nll": 4.527106402868248,
+      "mean_nll": 4.901977028986263,
+      "delta_nll_vs_base": 0.3748706261180148,
+      "ppl": 134.55553709041584,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.3748706261180149,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 581,
+      "base_nll": 4.527106402868248,
+      "mean_nll": 4.641460656093853,
+      "delta_nll_vs_base": 0.11435425322560544,
+      "ppl": 103.69570077613483,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.11435425322560558,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "top_20_fired_wins_true_vs_sham": [
+    {
+      "d_true_minus_sham": -12.61,
+      "d_true_minus_base": -12.128,
+      "g": 1.0,
+      "ctx": " was a decade in the",
+      "tgt": " Anno"
+    },
+    {
+      "d_true_minus_sham": -10.323,
+      "d_true_minus_base": 0.132,
+      "g": 1.0,
+      "ctx": "6 \u2013 Gunpowder",
+      "tgt": " Plot"
+    },
+    {
+      "d_true_minus_sham": -7.321,
+      "d_true_minus_base": -5.708,
+      "g": 1.0,
+      "ctx": ", Countess of Provence",
+      "tgt": " marry"
+    },
+    {
+      "d_true_minus_sham": -7.213,
+      "d_true_minus_base": -6.764,
+      "g": 1.0,
+      "ctx": " in the Anno Domini",
+      "tgt": " and"
+    },
+    {
+      "d_true_minus_sham": -5.812,
+      "d_true_minus_base": -6.505,
+      "g": 1.0,
+      "ctx": "1361",
+      "tgt": " -"
+    },
+    {
+      "d_true_minus_sham": -5.614,
+      "d_true_minus_base": -6.474,
+      "g": 1.0,
+      "ctx": "1380",
+      "tgt": " -"
+    },
+    {
+      "d_true_minus_sham": -5.399,
+      "d_true_minus_base": -5.048,
+      "g": 1.0,
+      "ctx": "\n\n1504",
+      "tgt": " \u2013"
+    },
+    {
+      "d_true_minus_sham": -5.369,
+      "d_true_minus_base": -5.718,
+      "g": 1.0,
+      "ctx": "1350",
+      "tgt": " -"
+    },
+    {
+      "d_true_minus_sham": -5.324,
+      "d_true_minus_base": -3.172,
+      "g": 1.0,
+      "ctx": "23 - Honda Point",
+      "tgt": " disaster"
+    },
+    {
+      "d_true_minus_sham": -5.268,
+      "d_true_minus_base": -7.366,
+      "g": 1.0,
+      "ctx": " the 198",
+      "tgt": "th"
+    },
+    {
+      "d_true_minus_sham": -5.073,
+      "d_true_minus_base": -0.876,
+      "g": 1.0,
+      "ctx": "\" and \"Sunday Morning",
+      "tgt": " Coming"
+    },
+    {
+      "d_true_minus_sham": -4.982,
+      "d_true_minus_base": -5.766,
+      "g": 1.0,
+      "ctx": "et, Duke of York",
+      "tgt": " defeats"
+    },
+    {
+      "d_true_minus_sham": -4.929,
+      "d_true_minus_base": -5.132,
+      "g": 1.0,
+      "ctx": " Gregorian calendar this day",
+      "tgt": " does"
+    },
+    {
+      "d_true_minus_sham": -4.911,
+      "d_true_minus_base": -5.604,
+      "g": 1.0,
+      "ctx": "1542",
+      "tgt": " -"
+    },
+    {
+      "d_true_minus_sham": -4.899,
+      "d_true_minus_base": -4.937,
+      "g": 1.0,
+      "ctx": "1517",
+      "tgt": " -"
+    },
+    {
+      "d_true_minus_sham": -4.897,
+      "d_true_minus_base": -0.134,
+      "g": 1.0,
+      "ctx": ": Jurassic Park. Paul",
+      "tgt": " Kirby"
+    },
+    {
+      "d_true_minus_sham": -4.873,
+      "d_true_minus_base": -3.991,
+      "g": 1.0,
+      "ctx": "1582 \u2013",
+      "tgt": " Due"
+    },
+    {
+      "d_true_minus_sham": -4.824,
+      "d_true_minus_base": -6.288,
+      "g": 1.0,
+      "ctx": "1284",
+      "tgt": " -"
+    },
+    {
+      "d_true_minus_sham": -4.582,
+      "d_true_minus_base": 1.455,
+      "g": 1.0,
+      "ctx": "2 October 19",
+      "tgt": "6"
+    },
+    {
+      "d_true_minus_sham": -4.512,
+      "d_true_minus_base": -0.846,
+      "g": 1.0,
+      "ctx": " Valentinian III is",
+      "tgt": " assass"
+    }
+  ]
+}
