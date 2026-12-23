@@ -1,0 +1,11 @@
+nemochonk_engram: auto-initialized NemoSand v0.2 (mode=0 seed=0 alpha=[0.00,0.00] tau=[0.050,0.000] smask=[0.0,0.0,1.0] pf_only=0 3phase=0[think=0.30/0.070,ans=0.80/0.050] bridge=0 smooth=[0.000,0.000] cache=1)
+0.05.785.628 I cmn          init: llama threadpool init, n_threads = 10
+0.06.112.592 I 
+0.06.112.690 I system_info: n_threads = 10 (n_threads_batch = 10) / 20 | CUDA : ARCHS = 1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | BLACKWELL_NATIVE_FP4 = 1 | CPU : NEON = 1 | ARM_FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.112.700 I perplexity: tokenizing the input ..
+0.06.120.584 I perplexity: tokenization took 7.88 ms
+0.06.120.600 I perplexity: calculating perplexity over 8 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.06.685.961 I perplexity: 0.57 seconds per pass - ETA 0.07 minutes
+[1]4.5671,[2]5.4622,[3]5.1895,[4]5.9079,[5]6.2433,[6]6.4382,[7]7.0377,[8]7.5804,
+0.10.000.080 I Final estimate: PPL = 7.5804 +/- 0.42753
+
