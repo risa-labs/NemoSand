@@ -1,0 +1,260 @@
+{
+  "arm": "l14_only",
+  "reader_type": "ungated_linear",
+  "hooks": {
+    "7": 1
+  },
+  "n_train_params": 4456448,
+  "steps": 1500,
+  "lambda_kl": 25.0,
+  "lambda_sp": 0.0,
+  "tau_final": 0.2,
+  "init_bias": -0.5,
+  "wall_s": 1125.0,
+  "anchor_kl": {
+    "true": 0.011874228056770839,
+    "shuffled": 0.009843282377459376
+  },
+  "paired_wiki_true_vs_sham": {
+    "contrast": "true - shuffled",
+    "n_docs": 300,
+    "mean_dNLL": -0.005632,
+    "se": 0.000704,
+    "t_stat": -8.002,
+    "true_wins": 208,
+    "sham_wins": 92
+  },
+  "slot_ablation": {},
+  "wiki_clean_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 65962,
+      "base_nll": 2.0010296073916582,
+      "mean_nll": 1.9833302819841985,
+      "delta_nll_vs_base": -0.017699325407459776,
+      "ppl": 7.266903570091064,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": -0.017699325407459682,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 65962,
+      "base_nll": 2.0010296073916582,
+      "mean_nll": 1.9888412090657872,
+      "delta_nll_vs_base": -0.012188398325871042,
+      "ppl": 7.3070614978465445,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": -0.012188398325870861,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "triviaqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 4.318353126948909,
+      "delta_nll_vs_base": 0.3312214684857464,
+      "ppl": 75.06490407334488,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": 0.33122146848574685,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 4.303567522694628,
+      "delta_nll_vs_base": 0.3164358642314653,
+      "ppl": 73.96318894110205,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": 0.31643586423146586,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "popqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 4.685092969523445,
+      "delta_nll_vs_base": 0.15805309980133142,
+      "ppl": 108.3203423306798,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.1580530998013311,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 4.654209109879196,
+      "delta_nll_vs_base": 0.12716924015708297,
+      "ppl": 105.02612301981851,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.12716924015708306,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "top_20_fired_wins_true_vs_sham": [
+    {
+      "d_true_minus_sham": -3.17,
+      "d_true_minus_base": -0.085,
+      "g": 1.0,
+      "ctx": ": Jurassic Park. Paul",
+      "tgt": " Kirby"
+    },
+    {
+      "d_true_minus_sham": -2.444,
+      "d_true_minus_base": -1.049,
+      "g": 1.0,
+      "ctx": "Sigourney Weaver (born",
+      "tgt": " as"
+    },
+    {
+      "d_true_minus_sham": -2.424,
+      "d_true_minus_base": 0.105,
+      "g": 1.0,
+      "ctx": " Valentinian III is",
+      "tgt": " assass"
+    },
+    {
+      "d_true_minus_sham": -2.215,
+      "d_true_minus_base": -0.82,
+      "g": 1.0,
+      "ctx": ". In 20",
+      "tgt": "2"
+    },
+    {
+      "d_true_minus_sham": -2.075,
+      "d_true_minus_base": -1.75,
+      "g": 1.0,
+      "ctx": " romance and superhero.\n\n",
+      "tgt": "Jack"
+    },
+    {
+      "d_true_minus_sham": -1.941,
+      "d_true_minus_base": -0.759,
+      "g": 1.0,
+      "ctx": " representative seat of government in",
+      "tgt": " Nu"
+    },
+    {
+      "d_true_minus_sham": -1.827,
+      "d_true_minus_base": -2.815,
+      "g": 1.0,
+      "ctx": " Scenic Byway (",
+      "tgt": "Sch"
+    },
+    {
+      "d_true_minus_sham": -1.814,
+      "d_true_minus_base": -1.087,
+      "g": 1.0,
+      "ctx": "ing to Cologne', '",
+      "tgt": "related"
+    },
+    {
+      "d_true_minus_sham": -1.727,
+      "d_true_minus_base": -1.19,
+      "g": 1.0,
+      "ctx": "1455",
+      "tgt": " \u2013"
+    },
+    {
+      "d_true_minus_sham": -1.61,
+      "d_true_minus_base": -1.164,
+      "g": 1.0,
+      "ctx": "5) have been selected",
+      "tgt": " to"
+    },
+    {
+      "d_true_minus_sham": -1.573,
+      "d_true_minus_base": -1.287,
+      "g": 1.0,
+      "ctx": " It is in the South",
+      "tgt": " Somerset"
+    },
+    {
+      "d_true_minus_sham": -1.562,
+      "d_true_minus_base": -0.696,
+      "g": 1.0,
+      "ctx": "23 - Honda Point",
+      "tgt": " disaster"
+    },
+    {
+      "d_true_minus_sham": -1.504,
+      "d_true_minus_base": -2.556,
+      "g": 1.0,
+      "ctx": ", meaning \"Land of",
+      "tgt": " Springs"
+    },
+    {
+      "d_true_minus_sham": -1.488,
+      "d_true_minus_base": -1.74,
+      "g": 1.0,
+      "ctx": " eastern boundary is a ",
+      "tgt": " coastline"
+    },
+    {
+      "d_true_minus_sham": -1.392,
+      "d_true_minus_base": -0.848,
+      "g": 1.0,
+      "ctx": "'s Comedy Channel.\n\n",
+      "tgt": "The"
+    },
+    {
+      "d_true_minus_sham": -1.384,
+      "d_true_minus_base": 0.085,
+      "g": 1.0,
+      "ctx": " has four members: singer",
+      "tgt": " May"
+    },
+    {
+      "d_true_minus_sham": -1.382,
+      "d_true_minus_base": -1.274,
+      "g": 1.0,
+      "ctx": " in Egypt. The city",
+      "tgt": " name"
+    },
+    {
+      "d_true_minus_sham": -1.368,
+      "d_true_minus_base": -1.475,
+      "g": 1.0,
+      "ctx": " in 192",
+      "tgt": "7"
+    },
+    {
+      "d_true_minus_sham": -1.363,
+      "d_true_minus_base": -1.338,
+      "g": 1.0,
+      "ctx": " and Common Era in the",
+      "tgt": " Greg"
+    },
+    {
+      "d_true_minus_sham": -1.257,
+      "d_true_minus_base": 0.266,
+      "g": 1.0,
+      "ctx": " Blues and Joliet",
+      "tgt": " \""
+    }
+  ]
+}

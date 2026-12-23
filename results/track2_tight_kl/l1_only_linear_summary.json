@@ -1,0 +1,260 @@
+{
+  "arm": "l1_only",
+  "reader_type": "ungated_linear",
+  "hooks": {
+    "1": 0
+  },
+  "n_train_params": 4456448,
+  "steps": 1500,
+  "lambda_kl": 25.0,
+  "lambda_sp": 0.0,
+  "tau_final": 0.2,
+  "init_bias": -0.5,
+  "wall_s": 1211.82,
+  "anchor_kl": {
+    "true": 0.06650964378515722,
+    "shuffled": 0.09710553821466257
+  },
+  "paired_wiki_true_vs_sham": {
+    "contrast": "true - shuffled",
+    "n_docs": 300,
+    "mean_dNLL": -0.014582,
+    "se": 0.002454,
+    "t_stat": -5.942,
+    "true_wins": 180,
+    "sham_wins": 120
+  },
+  "slot_ablation": {},
+  "wiki_clean_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 65962,
+      "base_nll": 2.0010337560093934,
+      "mean_nll": 2.0031413870631867,
+      "delta_nll_vs_base": 0.002107631053793302,
+      "ppl": 7.412304481134016,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": 0.0021076310537932823,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 65962,
+      "base_nll": 2.0010337560093934,
+      "mean_nll": 2.0175835278725227,
+      "delta_nll_vs_base": 0.016549771863129337,
+      "ppl": 7.520130773266087,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": 0.01654977186312941,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "triviaqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 514,
+      "base_nll": 3.987159472031352,
+      "mean_nll": 3.9731804621822637,
+      "delta_nll_vs_base": -0.013979009849088175,
+      "ppl": 53.15331439884497,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": -0.013979009849088201,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 514,
+      "base_nll": 3.987159472031352,
+      "mean_nll": 4.075520073161515,
+      "delta_nll_vs_base": 0.0883606011301632,
+      "ppl": 58.8810951040476,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": 0.0883606011301627,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "popqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 581,
+      "base_nll": 4.526973945548735,
+      "mean_nll": 4.725326048938009,
+      "delta_nll_vs_base": 0.1983521033892739,
+      "ppl": 112.7672600260684,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.1983521033892738,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 581,
+      "base_nll": 4.526973945548735,
+      "mean_nll": 4.901808365281806,
+      "delta_nll_vs_base": 0.3748344197330704,
+      "ppl": 134.532844368848,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.37483441973307047,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "top_20_fired_wins_true_vs_sham": [
+    {
+      "d_true_minus_sham": -11.421,
+      "d_true_minus_base": -5.648,
+      "g": 1.0,
+      "ctx": "89 - The Convention",
+      "tgt": " Parliament"
+    },
+    {
+      "d_true_minus_sham": -8.858,
+      "d_true_minus_base": -3.426,
+      "g": 1.0,
+      "ctx": "00 BC. ",
+      "tgt": " During"
+    },
+    {
+      "d_true_minus_sham": -8.372,
+      "d_true_minus_base": -0.051,
+      "g": 1.0,
+      "ctx": " to the implementation of the",
+      "tgt": " Greg"
+    },
+    {
+      "d_true_minus_sham": -8.329,
+      "d_true_minus_base": 0.075,
+      "g": 1.0,
+      "ctx": "4  Francis Scott Key",
+      "tgt": " finishes"
+    },
+    {
+      "d_true_minus_sham": -7.164,
+      "d_true_minus_base": -0.625,
+      "g": 1.0,
+      "ctx": " standards, such as \"",
+      "tgt": "Me"
+    },
+    {
+      "d_true_minus_sham": -7.115,
+      "d_true_minus_base": 0.397,
+      "g": 1.0,
+      "ctx": "6 \u2013 Gunpowder",
+      "tgt": " Plot"
+    },
+    {
+      "d_true_minus_sham": -6.889,
+      "d_true_minus_base": -4.007,
+      "g": 1.0,
+      "ctx": " War II: Limpet",
+      "tgt": " mines"
+    },
+    {
+      "d_true_minus_sham": -6.431,
+      "d_true_minus_base": 0.631,
+      "g": 1.0,
+      "ctx": " on Kwajalein",
+      "tgt": " At"
+    },
+    {
+      "d_true_minus_sham": -6.392,
+      "d_true_minus_base": -2.141,
+      "g": 1.0,
+      "ctx": ": Jurassic Park. Paul",
+      "tgt": " Kirby"
+    },
+    {
+      "d_true_minus_sham": -6.376,
+      "d_true_minus_base": 0.334,
+      "g": 1.0,
+      "ctx": " his long-running role as",
+      "tgt": " Wolverine"
+    },
+    {
+      "d_true_minus_sham": -6.246,
+      "d_true_minus_base": -5.924,
+      "g": 1.0,
+      "ctx": " Nestorius, considered the",
+      "tgt": " founder"
+    },
+    {
+      "d_true_minus_sham": -6.244,
+      "d_true_minus_base": 0.391,
+      "g": 1.0,
+      "ctx": ", Ram Prasad B",
+      "tgt": "ism"
+    },
+    {
+      "d_true_minus_sham": -6.076,
+      "d_true_minus_base": -0.526,
+      "g": 1.0,
+      "ctx": "Blackburn",
+      "tgt": " R"
+    },
+    {
+      "d_true_minus_sham": -5.715,
+      "d_true_minus_base": -0.514,
+      "g": 1.0,
+      "ctx": " or newsagent is a",
+      "tgt": " shop"
+    },
+    {
+      "d_true_minus_sham": -5.71,
+      "d_true_minus_base": -0.014,
+      "g": 1.0,
+      "ctx": "atharine Houghton",
+      "tgt": " Hep"
+    },
+    {
+      "d_true_minus_sham": -5.628,
+      "d_true_minus_base": 0.977,
+      "g": 1.0,
+      "ctx": " Confederate-controlled Port Hudson,",
+      "tgt": " Louisiana"
+    },
+    {
+      "d_true_minus_sham": -5.5,
+      "d_true_minus_base": -5.8,
+      "g": 1.0,
+      "ctx": " Nestorianism, is",
+      "tgt": " ex"
+    },
+    {
+      "d_true_minus_sham": -5.46,
+      "d_true_minus_base": 0.344,
+      "g": 1.0,
+      "ctx": " - Norwegian Hurtigruten",
+      "tgt": " passenger"
+    },
+    {
+      "d_true_minus_sham": -5.446,
+      "d_true_minus_base": 0.165,
+      "g": 1.0,
+      "ctx": " \u2013 Richard Pearse reportedly",
+      "tgt": " flies"
+    },
+    {
+      "d_true_minus_sham": -5.434,
+      "d_true_minus_base": 1.351,
+      "g": 1.0,
+      "ctx": " Fossey in the movie",
+      "tgt": " Gor"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "arm": "l14_only",
+  "reader_type": "ffn_only",
+  "hooks": {
+    "7": 1
+  },
+  "n_train_params": 4456960,
+  "steps": 1500,
+  "lambda_kl": 25.0,
+  "lambda_sp": 0.0,
+  "tau_final": 0.2,
+  "init_bias": -0.5,
+  "wall_s": 1001.49,
+  "anchor_kl": {
+    "true": 0.0032234816685195486
+  },
+  "paired_wiki_true_vs_sham": null,
+  "slot_ablation": {},
+  "wiki_clean_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 65962,
+      "base_nll": 2.0010227428797265,
+      "mean_nll": 1.9725465722198408,
+      "delta_nll_vs_base": -0.028476170659885724,
+      "ppl": 7.188960404665007,
+      "fire_rate": 0.0,
+      "mean_gate": 0.0,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 65962,
+      "silent_delta_nll": -0.028476170659885735
+    }
+  },
+  "triviaqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 514,
+      "base_nll": 3.9871628356351,
+      "mean_nll": 3.975396212900659,
+      "delta_nll_vs_base": -0.011766622734441068,
+      "ppl": 53.27121946929315,
+      "fire_rate": 0.0,
+      "mean_gate": 0.0,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 514,
+      "silent_delta_nll": -0.011766622734440903
+    }
+  },
+  "popqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 581,
+      "base_nll": 4.527013353964958,
+      "mean_nll": 4.501321438052363,
+      "delta_nll_vs_base": -0.025691915912594787,
+      "ppl": 90.13616199170833,
+      "fire_rate": 0.0,
+      "mean_gate": 0.0,
+      "fired_tokens": 0,
+      "fired_delta_nll": null,
+      "silent_tokens": 581,
+      "silent_delta_nll": -0.025691915912595346
+    }
+  },
+  "top_20_fired_wins_true_vs_sham": []
+}

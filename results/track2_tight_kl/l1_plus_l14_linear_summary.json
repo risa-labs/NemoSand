@@ -1,0 +1,274 @@
+{
+  "arm": "l1_plus_l14",
+  "reader_type": "ungated_linear",
+  "hooks": {
+    "1": 0,
+    "7": 1
+  },
+  "n_train_params": 8912896,
+  "steps": 1500,
+  "lambda_kl": 25.0,
+  "lambda_sp": 0.0,
+  "tau_final": 0.2,
+  "init_bias": -0.5,
+  "wall_s": 1380.09,
+  "anchor_kl": {
+    "true": 0.07909213060702146,
+    "shuffled": 0.11168622254396639
+  },
+  "paired_wiki_true_vs_sham": {
+    "contrast": "true - shuffled",
+    "n_docs": 300,
+    "mean_dNLL": -0.012453,
+    "se": 0.001988,
+    "t_stat": -6.265,
+    "true_wins": 179,
+    "sham_wins": 121
+  },
+  "slot_ablation": {
+    "layer_1_only": {
+      "true_nll": 2.003546759110744,
+      "shuf_nll": 2.0152563078495063,
+      "true_minus_shuf": -0.011709548738762177,
+      "true_minus_base": 0.0025171517190858417
+    },
+    "layer_7_only": {
+      "true_nll": 1.989209660057923,
+      "shuf_nll": 1.9904472605765204,
+      "true_minus_shuf": -0.0012376005185974481,
+      "true_minus_base": -0.011819947333735259
+    }
+  },
+  "wiki_clean_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 65962,
+      "base_nll": 2.0010296073916582,
+      "mean_nll": 2.0014507368535446,
+      "delta_nll_vs_base": 0.00042112946188632705,
+      "ppl": 7.399783454329754,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": 0.00042112946188625885,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 65962,
+      "base_nll": 2.0010296073916582,
+      "mean_nll": 2.0136875186014636,
+      "delta_nll_vs_base": 0.012657911209805306,
+      "ppl": 7.490889273618507,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 65962,
+      "fired_delta_nll": 0.012657911209805516,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "triviaqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 3.810941764584775,
+      "delta_nll_vs_base": -0.17618989387838768,
+      "ppl": 45.19297997934268,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": -0.17618989387838757,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 514,
+      "base_nll": 3.987131658463163,
+      "mean_nll": 3.5683366982157594,
+      "delta_nll_vs_base": -0.4187949602474035,
+      "ppl": 35.45756744126215,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 514,
+      "fired_delta_nll": -0.4187949602474035,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "popqa_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 4.706840168383364,
+      "delta_nll_vs_base": 0.17980029866125058,
+      "ppl": 110.70180759839093,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": 0.17980029866125005,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 581,
+      "base_nll": 4.527039869722113,
+      "mean_nll": 4.378882489598351,
+      "delta_nll_vs_base": -0.14815738012376212,
+      "ppl": 79.74886340578786,
+      "fire_rate": 1.0,
+      "mean_gate": 1.0,
+      "fired_tokens": 581,
+      "fired_delta_nll": -0.14815738012376217,
+      "silent_tokens": 0,
+      "silent_delta_nll": null
+    }
+  },
+  "top_20_fired_wins_true_vs_sham": [
+    {
+      "d_true_minus_sham": -10.309,
+      "d_true_minus_base": -4.566,
+      "g": 1.0,
+      "ctx": "00 BC. ",
+      "tgt": " During"
+    },
+    {
+      "d_true_minus_sham": -9.16,
+      "d_true_minus_base": 1.069,
+      "g": 1.0,
+      "ctx": "Kwashi",
+      "tgt": "ork"
+    },
+    {
+      "d_true_minus_sham": -8.441,
+      "d_true_minus_base": 1.725,
+      "g": 1.0,
+      "ctx": " Truce of Leuling",
+      "tgt": "hem"
+    },
+    {
+      "d_true_minus_sham": -8.42,
+      "d_true_minus_base": -0.07,
+      "g": 1.0,
+      "ctx": "6 \u2013 Gunpowder",
+      "tgt": " Plot"
+    },
+    {
+      "d_true_minus_sham": -8.4,
+      "d_true_minus_base": -3.619,
+      "g": 1.0,
+      "ctx": "89 - The Convention",
+      "tgt": " Parliament"
+    },
+    {
+      "d_true_minus_sham": -8.304,
+      "d_true_minus_base": 0.005,
+      "g": 1.0,
+      "ctx": " Alvar Nunez",
+      "tgt": " Cabe"
+    },
+    {
+      "d_true_minus_sham": -7.86,
+      "d_true_minus_base": -0.043,
+      "g": 1.0,
+      "ctx": "Clive Staples",
+      "tgt": " Lewis"
+    },
+    {
+      "d_true_minus_sham": -6.975,
+      "d_true_minus_base": 0.876,
+      "g": 1.0,
+      "ctx": " In England on Senlac",
+      "tgt": " Hill"
+    },
+    {
+      "d_true_minus_sham": -6.975,
+      "d_true_minus_base": -0.0,
+      "g": 1.0,
+      "ctx": "Kwashiork",
+      "tgt": "or"
+    },
+    {
+      "d_true_minus_sham": -6.949,
+      "d_true_minus_base": 0.898,
+      "g": 1.0,
+      "ctx": " Rug Swept, So",
+      "tgt": "-C"
+    },
+    {
+      "d_true_minus_sham": -6.753,
+      "d_true_minus_base": -0.571,
+      "g": 1.0,
+      "ctx": " Rhine. Kaisers",
+      "tgt": "wer"
+    },
+    {
+      "d_true_minus_sham": -6.714,
+      "d_true_minus_base": 0.343,
+      "g": 1.0,
+      "ctx": " M*A*S*H",
+      "tgt": " ("
+    },
+    {
+      "d_true_minus_sham": -6.692,
+      "d_true_minus_base": -0.547,
+      "g": 1.0,
+      "ctx": "Alanis Nadine",
+      "tgt": " Mor"
+    },
+    {
+      "d_true_minus_sham": -6.526,
+      "d_true_minus_base": 0.005,
+      "g": 1.0,
+      "ctx": "9 - Jiddu",
+      "tgt": " Krish"
+    },
+    {
+      "d_true_minus_sham": -6.488,
+      "d_true_minus_base": -8.407,
+      "g": 1.0,
+      "ctx": ", Countess of Provence",
+      "tgt": " marry"
+    },
+    {
+      "d_true_minus_sham": -6.076,
+      "d_true_minus_base": 0.581,
+      "g": 1.0,
+      "ctx": " - Bartolomeu",
+      "tgt": " Dias"
+    },
+    {
+      "d_true_minus_sham": -5.853,
+      "d_true_minus_base": 0.009,
+      "g": 1.0,
+      "ctx": " Battle of Edgecote",
+      "tgt": " Moor"
+    },
+    {
+      "d_true_minus_sham": -5.63,
+      "d_true_minus_base": 0.482,
+      "g": 1.0,
+      "ctx": " October 196",
+      "tgt": "8"
+    },
+    {
+      "d_true_minus_sham": -5.565,
+      "d_true_minus_base": 0.838,
+      "g": 1.0,
+      "ctx": "\u00e9rables and Prisoners",
+      "tgt": " garnered"
+    },
+    {
+      "d_true_minus_sham": -5.422,
+      "d_true_minus_base": 0.482,
+      "g": 1.0,
+      "ctx": " Cod, the Mayflower",
+      "tgt": " Compact"
+    }
+  ]
+}
