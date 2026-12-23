@@ -22,6 +22,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from engram_graft.q8_mmap import EngramMmapTable
 from engram_graft.torch_bridge import DS41CrossTokenizerBridge, load_ds41_engram_meta
 from engram_graft.torch_reader import (
+    ContextModulatedDonorReader,
     DonorProjectedGatedReader,
     DonorProjectedLinearReader,
     FFNOnlyControl,
@@ -308,9 +309,10 @@ def main() -> None:
     ap.add_argument("--meta-json", required=True)
     ap.add_argument("--token-map-bin", required=True)
     ap.add_argument("--build-cache-and-base-eval", action="store_true")
-    ap.add_argument("--arm", choices=["donor_linear", "donor_gated", "ffn_only"], default="donor_linear")
+    ap.add_argument("--arm", choices=["donor_linear", "donor_gated", "donor_ctx", "ffn_only"], default="donor_linear")
     ap.add_argument("--hook-layers", default="2,30")
     ap.add_argument("--resume-readers-from", default="")
+    ap.add_argument("--frozen-base-ffn", default="")
     ap.add_argument("--match-gated", action="store_true")
     ap.add_argument("--use-lora", action="store_true")
     ap.add_argument("--lora-rank", type=int, default=16)
@@ -389,8 +391,10 @@ def main() -> None:
     hook_layers = parsed_hooks
     slot_for_layer = {hook_layers[0]: 0, hook_layers[1]: 1}
     is_ffn = args.arm == "ffn_only"
-    is_gated = args.arm == "donor_gated"
+    is_gated = args.arm in ("donor_gated", "donor_ctx")
+    needs_k = is_gated
     active_out_scales = {li: LAYER_OUT_SCALES.get(li, 0.2) for li in hook_layers}
+    has_frozen_ffn = bool(args.frozen_base_ffn)
 
     # Load donor weights on GPU
     donor_dir = pathlib.Path(args.donor_dir)
@@ -414,7 +418,7 @@ def main() -> None:
             wv = torch.from_numpy(np.load(donor_dir / f"{dtag}_w_v_f16.npy")).to(device=device, dtype=torch.float16)
             wk = None
             qkw = None
-            if is_gated:
+            if needs_k:
                 wk = torch.from_numpy(np.load(donor_dir / f"{dtag}_w_k_f16.npy")).reshape(20480, 6144).to(device=device, dtype=torch.float16)
                 qkw = torch.from_numpy(np.load(donor_dir / f"{dtag}_qk_weight_f32.npy")).to(device=device, dtype=torch.float32)
             donor_mats[li] = (wv, wk, qkw)
@@ -431,7 +435,13 @@ def main() -> None:
             target_p = sum(p.numel() for p in ref.parameters())
             del ref
             mod = FFNOnlyControl(d_model=d_model, target_params=target_p).to(device=device, dtype=torch.float32)
-        elif is_gated:
+        elif args.arm == "donor_ctx":
+            mod = ContextModulatedDonorReader(
+                d_model=d_model, d_donor=5120, hc_mult=4, rank=args.rank, k_rank=args.k_rank,
+                tau=args.tau_final, init_bias=args.init_bias,
+                v_mean=v_means[li], w_align_lex=w_aligns[li], out_scale=out_s,
+            ).to(device=device, dtype=torch.float32)
+        elif args.arm == "donor_gated":
             mod = DonorProjectedGatedReader(
                 d_model=d_model, d_donor=5120, hc_mult=4, rank=args.rank, k_rank=args.k_rank,
                 tau=args.tau_final, init_bias=args.init_bias,
@@ -451,6 +461,23 @@ def main() -> None:
         print(f"[{tag}] Warm-started readers from {args.resume_readers_from}", flush=True)
     print(f"[{tag}] hook_layers={hook_layers} out_scales={active_out_scales}", flush=True)
 
+    # Optional frozen base FFN control (for orthogonality test: Frozen_FFN + Engram vs Frozen_FFN alone)
+    base_ffn_map: dict[int, torch.nn.Module] = {}
+    if has_frozen_ffn:
+        f_ckpt = torch.load(args.frozen_base_ffn, map_location="cpu", weights_only=False)
+        f_sd = f_ckpt["readers"]
+        for li in hook_layers:
+            d_mid_inferred = int(f_sd[f"{li}.w_1.weight"].shape[0])
+            fmod = FFNOnlyControl(d_model=d_model, target_params=3 * d_model * d_mid_inferred + d_model)
+            assert fmod.d_mid == d_mid_inferred, f"d_mid mismatch: {fmod.d_mid} vs {d_mid_inferred}"
+            sub_sd = {k[len(f"{li}."):]: v for k, v in f_sd.items() if k.startswith(f"{li}.")}
+            fmod.load_state_dict(sub_sd, strict=True)
+            fmod.to(device=device, dtype=torch.float32).eval()
+            for p in fmod.parameters():
+                p.requires_grad_(False)
+            base_ffn_map[li] = fmod
+        print(f"[{tag}] Loaded & froze base FFNOnly from {args.frozen_base_ffn}", flush=True)
+
     lora_wrappers = torch.nn.ModuleList()
     if args.use_lora:
         lora_wrappers = attach_matched_lora(
@@ -464,7 +491,22 @@ def main() -> None:
     n_lora_params = sum(p.numel() for p in lora_wrappers.parameters() if p.requires_grad)
     print(f"[{tag}] reader_params={n_reader_params:,} lora_params={n_lora_params:,} total={n_reader_params+n_lora_params:,}", flush=True)
 
-    ctx: dict = {"v_true": {}, "v_shuf": {}, "k_true": {}, "k_shuf": {}, "mode": "true", "tau": 0.0, "hard_deadzone": True, "gates": []}
+    ctx: dict = {
+        "v_true": {}, "v_shuf": {}, "k_true": {}, "k_shuf": {},
+        "mode": "true", "base_ffn_mode": "true", "tau": 0.0, "hard_deadzone": True, "gates": [],
+    }
+    # Register frozen base FFN hooks FIRST so readers compose on top of (h + FFN(h))
+    base_ffn_handles = []
+    for li, fmod in base_ffn_map.items():
+        def make_ffn_hook(rmod: torch.nn.Module):
+            def hook(_m, _inp, out):
+                is_t = isinstance(out, tuple)
+                h = out[0] if is_t else out
+                h_new = rmod(h, mode=ctx["base_ffn_mode"])
+                return (h_new,) + out[1:] if is_t else h_new
+            return hook
+        base_ffn_handles.append(layers[li].register_forward_hook(make_ffn_hook(fmod)))
+
     handles = []
     for li, mod in reader_map.items():
         def make_hook(layer_idx: int, rmod: torch.nn.Module):
@@ -517,18 +559,26 @@ def main() -> None:
         # Compute base NLL / true NLL / shuf NLL on first n_docs enwiki_eval & anchor_eval KL
         tot_b = tot_t = tot_s = 0.0
         tot_tok = 0
+        ew_g_sum = 0.0
+        ew_g_n = 0
         sub_ew = enwiki_eval[:n_docs]
         for it in sub_ew:
             x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             set_lora_enabled(lora_wrappers, False)
             ctx["mode"] = "disabled"
+            ctx["base_ffn_mode"] = "disabled"
             bl = model(input_ids=x, use_cache=False).logits.float()
             tot_b += float(F.cross_entropy(bl[:, :-1].reshape(-1, bl.size(-1)), x[:, 1:].reshape(-1), reduction="sum").item())
             set_lora_enabled(lora_wrappers, True)
+            ctx["base_ffn_mode"] = "true"
             rd = {"r0": it["r0"][None], "r1": it["r1"][None], "r0_s": it["r0_s"][None], "r1_s": it["r1_s"][None]}
             fill_ctx(rd, mode="true", tau=args.tau_final, need_shuf=(not is_ffn))
             tl = model(input_ids=x, use_cache=False).logits.float()
             tot_t += float(F.cross_entropy(tl[:, :-1].reshape(-1, tl.size(-1)), x[:, 1:].reshape(-1), reduction="sum").item())
+            if ctx["gates"]:
+                for g in ctx["gates"]:
+                    ew_g_sum += float(g.sum().item())
+                    ew_g_n += int(g.numel())
             if not is_ffn:
                 fill_ctx(rd, mode=("shuffled" if not is_gated else "dose_matched_sham"), tau=args.tau_final, need_shuf=True)
                 sl = model(input_ids=x, use_cache=False).logits.float()
@@ -536,15 +586,23 @@ def main() -> None:
             tot_tok += int(x.size(1) - 1)
         kl_sum = 0.0
         kl_tok = 0
+        anc_g_sum = 0.0
+        anc_g_n = 0
         for it in anchor_eval[:50]:
             x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             set_lora_enabled(lora_wrappers, False)
             ctx["mode"] = "disabled"
+            ctx["base_ffn_mode"] = "disabled"
             blp = F.log_softmax(model(input_ids=x, use_cache=False).logits.float(), dim=-1)
             set_lora_enabled(lora_wrappers, True)
+            ctx["base_ffn_mode"] = "true"
             rd = {"r0": it["r0"][None], "r1": it["r1"][None]}
             fill_ctx(rd, mode="true", tau=args.tau_final, need_shuf=False)
             glp = F.log_softmax(model(input_ids=x, use_cache=False).logits.float(), dim=-1)
+            if ctx["gates"]:
+                for g in ctx["gates"]:
+                    anc_g_sum += float(g.sum().item())
+                    anc_g_n += int(g.numel())
             kl_sum += float((blp.exp() * (blp - glp)).sum(dim=-1).sum().item())
             kl_tok += int(x.size(1))
         return {
@@ -553,6 +611,8 @@ def main() -> None:
             "val_sham": round(tot_s / max(1, tot_tok), 5) if not is_ffn else None,
             "val_t_minus_s": round((tot_t - tot_s) / max(1, tot_tok), 5) if not is_ffn else None,
             "val_kl": round(kl_sum / max(1, kl_tok), 5),
+            "mean_g_enwiki": round(ew_g_sum / max(1, ew_g_n), 4),
+            "mean_g_anchor": round(anc_g_sum / max(1, anc_g_n), 4),
         }
 
     # Training loop
@@ -619,9 +679,11 @@ def main() -> None:
             with torch.no_grad():
                 set_lora_enabled(lora_wrappers, False)
                 ctx["mode"] = "disabled"
+                ctx["base_ffn_mode"] = "disabled"
                 blp = F.log_softmax(model(input_ids=xa, attention_mask=ma, use_cache=False).logits.float(), dim=-1)
                 bp = blp.exp()
                 set_lora_enabled(lora_wrappers, True)
+                ctx["base_ffn_mode"] = "true"
             fill_ctx(rda, mode="true", tau=tau_now, need_shuf=False)
             glp = F.log_softmax(model(input_ids=xa, attention_mask=ma, use_cache=False).logits.float(), dim=-1)
             kl_tok = (bp * (blp - glp)).sum(dim=-1)
@@ -664,6 +726,7 @@ def main() -> None:
     def get_base_nlls(items: list[dict]) -> list[torch.Tensor]:
         set_lora_enabled(lora_wrappers, False)
         ctx["mode"] = "disabled"
+        ctx["base_ffn_mode"] = "disabled"
         out = []
         for it in items:
             x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
@@ -672,6 +735,7 @@ def main() -> None:
             nll = F.cross_entropy(logits[:, ls:-1].reshape(-1, logits.size(-1)), x[:, ls + 1:].reshape(-1), reduction="none").cpu()
             out.append(nll)
         set_lora_enabled(lora_wrappers, True)
+        ctx["base_ffn_mode"] = "true"
         return out
 
     base_ew = get_base_nlls(enwiki_eval)
@@ -682,11 +746,13 @@ def main() -> None:
     with torch.no_grad():
         set_lora_enabled(lora_wrappers, False)
         ctx["mode"] = "disabled"
+        ctx["base_ffn_mode"] = "disabled"
         for it in anchor_eval:
             x = torch.from_numpy(it["ids"].astype(np.int64)).unsqueeze(0).to(device)
             lp = F.log_softmax(model(input_ids=x, use_cache=False).logits.float(), dim=-1).cpu()
             base_anc_lp.append((lp.exp(), lp))
         set_lora_enabled(lora_wrappers, True)
+        ctx["base_ffn_mode"] = "true"
 
     @torch.no_grad()
     def eval_nll_suite(items: list[dict], base_nlls: list[torch.Tensor], mode: str, *, collect_tokens: bool = False):
@@ -754,12 +820,13 @@ def main() -> None:
             kt += int(x.size(1))
         return round(ks / max(1, kt), 6)
 
+    want_disabled = args.use_lora or has_frozen_ffn
     if is_ffn:
-        eval_modes = ["true"] + (["disabled"] if args.use_lora else [])
+        eval_modes = ["true"] + (["disabled"] if want_disabled else [])
     elif is_gated:
-        eval_modes = ["true", "shuffled", "dose_matched_sham"] + (["disabled"] if args.use_lora else [])
+        eval_modes = ["true", "shuffled", "dose_matched_sham"] + (["disabled"] if want_disabled else [])
     else:
-        eval_modes = ["true", "shuffled"] + (["disabled"] if args.use_lora else [])
+        eval_modes = ["true", "shuffled"] + (["disabled"] if want_disabled else [])
 
     sham_key = "dose_matched_sham" if is_gated else "shuffled"
     ew_res, pop_nll, tqa_nll, anc_kls = {}, {}, {}, {}

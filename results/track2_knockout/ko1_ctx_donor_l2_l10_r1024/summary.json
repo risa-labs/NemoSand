@@ -1,0 +1,347 @@
+{
+  "tag": "ko1_ctx_donor_l2_l10_r1024",
+  "arm": "donor_ctx",
+  "use_lora": false,
+  "match_gated": false,
+  "hooks": {
+    "2": 0,
+    "10": 1
+  },
+  "layer_out_scales": {
+    "2": 0.065,
+    "10": 0.175
+  },
+  "resume_readers_from": "",
+  "n_reader_params": 22947852,
+  "n_lora_params": 0,
+  "steps": 2500,
+  "tokens_seen": 5120000,
+  "lambda_kl": 20.0,
+  "wall_s": 6136.13,
+  "anchor_kl": {
+    "true": 1.8e-05,
+    "shuffled": 0.005733,
+    "dose_matched_sham": 0.003815
+  },
+  "enwiki_eval": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.09601,
+      "delta_vs_base": -0.10298,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.26272,
+      "hi_delta_vs_base": -0.47343
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.10936,
+      "delta_vs_base": -0.08963,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.36194,
+      "hi_delta_vs_base": -0.37421
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 100509,
+      "base_nll": 2.19899,
+      "mean_nll": 2.10958,
+      "delta_vs_base": -0.08941,
+      "hi_surprisal_tokens": 19586,
+      "hi_base_nll": 6.73615,
+      "hi_mean_nll": 6.3636,
+      "hi_delta_vs_base": -0.37255
+    }
+  },
+  "paired_enwiki": {
+    "contrast": "true - dose_matched_sham",
+    "n_docs": 400,
+    "mean_dNLL": -0.014252,
+    "se": 0.005044,
+    "t_stat": -2.826,
+    "true_wins": 224,
+    "sham_wins": 176
+  },
+  "slot_ablation": {
+    "layer_2_only": {
+      "base_nll": 2.22836,
+      "true_nll": 2.14531,
+      "sham_nll": 2.15186,
+      "true_minus_sham": -0.00655,
+      "true_minus_base": -0.08305
+    },
+    "layer_10_only": {
+      "base_nll": 2.22836,
+      "true_nll": 2.18064,
+      "sham_nll": 2.2069,
+      "true_minus_sham": -0.02626,
+      "true_minus_base": -0.04772
+    },
+    "both": {
+      "base_nll": 2.22836,
+      "true_nll": 2.13037,
+      "sham_nll": 2.14223,
+      "true_minus_sham": -0.01186,
+      "true_minus_base": -0.09799
+    }
+  },
+  "popqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.27501,
+      "delta_vs_base": -0.01756,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 7.02535,
+      "hi_delta_vs_base": -0.04425
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.24396,
+      "delta_vs_base": -0.04862,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.95826,
+      "hi_delta_vs_base": -0.11134
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 671,
+      "base_nll": 3.29257,
+      "mean_nll": 3.24425,
+      "delta_vs_base": -0.04833,
+      "hi_surprisal_tokens": 270,
+      "hi_base_nll": 7.0696,
+      "hi_mean_nll": 6.96062,
+      "hi_delta_vs_base": -0.10898
+    }
+  },
+  "triviaqa_nll": {
+    "true": {
+      "mode": "true",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.53594,
+      "delta_vs_base": -0.07655,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.27497,
+      "hi_delta_vs_base": -0.17877
+    },
+    "shuffled": {
+      "mode": "shuffled",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.50284,
+      "delta_vs_base": -0.10965,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.23254,
+      "hi_delta_vs_base": -0.2212
+    },
+    "dose_matched_sham": {
+      "mode": "dose_matched_sham",
+      "n_tokens": 872,
+      "base_nll": 4.61249,
+      "mean_nll": 4.50452,
+      "delta_vs_base": -0.10797,
+      "hi_surprisal_tokens": 384,
+      "hi_base_nll": 9.45374,
+      "hi_mean_nll": 9.23416,
+      "hi_delta_vs_base": -0.21958
+    }
+  },
+  "qa_gen": {
+    "true": {
+      "popqa_acc": 0.2,
+      "triviaqa_acc": 0.495,
+      "popqa_vs_base": {
+        "a_wins": 0,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 159
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 1,
+        "b_wins": 1,
+        "both": 98,
+        "neither": 100
+      }
+    },
+    "shuffled": {
+      "popqa_acc": 0.2,
+      "triviaqa_acc": 0.495,
+      "popqa_vs_base": {
+        "a_wins": 0,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 159
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 1,
+        "b_wins": 1,
+        "both": 98,
+        "neither": 100
+      }
+    },
+    "dose_matched_sham": {
+      "popqa_acc": 0.2,
+      "triviaqa_acc": 0.5,
+      "popqa_vs_base": {
+        "a_wins": 0,
+        "b_wins": 1,
+        "both": 40,
+        "neither": 159
+      },
+      "triviaqa_vs_base": {
+        "a_wins": 1,
+        "b_wins": 0,
+        "both": 99,
+        "neither": 100
+      }
+    },
+    "true_vs_sham_popqa": {
+      "a_wins": 0,
+      "b_wins": 0,
+      "both": 40,
+      "neither": 160
+    },
+    "true_vs_sham_triviaqa": {
+      "a_wins": 0,
+      "b_wins": 1,
+      "both": 99,
+      "neither": 100
+    }
+  },
+  "top_20_enwiki_wins_true_vs_sham": [
+    {
+      "d_t_minus_s": -13.032,
+      "d_t_minus_b": -13.125,
+      "ctx": " It is located about ",
+      "tgt": " from"
+    },
+    {
+      "d_t_minus_s": -11.398,
+      "d_t_minus_b": -17.997,
+      "ctx": " Atlantic Ocean, about ",
+      "tgt": " west"
+    },
+    {
+      "d_t_minus_s": -10.37,
+      "d_t_minus_b": -10.357,
+      "ctx": " final tally after votes for",
+      "tgt": " low"
+    },
+    {
+      "d_t_minus_s": -10.071,
+      "d_t_minus_b": -9.978,
+      "ctx": "2013 Constitution",
+      "tgt": " prom"
+    },
+    {
+      "d_t_minus_s": -9.925,
+      "d_t_minus_b": -9.8,
+      "ctx": " fusion), which may be",
+      "tgt": " customized"
+    },
+    {
+      "d_t_minus_s": -9.415,
+      "d_t_minus_b": -7.354,
+      "ctx": " West Open is a former",
+      "tgt": " electoral"
+    },
+    {
+      "d_t_minus_s": -9.356,
+      "d_t_minus_b": -9.093,
+      "ctx": ", and purchased a ",
+      "tgt": " farm"
+    },
+    {
+      "d_t_minus_s": -8.893,
+      "d_t_minus_b": -16.537,
+      "ctx": " Preserve, is a ",
+      "tgt": " nature"
+    },
+    {
+      "d_t_minus_s": -8.754,
+      "d_t_minus_b": -7.731,
+      "ctx": "ulgated by the Military",
+      "tgt": "-backed"
+    },
+    {
+      "d_t_minus_s": -8.691,
+      "d_t_minus_b": -9.443,
+      "ctx": "Brunei shares a ",
+      "tgt": " border"
+    },
+    {
+      "d_t_minus_s": -8.655,
+      "d_t_minus_b": -8.681,
+      "ctx": " via Glen Ogle.",
+      "tgt": " Scot"
+    },
+    {
+      "d_t_minus_s": -8.604,
+      "d_t_minus_b": -6.774,
+      "ctx": " uniform polyhedron,",
+      "tgt": " indexed"
+    },
+    {
+      "d_t_minus_s": -8.104,
+      "d_t_minus_b": -18.364,
+      "ctx": " covers an area of ",
+      "tgt": " and"
+    },
+    {
+      "d_t_minus_s": -7.9,
+      "d_t_minus_b": -9.217,
+      "ctx": "-polling candidates have been",
+      "tgt": " progressively"
+    },
+    {
+      "d_t_minus_s": -7.784,
+      "d_t_minus_b": -6.611,
+      "ctx": "idele is located ",
+      "tgt": " northeast"
+    },
+    {
+      "d_t_minus_s": -7.733,
+      "d_t_minus_b": -7.982,
+      "ctx": "46 seats, called",
+      "tgt": " communal"
+    },
+    {
+      "d_t_minus_s": -7.391,
+      "d_t_minus_b": -4.58,
+      "ctx": "  of its  total",
+      "tgt": " private"
+    },
+    {
+      "d_t_minus_s": -7.362,
+      "d_t_minus_b": -7.696,
+      "ctx": " promulgated by the",
+      "tgt": " Military"
+    },
+    {
+      "d_t_minus_s": -7.3,
+      "d_t_minus_b": -8.279,
+      "ctx": ".\n\nIn the following",
+      "tgt": " tables"
+    },
+    {
+      "d_t_minus_s": -7.298,
+      "d_t_minus_b": -7.813,
+      "ctx": " electoral agreements (see electoral",
+      "tgt": " fusion"
+    }
+  ]
+}

@@ -189,3 +189,59 @@ def test_lora_linear_wrapper_and_attach_matched_lora() -> None:
     assert torch.equal(w0(x), w0.base(x))
     set_lora_enabled(wrappers, True)
     assert not torch.equal(w0(x), w0.base(x))
+
+
+def test_context_modulated_donor_reader_anti_cheat_and_sham() -> None:
+    from engram_graft.torch_reader import ContextModulatedDonorReader
+
+    torch.manual_seed(7)
+    wa = torch.randn(128, 64, dtype=torch.float32)
+    vm = torch.randn(128, dtype=torch.float32) * 0.3
+    r = ContextModulatedDonorReader(
+        d_model=64, d_donor=128, hc_mult=4, rank=32, k_rank=8, tau=0.0, init_bias=0.0, v_mean=vm, w_align_lex=wa, out_scale=0.5
+    )
+    h = torch.randn(3, 6, 64, dtype=torch.float16)
+    v_t = torch.randn(3, 6, 128, dtype=torch.float32) + vm
+    v_s = torch.randn(3, 6, 128, dtype=torch.float32) + vm
+    k_t = torch.randn(3, 6, 4, 128, dtype=torch.float32)
+    k_s = torch.randn(3, 6, 4, 128, dtype=torch.float32)
+
+    out0, g0 = r(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    assert out0.dtype == torch.float16
+    assert torch.equal(out0, h)
+    assert torch.all((g0 > 0.0) & (g0 < 1.0))
+
+    # Perturb all value & context parameters
+    with torch.no_grad():
+        r.alpha.fill_(0.05)
+        r.w_ctx.weight.normal_(std=0.2)
+        r.w_up.weight.normal_(std=0.05)
+
+    out_t, g_t = r(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    out_sham, g_sham = r(h, v_t, k_true=k_t, v_shuf=v_s, mode="dose_matched_sham", return_gate=True)
+    out_shuf, g_shuf = r(h, v_t, k_shuf=k_s, v_shuf=v_s, mode="shuffled", return_gate=True)
+    out_dis, g_dis = r(h, v_t, k_true=k_t, mode="disabled", return_gate=True)
+
+    assert torch.equal(g_t, g_sham)
+    assert not torch.equal(g_t, g_shuf)
+    assert not torch.allclose(out_t.float(), out_sham.float())
+    assert torch.equal(out_dis, h)
+    assert torch.all(g_dis == 0.0)
+
+    # Zero-mean bias immunity even with arbitrary non-zero h & w_ctx
+    h_fixed = torch.randn(1, 1, 64, dtype=torch.float32).expand(128, 16, 64).contiguous()
+    k_fixed = torch.randn(1, 1, 4, 128, dtype=torch.float32).expand(128, 16, 4, 128).contiguous()
+    v_half = torch.randn(64, 16, 128, dtype=torch.float32)
+    v_sym = torch.cat([v_half, -v_half], dim=0) + vm
+    out_sym = r(h_fixed, v_sym, k_true=k_fixed, v_shuf=v_sym, mode="dose_matched_sham")
+    assert abs(float((out_sym - h_fixed).mean().item())) < 1e-4
+
+    v_zero = vm.view(1, 1, 128).expand(4, 5, 128).contiguous()
+    out_zero = r(h_fixed[:4, :5], v_zero, k_true=k_fixed[:4, :5], mode="true")
+    assert torch.allclose(out_zero, h_fixed[:4, :5], atol=1e-6)
+
+    # Clean backward pass
+    loss = r(h, v_t, k_true=k_t, mode="true").float().pow(2).mean()
+    loss.backward()
+    for p in (r.w_ctx.weight, r.w_k_up.weight, r.w_up.weight, r.alpha, r.gate_bias):
+        assert p.grad is not None and torch.isfinite(p.grad).all()
