@@ -144,7 +144,7 @@ class EngramMmapTable:
         flat = ids.reshape(-1)
         n = flat.shape[0]
         n_blocks = self.head_dim // Q8_0_BLOCK_SIZE
-        raw_buf = np.empty((n, self.row_bytes), dtype=np.uint8)
+        raw_buf = np.zeros((n, self.row_bytes), dtype=np.uint8)
         valid_mask = (flat >= 0) & (flat < self.num_rows)
         valid_indices = np.nonzero(valid_mask)[0]
         mm_arr = np.frombuffer(self._mm, dtype=np.uint8, count=self.data_offset + self.num_rows * self.row_bytes)

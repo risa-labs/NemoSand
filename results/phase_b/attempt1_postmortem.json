@@ -1,0 +1,62 @@
+{
+  "run": "phase_b1_attempt1_step1500",
+  "status": "stopped_early_diagnosed",
+  "hook_layers": [2, 10, 22],
+  "hook_slots": [0, 1, 1],
+  "out_scales": {"2": 0.0651, "10": 0.1792, "22": 0.4657},
+  "step": 1500,
+  "train_log_step1500": {
+    "b1_mh_ctx_l2_l10_l22": {
+      "val_en": {"base": 2.14944, "true": 2.09644, "t_minus_b": -0.053, "perm": 2.09709, "p_minus_b": -0.05235, "t_minus_p": -0.00065},
+      "val_zh": {"base": 2.77901, "true": 2.83244, "t_minus_b": 0.05343, "perm": 2.77425, "p_minus_b": -0.00476, "t_minus_p": 0.05819},
+      "val_anc_kl": 0.000912,
+      "val_anc_g": {"chat": 0.1681, "code": 0.1639, "math": 0.1508, "prose": 0.1574}
+    },
+    "b1_ffn_only_matched": {
+      "val_en": {"base": 2.14944, "true": 2.09921, "t_minus_b": -0.05024},
+      "val_zh": {"base": 2.77901, "true": 2.94009, "t_minus_b": 0.16108},
+      "val_anc_kl": 0.015373
+    }
+  },
+  "ablation_task_1296_20docs": {
+    "enwiki_clean_1k": {
+      "all": {"base": 2.03024, "true": 1.98375, "t_minus_b": -0.04649, "perm": 1.98143, "p_minus_b": -0.04881, "t_minus_p": 0.00232},
+      "all_NO_WCTX": {"base": 2.03024, "true": 2.24878, "t_minus_b": 0.21854, "perm": 2.28339, "p_minus_b": 0.25315, "t_minus_p": -0.03461},
+      "L2": {"base": 2.03024, "true": 1.94513, "t_minus_b": -0.08511, "perm": 1.98293, "p_minus_b": -0.04731, "t_minus_p": -0.03780},
+      "L10": {"base": 2.03024, "true": 1.96770, "t_minus_b": -0.06254, "perm": 1.99364, "p_minus_b": -0.03660, "t_minus_p": -0.02594},
+      "L22": {"base": 2.03024, "true": 2.01759, "t_minus_b": -0.01265, "perm": 2.03260, "p_minus_b": 0.00236, "t_minus_p": -0.01502}
+    },
+    "zhwiki_clean_500": {
+      "all": {"base": 2.71676, "true": 2.75017, "t_minus_b": 0.03341, "perm": 2.71722, "p_minus_b": 0.00046, "t_minus_p": 0.03295},
+      "all_NO_WCTX": {"base": 2.71676, "true": 3.06322, "t_minus_b": 0.34646, "perm": 3.05545, "p_minus_b": 0.33869, "t_minus_p": 0.00777},
+      "L2": {"base": 2.71676, "true": 2.63905, "t_minus_b": -0.07771, "perm": 2.65435, "p_minus_b": -0.06241, "t_minus_p": -0.01530},
+      "L10": {"base": 2.71676, "true": 2.66934, "t_minus_b": -0.04742, "perm": 2.68948, "p_minus_b": -0.02728, "t_minus_p": -0.02015},
+      "L22": {"base": 2.71676, "true": 2.75357, "t_minus_b": 0.03681, "perm": 2.75932, "p_minus_b": 0.04256, "t_minus_p": -0.00574}
+    }
+  },
+  "pairwise_task_1311_15docs": {
+    "prose_train_en": {
+      "L2": {"t_minus_b": -0.08637, "p_minus_b": -0.05100, "t_minus_p": -0.03537, "L2_rms": 0.0160, "L2_g": 0.175},
+      "L10": {"t_minus_b": -0.05726, "p_minus_b": -0.03419, "t_minus_p": -0.02307, "L10_rms": 0.0362, "L10_g": 0.258},
+      "L22": {"t_minus_b": -0.01502, "p_minus_b": 0.00506, "t_minus_p": -0.02008, "L22_rms": 0.0942, "L22_g": 0.409},
+      "L2+L10": {"t_minus_b": -0.09988, "p_minus_b": -0.05847, "t_minus_p": -0.04140, "L2_rms": 0.0160, "L10_rms": 0.0429},
+      "L2+L22": {"t_minus_b": -0.07629, "p_minus_b": -0.03821, "t_minus_p": -0.03808, "L22_rms": 0.1937},
+      "L10+L22": {"t_minus_b": -0.04272, "p_minus_b": -0.02390, "t_minus_p": -0.01882, "L22_rms": 0.1551},
+      "ALL": {"t_minus_b": -0.06762, "p_minus_b": -0.03972, "t_minus_p": -0.02790, "L22_rms": 0.1919}
+    },
+    "enwiki_eval": {
+      "L2": {"t_minus_b": -0.07651, "p_minus_b": -0.05006, "t_minus_p": -0.02645},
+      "L10": {"t_minus_b": -0.05775, "p_minus_b": -0.03357, "t_minus_p": -0.02418},
+      "L22": {"t_minus_b": -0.01094, "p_minus_b": -0.00142, "t_minus_p": -0.00952},
+      "L2+L10": {"t_minus_b": -0.08438, "p_minus_b": -0.06521, "t_minus_p": -0.01918},
+      "ALL": {"t_minus_b": -0.03971, "p_minus_b": -0.04920, "t_minus_p": 0.00949}
+    },
+    "anchor_eval_kl_15docs": {"L2": 0.000077, "L10": 0.000039, "L22": 0.000038, "L2+L10": 0.000106, "ALL": 0.000141}
+  },
+  "root_causes": [
+    "L22 destructive interference: out_scale=0.4657 reading post-(L2+L10) states caused L22 delta RMS to jump from 0.094 -> 0.201 (43% of residual RMS).",
+    "Style-hijack via residual domain mean under 8-language uniform centering (||mean_vc_en||=3.97) + unconstrained w_ctx/W_down/W_up.",
+    "W_align_lex 71.5x scale bug (missing sqrt(d_donor) factor), pinning alpha near 0.",
+    "Hot LR (3e-4) + surprisal_beta=1.0 + anchor_batch=2 caused FFNOnly zhwiki/KL blow-up."
+  ]
+}

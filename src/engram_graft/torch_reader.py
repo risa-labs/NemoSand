@@ -124,12 +124,13 @@ class GatedEngramReader(nn.Module):
 class FFNOnlyControl(nn.Module):
     """Parameter-matched recipient-only SwiGLU control reading ONLY ``h`` (zero Engram input)."""
 
-    def __init__(self, d_model: int, target_params: int) -> None:
+    def __init__(self, d_model: int, target_params: int, out_scale: float = 1.0) -> None:
         super().__init__()
         # 3 * d_model * d_mid + d_model ~= target_params
         d_mid = max(64, int(round((target_params - d_model) / (3 * d_model))))
         self.d_model = d_model
         self.d_mid = d_mid
+        self.out_scale = float(out_scale)
         self.norm_h = RMSNormFP32(d_model, learnable=True)
         self.w_1 = nn.Linear(d_model, d_mid, bias=False)
         self.w_2 = nn.Linear(d_model, d_mid, bias=False)
@@ -152,7 +153,7 @@ class FFNOnlyControl(nn.Module):
             return h
         orig_dtype = h.dtype
         h_n = self.norm_h(h)
-        v = self.w_out(F.silu(self.w_1(h_n)) * self.w_2(h_n))
+        v = self.out_scale * self.w_out(F.silu(self.w_1(h_n)) * self.w_2(h_n))
         out = (h.float() + v).to(orig_dtype)
         if return_gate:
             zeros = torch.zeros((*h.shape[:-1], 1), dtype=torch.float32, device=h.device)
@@ -605,6 +606,7 @@ class MultiHeadContextDonorReader(nn.Module):
         v_post_mean_shuf: torch.Tensor | None = None,
         w_align_lex: torch.Tensor | None = None,
         out_scale: float = 1.0,
+        use_ctx_mod: bool = True,
     ) -> None:
         super().__init__()
         if rank % hc_mult != 0:
@@ -617,6 +619,7 @@ class MultiHeadContextDonorReader(nn.Module):
         self.k_rank = k_rank
         self.tau = tau
         self.out_scale = float(out_scale)
+        self.use_ctx_mod = bool(use_ctx_mod)
 
         vm = torch.zeros(d_donor, dtype=torch.float32) if v_mean is None else v_mean.detach().float().clone()
         vpm = torch.zeros(d_donor, dtype=torch.float32) if v_post_mean is None else v_post_mean.detach().float().clone()
@@ -631,7 +634,8 @@ class MultiHeadContextDonorReader(nn.Module):
             wa = torch.zeros(d_donor, d_model, dtype=torch.float32)
         else:
             wa = w_align_lex.detach().float().clone()
-            col_norm = wa.pow(2).mean().sqrt().clamp(min=1e-6)
+            # Scale by sqrt(d_donor) so unit-RMS inputs produce unit-RMS outputs (~1.0)
+            col_norm = wa.pow(2).mean().sqrt().clamp(min=1e-6) * (d_donor ** 0.5)
             wa = wa / col_norm
         self.register_buffer("w_align_lex", wa)
 
@@ -643,9 +647,12 @@ class MultiHeadContextDonorReader(nn.Module):
         self.w_g = nn.Parameter(torch.ones(hc_mult, d_model, dtype=torch.float32))
         self.gate_bias = nn.Parameter(torch.full((hc_mult,), float(init_bias), dtype=torch.float32))
 
-        # Context-modulated strictly zero-mean linear value parameters
-        self.w_ctx = nn.Linear(d_model, rank, bias=False)
-        nn.init.zeros_(self.w_ctx.weight)
+        # Optional context-modulated strictly zero-mean linear value parameters
+        if self.use_ctx_mod:
+            self.w_ctx: nn.Linear | None = nn.Linear(d_model, rank, bias=False)
+            nn.init.zeros_(self.w_ctx.weight)
+        else:
+            self.w_ctx = None
         self.alpha = nn.Parameter(torch.zeros(1, dtype=torch.float32))
         self.w_down = nn.Linear(d_donor, rank, bias=False)
         self.w_up = nn.Linear(rank, d_model, bias=False)
@@ -692,14 +699,46 @@ class MultiHeadContextDonorReader(nn.Module):
         g: torch.Tensor,
         v_mean: torch.Tensor,
         v_post_mean: torch.Tensor,
-    ) -> torch.Tensor:
+        *,
+        token_mask: torch.Tensor | None = None,
+        return_mean_ortho: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         bsz, seq_len, _ = h_n.shape
         vc = self._center_rms_zero_mean(v_donor, v_mean, v_post_mean)
-        q_h = 2.0 * torch.sigmoid(self.w_ctx(h_n))
-        z = (q_h * self.w_down(vc)).view(bsz, seq_len, self.hc_mult, self.head_rank)
+        if self.use_ctx_mod:
+            assert self.w_ctx is not None
+            q_h: torch.Tensor | None = 2.0 * torch.sigmoid(self.w_ctx(h_n))
+            z_pre = q_h * self.w_down(vc)
+        else:
+            q_h = None
+            z_pre = self.w_down(vc)
+        z = z_pre.view(bsz, seq_len, self.hc_mult, self.head_rank)
         z_gated = (g.unsqueeze(-1) * z).reshape(bsz, seq_len, self.rank)
         g_lex = g.mean(dim=-1, keepdim=True)
-        return self.out_scale * (self.alpha * g_lex * (vc @ self.w_align_lex) + self.w_up(z_gated))
+        delta = self.out_scale * (self.alpha * g_lex * (vc @ self.w_align_lex) + self.w_up(z_gated))
+        if not return_mean_ortho:
+            return delta
+
+        # Per-sequence mean-orthogonality penalty with detached gates (prevents gate collapse)
+        if token_mask is not None:
+            m = token_mask.float().unsqueeze(-1)
+            v_bar = (vc * m).sum(dim=1, keepdim=True) / m.sum(dim=1, keepdim=True).clamp(min=1.0)
+        else:
+            v_bar = vc.mean(dim=1, keepdim=True)
+        u_bar = self.w_down(v_bar)
+        z_bar = (q_h * u_bar) if self.use_ctx_mod else u_bar.expand(bsz, seq_len, self.rank)
+        z_bar = z_bar.view(bsz, seq_len, self.hc_mult, self.head_rank)
+        g_d = g.detach()
+        z_bar_gated = (g_d.unsqueeze(-1) * z_bar).reshape(bsz, seq_len, self.rank)
+        g_lex_d = g_d.mean(dim=-1, keepdim=True)
+        delta_bar_unscaled = self.alpha * g_lex_d * (v_bar @ self.w_align_lex) + self.w_up(z_bar_gated)
+        if token_mask is not None:
+            mf = token_mask.float()
+            l_delta = (delta_bar_unscaled.pow(2).mean(dim=-1) * mf).sum() / mf.sum().clamp(min=1.0)
+        else:
+            l_delta = delta_bar_unscaled.pow(2).mean()
+        mean_ortho = l_delta + u_bar.pow(2).mean()
+        return delta, mean_ortho
 
     def forward(
         self,
@@ -713,10 +752,20 @@ class MultiHeadContextDonorReader(nn.Module):
         tau: float | None = None,
         hard_deadzone: bool = True,
         return_gate: bool = False,
+        token_mask: torch.Tensor | None = None,
+        return_mean_ortho: bool = False,
         **_: object,
-    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+    ) -> torch.Tensor | tuple[torch.Tensor, ...]:
         orig_dtype = h.dtype
         if mode == "disabled":
+            if return_mean_ortho and return_gate:
+                return (
+                    h,
+                    torch.zeros((*h.shape[:-1], self.hc_mult), dtype=torch.float32, device=h.device),
+                    h.new_zeros((), dtype=torch.float32),
+                )
+            if return_mean_ortho:
+                return h, h.new_zeros((), dtype=torch.float32)
             if return_gate:
                 return h, torch.zeros((*h.shape[:-1], self.hc_mult), dtype=torch.float32, device=h.device)
             return h
@@ -745,6 +794,14 @@ class MultiHeadContextDonorReader(nn.Module):
 
         h_n = self.norm_h(h)
         g = self._compute_gate(h_n, k_sel, tau=tau, hard_deadzone=hard_deadzone)
+        if return_mean_ortho:
+            delta, mean_ortho = self._compute_value(
+                h_n, v_sel, g, vm, vpm, token_mask=token_mask, return_mean_ortho=True
+            )
+            out = (h.float() + delta).to(orig_dtype)
+            if return_gate:
+                return out, g, mean_ortho
+            return out, mean_ortho
         delta = self._compute_value(h_n, v_sel, g, vm, vpm)
         out = (h.float() + delta).to(orig_dtype)
         if return_gate:

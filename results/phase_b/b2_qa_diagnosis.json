@@ -1,0 +1,1146 @@
+{
+  "paired_comparisons": {
+    "popqa-1000": {
+      "b1_mh_true_vs_b1_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.19,
+        "b_acc": 0.187,
+        "a_wins": 8,
+        "b_wins": 5,
+        "delta": 0.003,
+        "p_exact": 0.581055
+      },
+      "b1_mh_true_vs_b1_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.187,
+        "b_acc": 0.183,
+        "a_wins": 9,
+        "b_wins": 5,
+        "delta": 0.004,
+        "p_exact": 0.42395
+      },
+      "b1_mh_true_vs_b1_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.187,
+        "b_acc": 0.187,
+        "a_wins": 3,
+        "b_wins": 3,
+        "delta": 0.0,
+        "p_exact": 1.0
+      },
+      "b1_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.19,
+        "b_acc": 0.226,
+        "a_wins": 2,
+        "b_wins": 38,
+        "delta": -0.036,
+        "p_exact": 0.0
+      },
+      "b2_mh_true_vs_b2_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.158,
+        "b_acc": 0.161,
+        "a_wins": 39,
+        "b_wins": 42,
+        "delta": -0.003,
+        "p_exact": 0.824313
+      },
+      "b2_mh_true_vs_b2_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.137,
+        "b_acc": 0.028,
+        "a_wins": 114,
+        "b_wins": 5,
+        "delta": 0.109,
+        "p_exact": 0.0
+      },
+      "b2_mh_true_vs_b2_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.158,
+        "b_acc": 0.191,
+        "a_wins": 23,
+        "b_wins": 56,
+        "delta": -0.033,
+        "p_exact": 0.000264
+      },
+      "b2_mh_true_vs_b2_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.137,
+        "b_acc": 0.185,
+        "a_wins": 18,
+        "b_wins": 66,
+        "delta": -0.048,
+        "p_exact": 0.0
+      },
+      "b2_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.158,
+        "b_acc": 0.226,
+        "a_wins": 19,
+        "b_wins": 87,
+        "delta": -0.068,
+        "p_exact": 0.0
+      }
+    },
+    "popqa_d38": {
+      "b1_mh_true_vs_b1_perm_wb": {
+        "n": 600,
+        "a_acc": 0.0883,
+        "b_acc": 0.0867,
+        "a_wins": 2,
+        "b_wins": 1,
+        "delta": 0.0017,
+        "p_exact": 1.0
+      },
+      "b1_mh_true_vs_b1_ffn_wb": {
+        "n": 600,
+        "a_acc": 0.0883,
+        "b_acc": 0.0867,
+        "a_wins": 4,
+        "b_wins": 3,
+        "delta": 0.0017,
+        "p_exact": 1.0
+      },
+      "b2_mh_true_vs_b2_perm_wb": {
+        "n": 600,
+        "a_acc": 0.0633,
+        "b_acc": 0.0867,
+        "a_wins": 9,
+        "b_wins": 23,
+        "delta": -0.0233,
+        "p_exact": 0.020062
+      },
+      "b2_mh_true_vs_b2_ffn_wb": {
+        "n": 600,
+        "a_acc": 0.0633,
+        "b_acc": 0.085,
+        "a_wins": 8,
+        "b_wins": 21,
+        "delta": -0.0217,
+        "p_exact": 0.02412
+      },
+      "b2_mh_true_vs_base_orig": {
+        "n": 600,
+        "a_acc": 0.0633,
+        "b_acc": 0.125,
+        "a_wins": 7,
+        "b_wins": 44,
+        "delta": -0.0617,
+        "p_exact": 0.0
+      }
+    },
+    "triviaqa-1000": {
+      "b1_mh_true_vs_b1_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.471,
+        "b_acc": 0.469,
+        "a_wins": 16,
+        "b_wins": 14,
+        "delta": 0.002,
+        "p_exact": 0.855536
+      },
+      "b1_mh_true_vs_b1_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.458,
+        "b_acc": 0.457,
+        "a_wins": 16,
+        "b_wins": 15,
+        "delta": 0.001,
+        "p_exact": 1.0
+      },
+      "b1_mh_true_vs_b1_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.458,
+        "b_acc": 0.448,
+        "a_wins": 16,
+        "b_wins": 6,
+        "delta": 0.01,
+        "p_exact": 0.052479
+      },
+      "b1_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.471,
+        "b_acc": 0.512,
+        "a_wins": 2,
+        "b_wins": 43,
+        "delta": -0.041,
+        "p_exact": 0.0
+      },
+      "b2_mh_true_vs_b2_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.463,
+        "b_acc": 0.457,
+        "a_wins": 63,
+        "b_wins": 57,
+        "delta": 0.006,
+        "p_exact": 0.64826
+      },
+      "b2_mh_true_vs_b2_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.401,
+        "b_acc": 0.11,
+        "a_wins": 300,
+        "b_wins": 9,
+        "delta": 0.291,
+        "p_exact": 0.0
+      },
+      "b2_mh_true_vs_b2_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.463,
+        "b_acc": 0.463,
+        "a_wins": 48,
+        "b_wins": 48,
+        "delta": 0.0,
+        "p_exact": 1.0
+      },
+      "b2_mh_true_vs_b2_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.401,
+        "b_acc": 0.45,
+        "a_wins": 41,
+        "b_wins": 90,
+        "delta": -0.049,
+        "p_exact": 2.2e-05
+      },
+      "b2_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.463,
+        "b_acc": 0.512,
+        "a_wins": 30,
+        "b_wins": 79,
+        "delta": -0.049,
+        "p_exact": 3e-06
+      }
+    },
+    "entityquestions-1000": {
+      "b1_mh_true_vs_b1_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.181,
+        "b_acc": 0.179,
+        "a_wins": 9,
+        "b_wins": 7,
+        "delta": 0.002,
+        "p_exact": 0.803619
+      },
+      "b1_mh_true_vs_b1_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.172,
+        "b_acc": 0.17,
+        "a_wins": 8,
+        "b_wins": 6,
+        "delta": 0.002,
+        "p_exact": 0.790527
+      },
+      "b1_mh_true_vs_b1_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.172,
+        "b_acc": 0.174,
+        "a_wins": 0,
+        "b_wins": 2,
+        "delta": -0.002,
+        "p_exact": 0.5
+      },
+      "b1_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.181,
+        "b_acc": 0.235,
+        "a_wins": 3,
+        "b_wins": 57,
+        "delta": -0.054,
+        "p_exact": 0.0
+      },
+      "b2_mh_true_vs_b2_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.178,
+        "b_acc": 0.211,
+        "a_wins": 28,
+        "b_wins": 61,
+        "delta": -0.033,
+        "p_exact": 0.00061
+      },
+      "b2_mh_true_vs_b2_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.118,
+        "b_acc": 0.022,
+        "a_wins": 106,
+        "b_wins": 10,
+        "delta": 0.096,
+        "p_exact": 0.0
+      },
+      "b2_mh_true_vs_b2_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.178,
+        "b_acc": 0.186,
+        "a_wins": 45,
+        "b_wins": 53,
+        "delta": -0.008,
+        "p_exact": 0.479692
+      },
+      "b2_mh_true_vs_b2_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.118,
+        "b_acc": 0.168,
+        "a_wins": 38,
+        "b_wins": 88,
+        "delta": -0.05,
+        "p_exact": 1e-05
+      },
+      "b2_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.178,
+        "b_acc": 0.235,
+        "a_wins": 25,
+        "b_wins": 82,
+        "delta": -0.057,
+        "p_exact": 0.0
+      }
+    },
+    "simpleqa-1000": {
+      "b1_mh_true_vs_b1_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.037,
+        "b_acc": 0.039,
+        "a_wins": 6,
+        "b_wins": 8,
+        "delta": -0.002,
+        "p_exact": 0.790527
+      },
+      "b1_mh_true_vs_b1_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.036,
+        "b_acc": 0.038,
+        "a_wins": 6,
+        "b_wins": 8,
+        "delta": -0.002,
+        "p_exact": 0.790527
+      },
+      "b1_mh_true_vs_b1_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.036,
+        "b_acc": 0.036,
+        "a_wins": 4,
+        "b_wins": 4,
+        "delta": 0.0,
+        "p_exact": 1.0
+      },
+      "b1_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.037,
+        "b_acc": 0.051,
+        "a_wins": 3,
+        "b_wins": 17,
+        "delta": -0.014,
+        "p_exact": 0.002577
+      },
+      "b2_mh_true_vs_b2_ffn_true_wb": {
+        "n": 1000,
+        "a_acc": 0.037,
+        "b_acc": 0.034,
+        "a_wins": 15,
+        "b_wins": 12,
+        "delta": 0.003,
+        "p_exact": 0.701108
+      },
+      "b2_mh_true_vs_b2_ffn_true_strict": {
+        "n": 1000,
+        "a_acc": 0.028,
+        "b_acc": 0.008,
+        "a_wins": 23,
+        "b_wins": 3,
+        "delta": 0.02,
+        "p_exact": 8.8e-05
+      },
+      "b2_mh_true_vs_b2_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.037,
+        "b_acc": 0.039,
+        "a_wins": 15,
+        "b_wins": 17,
+        "delta": -0.002,
+        "p_exact": 0.86005
+      },
+      "b2_mh_true_vs_b2_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.028,
+        "b_acc": 0.038,
+        "a_wins": 9,
+        "b_wins": 19,
+        "delta": -0.01,
+        "p_exact": 0.087159
+      },
+      "b2_mh_true_vs_base_orig_correct": {
+        "n": 1000,
+        "a_acc": 0.037,
+        "b_acc": 0.051,
+        "a_wins": 19,
+        "b_wins": 33,
+        "delta": -0.014,
+        "p_exact": 0.070394
+      }
+    }
+  },
+  "pred_length_stats": {
+    "popqa-1000": {
+      "base": 11.4,
+      "b1_mh_t": 11.2,
+      "b1_ffn": 11.2,
+      "b2_mh_t": 14.2,
+      "b2_mh_p": 11.6,
+      "b2_ffn": 39.8
+    },
+    "triviaqa-1000": {
+      "base": 10.1,
+      "b1_mh_t": 10.1,
+      "b1_ffn": 10.0,
+      "b2_mh_t": 12.6,
+      "b2_mh_p": 10.2,
+      "b2_ffn": 34.5
+    },
+    "entityquestions-1000": {
+      "base": 11.2,
+      "b1_mh_t": 11.1,
+      "b1_ffn": 11.2,
+      "b2_mh_t": 15.9,
+      "b2_mh_p": 11.8,
+      "b2_ffn": 43.1
+    },
+    "simpleqa-1000": {
+      "base": 11.6,
+      "b1_mh_t": 11.5,
+      "b1_ffn": 11.3,
+      "b2_mh_t": 13.0,
+      "b2_mh_p": 11.5,
+      "b2_ffn": 30.3
+    }
+  },
+  "b2_popqa_d38_errors": {
+    "n_wins": 9,
+    "n_losses": 23,
+    "n_shared_misses": 539,
+    "loss_modes": {
+      "wrong_entity": 23
+    },
+    "shared_miss_modes": {
+      "wrong_entity": 539
+    },
+    "b2_ffn_non_strict_modes_all1000": {
+      "contains_gold_extra_words": 81,
+      "wrong_entity": 722,
+      "run_on_verbose_no_eos": 169
+    },
+    "sample_wins_25": [
+      {
+        "id": "5506347",
+        "d": 3,
+        "q": "What genre is Puzzle Series?",
+        "gold": [
+          "Puzzle video games",
+          "puzzle game",
+          "puzzle video game"
+        ],
+        "true": "puzzle video game",
+        "perm": "Puzzle"
+      },
+      {
+        "id": "4097276",
+        "d": 4,
+        "q": "What genre is Fear?",
+        "gold": [
+          "horror film",
+          "horror movie"
+        ],
+        "true": "horror film",
+        "perm": "Horror"
+      },
+      {
+        "id": "2009603",
+        "d": 4,
+        "q": "In what city was Kalevi Kull born?",
+        "gold": [
+          "Derpt",
+          "Dorpat",
+          "Dörpt"
+        ],
+        "true": "Tartu",
+        "perm": "Tallinn"
+      },
+      {
+        "id": "1720737",
+        "d": 6,
+        "q": "What is the capital of Quneitra Governorate?",
+        "gold": [
+          "Qunaitira",
+          "Quneitra"
+        ],
+        "true": "Quneitra",
+        "perm": "Ras al-Ayn"
+      },
+      {
+        "id": "788766",
+        "d": 6,
+        "q": "What genre is Hang-On?",
+        "gold": [
+          "arcade game",
+          "arcade game machine",
+          "arcade machine"
+        ],
+        "true": "racing game",
+        "perm": "Racing"
+      },
+      {
+        "id": "3031144",
+        "d": 7,
+        "q": "Who is the mother of Eryx?",
+        "gold": [
+          "Aphrodite",
+          "Cytherea"
+        ],
+        "true": "Aphrodite",
+        "perm": "Alcyone"
+      },
+      {
+        "id": "3591887",
+        "d": 7,
+        "q": "What genre is Little Things?",
+        "gold": [
+          "Pop",
+          "folk music",
+          "music traditions"
+        ],
+        "true": "indie pop",
+        "perm": "Comedy"
+      },
+      {
+        "id": "2938424",
+        "d": 8,
+        "q": "Who is the father of Ptolemy V Epiphanes?",
+        "gold": [
+          "Ptolemy IV Philopator"
+        ],
+        "true": "Ptolemy IV Philopator",
+        "perm": "Ptolemy IV"
+      },
+      {
+        "id": "6440806",
+        "d": 8,
+        "q": "What genre is Pearl Jam?",
+        "gold": [
+          "Alternative Rock",
+          "alt rock",
+          "alt-rock"
+        ],
+        "true": "alternative rock",
+        "perm": "Grunge"
+      }
+    ],
+    "sample_losses_25": [
+      {
+        "id": "136945",
+        "d": 3,
+        "q": "In what country is Glendora?",
+        "gold": [
+          "'Merica",
+          "'Murica",
+          "America"
+        ],
+        "true": "California",
+        "perm": "United States",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "514217",
+        "d": 3,
+        "q": "In what country is Camden?",
+        "gold": [
+          "'Merica",
+          "'Murica",
+          "America"
+        ],
+        "true": "New South Wales",
+        "perm": "United States",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "4834872",
+        "d": 3,
+        "q": "In what country is Kelowna Chiefs?",
+        "gold": [
+          "British North America",
+          "CA",
+          "CAN"
+        ],
+        "true": "British Columbia",
+        "perm": "Canada",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "2621584",
+        "d": 3,
+        "q": "In what country is Sterling?",
+        "gold": [
+          "'Merica",
+          "'Murica",
+          "America"
+        ],
+        "true": "New South Wales",
+        "perm": "United States",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5352268",
+        "d": 3,
+        "q": "In what country is Ortiz Mountains?",
+        "gold": [
+          "'Merica",
+          "'Murica",
+          "America"
+        ],
+        "true": "New Mexico",
+        "perm": "United States",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "2696815",
+        "d": 4,
+        "q": "In what country is Jan Kochanowski University?",
+        "gold": [
+          "PL",
+          "POL",
+          "Poland"
+        ],
+        "true": "Kuyavia-Pomerania Voivodeship",
+        "perm": "Poland",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "2013686",
+        "d": 4,
+        "q": "In what city was William Collins born?",
+        "gold": [
+          "London",
+          "London, England",
+          "London, UK"
+        ],
+        "true": "Llanarthney",
+        "perm": "London",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "3017954",
+        "d": 4,
+        "q": "In what country is Taman Prasasti Museum?",
+        "gold": [
+          "ID",
+          "IDN",
+          "INA"
+        ],
+        "true": "Bali Province",
+        "perm": "Indonesia",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "2526154",
+        "d": 4,
+        "q": "In what country is Mount Cleveland?",
+        "gold": [
+          "'Merica",
+          "'Murica",
+          "America"
+        ],
+        "true": "New South Wales",
+        "perm": "United States",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5481477",
+        "d": 5,
+        "q": "In what city was Nissim of Gerona born?",
+        "gold": [
+          "Gerona",
+          "Gerona, Spain",
+          "Gerone"
+        ],
+        "true": "Gerona</a>",
+        "perm": "Gerona",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "3709607",
+        "d": 5,
+        "q": "In what country is Chestnut Lodge?",
+        "gold": [
+          "'Merica",
+          "'Murica",
+          "America"
+        ],
+        "true": "New South Wales",
+        "perm": "United States",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "622689",
+        "d": 5,
+        "q": "In what country is Haw River?",
+        "gold": [
+          "'Merica",
+          "'Murica",
+          "America"
+        ],
+        "true": "North Carolina",
+        "perm": "United States",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6426014",
+        "d": 6,
+        "q": "Who is the author of Lysis?",
+        "gold": [
+          "Aristocles",
+          "Plato",
+          "Platon"
+        ],
+        "true": "Aristotle",
+        "perm": "Plato",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "4639015",
+        "d": 7,
+        "q": "What sport does 2008–09 FA Cup play?",
+        "gold": [
+          "association football",
+          "football",
+          "soccer"
+        ],
+        "true": "FA Cup",
+        "perm": "Football",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6522136",
+        "d": 7,
+        "q": "Who is the author of U.S.A.?",
+        "gold": [
+          "J. R. Dos Passos",
+          "John Dos Passos",
+          "John Roderigo Dos Passos"
+        ],
+        "true": "John G. Neihardt",
+        "perm": "John Dos Passos",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5330178",
+        "d": 7,
+        "q": "What genre is Ernie Watts?",
+        "gold": [
+          "Jazz",
+          "jas",
+          "jass"
+        ],
+        "true": "hard bop",
+        "perm": "Jazz",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6412151",
+        "d": 7,
+        "q": "Who is the author of The Partner?",
+        "gold": [
+          "John Grisham",
+          "John Ray Grisham Jr",
+          "John Ray Grisham, Jr."
+        ],
+        "true": "John L. O'Sullivan",
+        "perm": "John Grisham",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "4033957",
+        "d": 8,
+        "q": "What is Emmanuel Nnamdi Uba's occupation?",
+        "gold": [
+          "pol",
+          "polit.",
+          "political figure"
+        ],
+        "true": "footballer",
+        "perm": "Politician",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "312965",
+        "d": 8,
+        "q": "Who was the director of La Notte?",
+        "gold": [
+          "An-tung-ni-ao-ni",
+          "Michelangelo Antonioni"
+        ],
+        "true": "Giuseppe De Santis",
+        "perm": "Michelangelo Antonioni",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "151260",
+        "d": 8,
+        "q": "Who was the director of Cleaner?",
+        "gold": [
+          "Lauri Harjola",
+          "Lauri Mauritz Harjola",
+          "Renny Harlin"
+        ],
+        "true": "Gianfranco Rosi",
+        "perm": "Renny Harlin",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "3546242",
+        "d": 8,
+        "q": "What sport does bonus play?",
+        "gold": [
+          "BB",
+          "Basketball",
+          "b-ball"
+        ],
+        "true": "rugby union",
+        "perm": "Basketball",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "2681970",
+        "d": 8,
+        "q": "In what country is Mumbai Monorail?",
+        "gold": [
+          "Aryavratt",
+          "Bharat",
+          "Bharatvarsh"
+        ],
+        "true": "Maharashtra",
+        "perm": "India",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "1305807",
+        "d": 8,
+        "q": "What is Anand the capital of?",
+        "gold": [
+          "Anand District",
+          "Anand district"
+        ],
+        "true": "Anandpur District",
+        "perm": "Anand district",
+        "mode": "wrong_entity"
+      }
+    ],
+    "sample_misses_25": [
+      {
+        "id": "5913311",
+        "d": 3,
+        "q": "Who is the author of The Bomb?",
+        "gold": [
+          "Theodore Langhans Taylor",
+          "Theodore Taylor"
+        ],
+        "true": "John Hersey",
+        "perm": "Noam Chomsky",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6144665",
+        "d": 3,
+        "q": "Who was the producer of Warm and Cool?",
+        "gold": [
+          "Tom Verlaine"
+        ],
+        "true": "John Cale",
+        "perm": "Randy Edelman",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6490126",
+        "d": 3,
+        "q": "What genre is Idaho?",
+        "gold": [
+          "Western",
+          "Western film",
+          "western film"
+        ],
+        "true": "country rock",
+        "perm": "Country",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6383295",
+        "d": 3,
+        "q": "Who was the composer of I Will Be There?",
+        "gold": [
+          "George Ivan Morrison",
+          "George Morrison",
+          "Sir George Ivan Morrison"
+        ],
+        "true": "John Williams",
+        "perm": "John Williams",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "107859",
+        "d": 3,
+        "q": "Who was the composer of Longing?",
+        "gold": [
+          "YOSHIKI",
+          "Yoshiki",
+          "Yoshiki Hayashi"
+        ],
+        "true": "Gustav Holst",
+        "perm": "Gustav Mahler",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6149380",
+        "d": 3,
+        "q": "What genre is Waves?",
+        "gold": [
+          "Jazz",
+          "jas",
+          "jass"
+        ],
+        "true": "industrial rock",
+        "perm": "Action",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5275240",
+        "d": 3,
+        "q": "What genre is Never Better?",
+        "gold": [
+          "sitcom",
+          "situation comedy",
+          "situational comedy"
+        ],
+        "true": "indie pop",
+        "perm": "Rock",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5908831",
+        "d": 3,
+        "q": "What genre is The Arrangement?",
+        "gold": [
+          "TV reality program",
+          "TV reality show",
+          "reality TV"
+        ],
+        "true": "psychological thriller",
+        "perm": "Drama",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5561815",
+        "d": 3,
+        "q": "Who is the father of Reset?",
+        "gold": [
+          "Zabeel"
+        ],
+        "true": "Grimmianus",
+        "perm": "Grimm",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "6258233",
+        "d": 3,
+        "q": "What is the religion of Giacomo Biffi?",
+        "gold": [
+          "Catholic Church",
+          "Church",
+          "Roman Apostolic Catholic Church"
+        ],
+        "true": "Catholicism",
+        "perm": "Catholic",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "4762015",
+        "d": 3,
+        "q": "In what city was Doris Bell Collier born?",
+        "gold": [
+          "Manchester",
+          "Manchester, England"
+        ],
+        "true": "Columbus, Ohio",
+        "perm": "Columbus, Ohio",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "310309",
+        "d": 3,
+        "q": "Who was the director of Skull Heads?",
+        "gold": [
+          "Charles Band",
+          "Charles Robert Band"
+        ],
+        "true": "John H. Auer",
+        "perm": "John H. Auer",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "1645418",
+        "d": 3,
+        "q": "What genre is Fever?",
+        "gold": [
+          "suspense",
+          "suspense TV program",
+          "suspense TV show"
+        ],
+        "true": "horror comedy",
+        "perm": "Horror",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "3001169",
+        "d": 3,
+        "q": "In what city was Joseph born?",
+        "gold": [
+          "Ustyuzhna"
+        ],
+        "true": "Berga, Saxony",
+        "perm": "Bethlehem",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5263580",
+        "d": 3,
+        "q": "Who was the director of The Trial?",
+        "gold": [
+          "Georg Wilhelm Pabst",
+          "George Willhelm Pabst"
+        ],
+        "true": "Fritz Lang",
+        "perm": "Fritz Lang",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "4369666",
+        "d": 3,
+        "q": "Who was the producer of Hen Hop?",
+        "gold": [
+          "Norman MacLaren",
+          "Norman McLaren",
+          "William Norman McLaren"
+        ],
+        "true": "John Paul Jones",
+        "perm": "Brendan O'Brien",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "1170900",
+        "d": 3,
+        "q": "What genre is Still Life?",
+        "gold": [
+          "punk",
+          "punk music",
+          "punk rock"
+        ],
+        "true": "experimental rock",
+        "perm": "experimental rock",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5278327",
+        "d": 3,
+        "q": "Who was the director of New Mexico?",
+        "gold": [
+          "Irving Reis"
+        ],
+        "true": "John F. Kennedy",
+        "perm": "John F. Kennedy",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "2204924",
+        "d": 3,
+        "q": "In what country is Babo Airport?",
+        "gold": [
+          "ID",
+          "IDN",
+          "INA"
+        ],
+        "true": "Bissau",
+        "perm": "Nigeria",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "1424448",
+        "d": 3,
+        "q": "What is Şefik Birkiye's occupation?",
+        "gold": [
+          "architect"
+        ],
+        "true": "footballer",
+        "perm": "Politician",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "2941092",
+        "d": 3,
+        "q": "What genre is Before Midnight?",
+        "gold": [
+          "detective and mystery fiction",
+          "detective fiction"
+        ],
+        "true": "romantic comedy",
+        "perm": "Romance",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "84077",
+        "d": 3,
+        "q": "Who was the producer of The Last Days of Pompeii?",
+        "gold": [
+          "Arturo Ambrosio"
+        ],
+        "true": "John D. Williams",
+        "perm": "Cecil B. DeMille",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "5591982",
+        "d": 3,
+        "q": "Who is the author of Roads?",
+        "gold": [
+          "Jerome Burke",
+          "Seabury Grandin Quinn",
+          "Seabury Quinn"
+        ],
+        "true": "John F. Kennedy",
+        "perm": "Jorge Luis Borges",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "4783910",
+        "d": 3,
+        "q": "Who was the screenwriter for Paris?",
+        "gold": [
+          "Edmund George Goulding",
+          "Edmund Goulding"
+        ],
+        "true": "Jean-Pierre Melville",
+        "perm": "Jean-Pierre Jeunet",
+        "mode": "wrong_entity"
+      },
+      {
+        "id": "1175807",
+        "d": 3,
+        "q": "What is the religion of José Cardoso Sobrinho?",
+        "gold": [
+          "Catholic Church",
+          "Church",
+          "Roman Apostolic Catholic Church"
+        ],
+        "true": "Catholicism",
+        "perm": "Catholic",
+        "mode": "wrong_entity"
+      }
+    ]
+  }
+}

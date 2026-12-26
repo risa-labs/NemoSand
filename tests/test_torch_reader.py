@@ -335,3 +335,121 @@ def test_multihead_context_donor_reader_anti_cheat_and_zero_mean() -> None:
     loss.backward()
     for p in (r.w_g, r.gate_bias, r.w_k_down.weight, r.w_k_up.weight, r.w_ctx.weight, r.w_down.weight, r.w_up.weight, r.alpha):
         assert p.grad is not None and torch.isfinite(p.grad).all()
+
+
+def test_multihead_donor_reader_no_w_ctx_and_unit_rms_align() -> None:
+    from engram_graft.torch_reader import MultiHeadContextDonorReader
+
+    torch.manual_seed(17)
+    wa = torch.randn(128, 64, dtype=torch.float32) * 0.3
+    vm = torch.randn(128, dtype=torch.float32) * 0.2
+    vpm = torch.zeros(128, dtype=torch.float32)
+    r_ctx = MultiHeadContextDonorReader(
+        d_model=64, d_donor=128, hc_mult=4, rank=32, k_rank=8, v_mean=vm, v_post_mean=vpm, w_align_lex=wa, use_ctx_mod=True
+    )
+    r_no = MultiHeadContextDonorReader(
+        d_model=64, d_donor=128, hc_mult=4, rank=32, k_rank=8, v_mean=vm, v_post_mean=vpm, w_align_lex=wa, use_ctx_mod=False
+    )
+    assert r_no.w_ctx is None
+    assert sum(p.numel() for p in r_no.parameters()) < sum(p.numel() for p in r_ctx.parameters())
+
+    h = torch.randn(3, 6, 64, dtype=torch.float16)
+    v_t = torch.randn(3, 6, 128, dtype=torch.float32) + vm
+    v_s = torch.randn(3, 6, 128, dtype=torch.float32) + vm
+    k_t = torch.randn(3, 6, 4, 128, dtype=torch.float32)
+
+    # Unit-RMS scaling check on vc @ w_align_lex
+    vc = r_no._center_rms_zero_mean(v_t, vm, vpm)
+    proj = vc @ r_no.w_align_lex
+    proj_rms = float(proj.pow(2).mean().sqrt().item())
+    assert 0.5 < proj_rms < 2.0, f"Expected unit-RMS projection, got {proj_rms}"
+
+    # Zero-init identity
+    out0, g0 = r_no(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    assert out0.dtype == torch.float16
+    assert torch.equal(out0, h)
+    assert g0.shape == (3, 6, 4)
+
+    with torch.no_grad():
+        r_no.alpha.fill_(0.05)
+        r_no.w_up.weight.normal_(std=0.05)
+
+    out_t, g_t = r_no(h, v_t, k_true=k_t, mode="true", return_gate=True)
+    out_p, g_p = r_no(h, v_t, k_true=k_t, v_shuf=v_s, mode="perm_sham", return_gate=True)
+    out_d, g_d = r_no(h, v_t, k_true=k_t, v_shuf=v_s, mode="dose_matched_sham", return_gate=True)
+    assert torch.equal(g_t, g_p)
+    assert torch.equal(g_t, g_d)
+    assert not torch.allclose(out_t.float(), out_p.float())
+
+    # Zero-mean immunity
+    h_fixed = torch.randn(1, 1, 64, dtype=torch.float32).expand(128, 8, 64).contiguous()
+    k_fixed = torch.randn(1, 1, 4, 128, dtype=torch.float32).expand(128, 8, 4, 128).contiguous()
+    vh = torch.randn(64, 8, 128, dtype=torch.float32)
+    vsym = torch.cat([vh, -vh], dim=0) + vm
+    out_sym = r_no(h_fixed, vsym, k_true=k_fixed, v_shuf=vsym, mode="perm_sham")
+    assert abs(float((out_sym - h_fixed).mean().item())) < 1e-4
+
+    # Clean backward pass on remaining parameters
+    loss = r_no(h, v_t, k_true=k_t, mode="true").float().pow(2).mean()
+    loss.backward()
+    for p in (r_no.w_g, r_no.gate_bias, r_no.w_k_down.weight, r_no.w_k_up.weight, r_no.w_down.weight, r_no.w_up.weight, r_no.alpha):
+        assert p.grad is not None and torch.isfinite(p.grad).all()
+
+
+def test_multihead_donor_reader_mean_ortho_penalty() -> None:
+    from engram_graft.torch_reader import MultiHeadContextDonorReader
+
+    torch.manual_seed(23)
+    wa = torch.randn(128, 64, dtype=torch.float32)
+    r = MultiHeadContextDonorReader(
+        d_model=64, d_donor=128, hc_mult=4, rank=32, k_rank=8, w_align_lex=wa, out_scale=1.0, use_ctx_mod=True
+    )
+    with torch.no_grad():
+        r.alpha.fill_(0.2)
+        r.w_up.weight.normal_(std=0.1)
+        assert r.w_ctx is not None
+        r.w_ctx.weight.normal_(std=0.1)
+
+    h = torch.randn(2, 12, 64, dtype=torch.float32)
+    k_t = torch.randn(2, 12, 4, 128, dtype=torch.float32)
+    mask = torch.ones(2, 12, dtype=torch.bool)
+    mask[:, 8:] = False  # Pad tail should be excluded from sequence mean
+
+    v_tok = torch.randn(2, 12, 128, dtype=torch.float32)
+    v_tok = v_tok - v_tok[:, :8].mean(dim=1, keepdim=True)
+    v_shift = torch.randn(1, 1, 128, dtype=torch.float32) * 3.0
+    v_t = v_tok + v_shift
+    # Huge garbage in padded positions should not corrupt mean_ortho when masked
+    v_t_pad = v_t.clone()
+    v_t_pad[:, 8:] = 100.0
+
+    # (a) mean_ortho must produce ZERO gradient on gate params (g is detached)
+    _out, _g, mo = r(h, v_t_pad, k_true=k_t, mode="true", return_gate=True, token_mask=mask, return_mean_ortho=True)
+    mo.backward()
+    for p in (r.w_g, r.gate_bias, r.w_k_down.weight, r.w_k_up.weight):
+        assert p.grad is None or float(p.grad.abs().max().item()) == 0.0
+
+    # (b) Verify disabled mode returns 3-tuple with zero scalar when requested
+    out_dis, g_dis, mo_dis = r(h, v_t, k_true=k_t, mode="disabled", return_gate=True, return_mean_ortho=True)
+    assert torch.equal(out_dis, h)
+    assert torch.all(g_dis == 0.0)
+    assert float(mo_dis.item()) == 0.0
+
+    # (c) 30 Adam steps on mean_ortho collapse ||Delta h(v_shift)|| >10x while preserving token-specific signal
+    v_const_only = v_shift.expand(2, 12, 128).contiguous()
+    with torch.no_grad():
+        d_shift_0 = float((r(h, v_const_only, k_true=k_t, mode="true")[:, :8] - h[:, :8]).pow(2).mean().sqrt().item())
+        assert d_shift_0 > 0.05
+
+    opt = torch.optim.Adam([r.w_down.weight, r.w_up.weight, r.alpha], lr=0.01)
+    for _ in range(60):
+        opt.zero_grad()
+        _o, _g, mo_step = r(h, v_t, k_true=k_t, mode="true", return_gate=True, token_mask=mask, return_mean_ortho=True)
+        mo_step.backward()
+        opt.step()
+
+    with torch.no_grad():
+        d_shift_1 = float((r(h, v_const_only, k_true=k_t, mode="true")[:, :8] - h[:, :8]).pow(2).mean().sqrt().item())
+        d_tok_1 = float((r(h, v_tok, k_true=k_t, mode="true")[:, :8] - h[:, :8]).pow(2).mean().sqrt().item())
+    assert d_shift_1 < d_shift_0 / 10.0, f"Expected >10x drop in shift norm: {d_shift_0:.4f} -> {d_shift_1:.4f}"
+    assert d_tok_1 > 0.02, f"Expected non-zero token-specific signal, got {d_tok_1:.4f}"
