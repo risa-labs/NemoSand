@@ -1,0 +1,27 @@
+{
+  "spark_clean_unique": 14597,
+  "spark_train": 14297,
+  "spark_val": 300,
+  "nat_unique": 1199,
+  "nat_counts": {
+    "kilt_nq": 460,
+    "paq": 575,
+    "hotpot_dedup": 80,
+    "2wiki": 78,
+    "musique": 6
+  },
+  "nat_upsample": 3,
+  "trex_rows": 6000,
+  "trex_distinct_rels": 99,
+  "trex_max_per_rel": 150,
+  "dropped_sealed_overlap": {
+    "spark": 0,
+    "nat": 0,
+    "trex": 0
+  },
+  "train_total_rows": 23894,
+  "val_total_rows": 300,
+  "verified_zero_sealed_overlap": true,
+  "verified_zero_train_val_overlap": true,
+  "elapsed_s": 3142.8
+}

@@ -1,0 +1,1000 @@
+{"id": "P264:927", "question": "What music label is Paul Kantner represented by?", "gold": ["RCA Records"], "pred": "MCA Records", "correct": false, "strict_correct": false}
+{"id": "P36:378", "question": "What is the capital of Ribagorza?", "gold": ["Graus"], "pred": "Ribagorça", "correct": false, "strict_correct": false}
+{"id": "P170:35", "question": "Who was Max and Ruby created by?", "gold": ["Rosemary Wells"], "pred": "David Hewlett", "correct": false, "strict_correct": false}
+{"id": "P26:508", "question": "Who is Skalpovich married to?", "gold": ["Indila"], "pred": "Linda Skalpovich", "correct": false, "strict_correct": false}
+{"id": "P17:794", "question": "Which country is Gandikota located in?", "gold": ["India"], "pred": "India", "correct": true, "strict_correct": true}
+{"id": "P740:238", "question": "Where was Institute for Works of Religion founded?", "gold": ["Vatican City"], "pred": "New York", "correct": false, "strict_correct": false}
+{"id": "P264:435", "question": "What music label is I Know a Place represented by?", "gold": ["Warner Bros. Records"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P19:468", "question": "Where was John R. Glascock born?", "gold": ["Panola County"], "pred": "Columbus, Ohio", "correct": false, "strict_correct": false}
+{"id": "P40:887", "question": "Who is Gurbansoltan Eje's child?", "gold": ["Saparmurat Niyazov"], "pred": "Gurbansoltan Eje", "correct": false, "strict_correct": false}
+{"id": "P276:930", "question": "Where is UEFA Euro 1996 located?", "gold": ["Old Trafford", "Anfield", "Wembley Stadium"], "pred": "England", "correct": false, "strict_correct": false}
+{"id": "P170:683", "question": "Who was Last Supper created by?", "gold": ["Peter Paul Rubens"], "pred": "Leonardo da Vinci", "correct": false, "strict_correct": false}
+{"id": "P264:878", "question": "What music label is Z-1 represented by?", "gold": ["EMI Music Japan"], "pred": "Roc Nation", "correct": false, "strict_correct": false}
+{"id": "P50:242", "question": "Who is the author of The Simpsons and Their Mathematical Secrets?", "gold": ["Simon Singh"], "pred": "Martin Gardner", "correct": false, "strict_correct": false}
+{"id": "P36:273", "question": "What is the capital of Phelps County?", "gold": ["Holdrege"], "pred": "Pleasant Hill", "correct": false, "strict_correct": false}
+{"id": "P40:106", "question": "Who is Charles VIII of Sweden's child?", "gold": ["Magdalena of Sweden"], "pred": "Charles XI of Sweden", "correct": false, "strict_correct": false}
+{"id": "P40:783", "question": "Who is Edgar Linton's child?", "gold": ["Catherine Linton"], "pred": "Hester Linton", "correct": false, "strict_correct": false}
+{"id": "P495:391", "question": "Which country was The Strokes created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P69:209", "question": "Where was John F. Follett educated?", "gold": ["Marietta College"], "pred": "University of Michigan", "correct": false, "strict_correct": false}
+{"id": "P17:575", "question": "Which country is Solang Valley located in?", "gold": ["India"], "pred": "India", "correct": true, "strict_correct": true}
+{"id": "P159:269", "question": "Where is the headquarter of Brooks Instrument?", "gold": ["Hatfield"], "pred": "Waukesha, Wisconsin", "correct": false, "strict_correct": false}
+{"id": "P26:782", "question": "Who is Edna Manley married to?", "gold": ["Norman Manley"], "pred": "John Manley", "correct": false, "strict_correct": false}
+{"id": "P159:775", "question": "Where is the headquarter of Kenya Airways?", "gold": ["Embakasi"], "pred": "Nairobi", "correct": false, "strict_correct": false}
+{"id": "P19:333", "question": "Where was Jules Quicherat born?", "gold": ["Paris"], "pred": "Paris", "correct": true, "strict_correct": true}
+{"id": "P20:970", "question": "Where did Jakob Greber die?", "gold": ["Mannheim"], "pred": "Vienna", "correct": false, "strict_correct": false}
+{"id": "P407:48", "question": "Which language was Read My Lips written in?", "gold": ["English"], "pred": "English", "correct": true, "strict_correct": true}
+{"id": "P26:698", "question": "Who is Roxana married to?", "gold": ["Alexander the Great"], "pred": "Suleiman", "correct": false, "strict_correct": false}
+{"id": "P131:401", "question": "Where is Torgau located?", "gold": ["Nordsachsen"], "pred": "Saxony", "correct": false, "strict_correct": false}
+{"id": "P17:123", "question": "Which country is Montottone located in?", "gold": ["Italy"], "pred": "Italy", "correct": true, "strict_correct": true}
+{"id": "P136:650", "question": "What type of music does Boing! Docomodake DS play?", "gold": ["puzzle video game", "platform game"], "pred": "J-pop", "correct": false, "strict_correct": false}
+{"id": "P17:223", "question": "Which country is Kani, Khuzestan located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P36:415", "question": "What is the capital of Dang Deukhuri District?", "gold": ["Ghorahi"], "pred": "Dang Deukhuri", "correct": false, "strict_correct": false}
+{"id": "P36:12", "question": "What is the capital of Sergiyevo-Posadsky District?", "gold": ["Sergiyev Posad"], "pred": "Sergiyev Posad", "correct": true, "strict_correct": true}
+{"id": "P20:25", "question": "Where did Mark McPhee die?", "gold": ["Gingin"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P276:579", "question": "Where is Tuba City Airport located?", "gold": ["Tuba City"], "pred": "Tuba City, Arizona", "correct": true, "strict_correct": false}
+{"id": "P106:104", "question": "What kind of work does John Michael Macdonald do?", "gold": ["politician"], "pred": "Actor", "correct": false, "strict_correct": false}
+{"id": "P36:16", "question": "What is the capital of Royal Borough of Kensington and Chelsea?", "gold": ["Kensington"], "pred": "Kensington", "correct": true, "strict_correct": true}
+{"id": "P50:653", "question": "Who is the author of Quantum Aspects of Life?", "gold": ["Roger Penrose"], "pred": "David Bohm", "correct": false, "strict_correct": false}
+{"id": "P127:405", "question": "Who owns Rifugio Campo Base?", "gold": ["Acceglio"], "pred": "Cesare Piva", "correct": false, "strict_correct": false}
+{"id": "P50:107", "question": "Who is the author of New Essays on Human Understanding?", "gold": ["Gottfried Wilhelm Leibniz"], "pred": "John Locke", "correct": false, "strict_correct": false}
+{"id": "P800:66", "question": "What is Guy Fieri famous for?", "gold": ["Diners, Drive-Ins and Dives"], "pred": "Food network", "correct": false, "strict_correct": false}
+{"id": "P740:618", "question": "Where was Mocedades founded?", "gold": ["Bilbao"], "pred": "Madrid", "correct": false, "strict_correct": false}
+{"id": "P175:80", "question": "Who performed Ta mig till havet?", "gold": ["Peter Lundblad"], "pred": "Lena Philipsson", "correct": false, "strict_correct": false}
+{"id": "P19:650", "question": "Where was Edith Houghton born?", "gold": ["Philadelphia"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P413:11", "question": "What position does Filip Sachpekidis play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P413:536", "question": "What position does Maurice \"Moe\" Williams play?", "gold": ["wide receiver"], "pred": "Point guard", "correct": false, "strict_correct": false}
+{"id": "P276:101", "question": "Where is Bill Nye–Ken Ham debate located?", "gold": ["Creation Museum"], "pred": "Bible Institute College", "correct": false, "strict_correct": false}
+{"id": "P175:12", "question": "Who performed Take Off Your Clothes!?", "gold": ["Bob Kevoian"], "pred": "The Kinks", "correct": false, "strict_correct": false}
+{"id": "P276:908", "question": "Where is Birmingham Pride located?", "gold": ["Birmingham Gay Village"], "pred": "Birmingham, Alabama", "correct": false, "strict_correct": false}
+{"id": "P112:398", "question": "Who founded World Wide Fund for Nature?", "gold": ["Godfrey A. Rockefeller", "Julian Huxley", "Peter Scott"], "pred": "Gordon Conway", "correct": false, "strict_correct": false}
+{"id": "P36:274", "question": "What is the capital of Gomel Region?", "gold": ["Gomel"], "pred": "Gomel", "correct": true, "strict_correct": true}
+{"id": "P276:970", "question": "Where is Maashaven located?", "gold": ["Rotterdam"], "pred": "Maasmechelen", "correct": false, "strict_correct": false}
+{"id": "P19:416", "question": "Where was Dorino Serafini born?", "gold": ["Pesaro"], "pred": "Bologna", "correct": false, "strict_correct": false}
+{"id": "P127:19", "question": "Who owns Becton, Dickinson and Company headquarters?", "gold": ["Becton Dickinson"], "pred": "Becton, Dickinson and Company", "correct": true, "strict_correct": false}
+{"id": "P40:238", "question": "Who is John Fredriksen's child?", "gold": ["Kathrine Fredriksen"], "pred": "Mia Farrow", "correct": false, "strict_correct": false}
+{"id": "P69:904", "question": "Where was John Bowers educated?", "gold": ["Lincoln College"], "pred": "University of Michigan", "correct": false, "strict_correct": false}
+{"id": "P26:16", "question": "Who is Goffredo Alessandrini married to?", "gold": ["Anna Magnani"], "pred": "Maria Teresa Gatti", "correct": false, "strict_correct": false}
+{"id": "P276:503", "question": "Where is 2015 World Archery Championships located?", "gold": ["Copenhagen"], "pred": "Doha", "correct": false, "strict_correct": false}
+{"id": "P264:93", "question": "What music label is Jennifer Eccles represented by?", "gold": ["Parlophone"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P36:58", "question": "What is the capital of Garfield County?", "gold": ["Enid"], "pred": "Glenwood Springs", "correct": false, "strict_correct": false}
+{"id": "P17:32", "question": "Which country is Vainu located in?", "gold": ["Estonia"], "pred": "India", "correct": false, "strict_correct": false}
+{"id": "P159:400", "question": "Where is the headquarter of SPQ Libre?", "gold": ["Quebec"], "pred": "Buenos Aires", "correct": false, "strict_correct": false}
+{"id": "P26:858", "question": "Who is Cornelia the Younger married to?", "gold": ["Julius Caesar"], "pred": "Cornelius", "correct": false, "strict_correct": false}
+{"id": "P19:147", "question": "Where was Mahavira born?", "gold": ["Vaishali"], "pred": "Kushinagar", "correct": false, "strict_correct": false}
+{"id": "P264:902", "question": "What music label is Lights represented by?", "gold": ["Polydor Records"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P176:972", "question": "Which company is Mitsubishi Raider produced by?", "gold": ["Mitsubishi Motors"], "pred": "Mitsubishi Motors", "correct": true, "strict_correct": true}
+{"id": "P17:323", "question": "Which country is Libětice located in?", "gold": ["Czech Republic"], "pred": "Czech Republic", "correct": true, "strict_correct": true}
+{"id": "P413:618", "question": "What position does Don Drysdale play?", "gold": ["pitcher"], "pred": "Pitcher", "correct": true, "strict_correct": true}
+{"id": "P276:225", "question": "Where is Napa Sonoma Marsh located?", "gold": ["San Pablo Bay National Wildlife Refuge"], "pred": "Sonoma County", "correct": false, "strict_correct": false}
+{"id": "P69:929", "question": "Where was Chris Smith educated?", "gold": ["Ohio State University"], "pred": "University of Pennsylvania", "correct": false, "strict_correct": false}
+{"id": "P740:612", "question": "Where was Électricité de France founded?", "gold": ["Paris"], "pred": "Paris", "correct": true, "strict_correct": true}
+{"id": "P170:437", "question": "Who was Portrait of Cardinal Niccolò Albergati created by?", "gold": ["Jan van Eyck"], "pred": "Titian", "correct": false, "strict_correct": false}
+{"id": "P19:393", "question": "Where was Gordon Gollob born?", "gold": ["Vienna"], "pred": "Vienna", "correct": true, "strict_correct": true}
+{"id": "P740:196", "question": "Where was Dirge Within founded?", "gold": ["Chicago"], "pred": "Baltimore, Maryland", "correct": false, "strict_correct": false}
+{"id": "P136:826", "question": "What type of music does Rivotrill play?", "gold": ["jazz"], "pred": "Post-hardcore", "correct": false, "strict_correct": false}
+{"id": "P176:117", "question": "Which company is FN Five-seven produced by?", "gold": ["FN Herstal"], "pred": "FN Herstal", "correct": true, "strict_correct": true}
+{"id": "P19:592", "question": "Where was Mando Fresko born?", "gold": ["Los Angeles"], "pred": "Buenos Aires", "correct": false, "strict_correct": false}
+{"id": "P740:259", "question": "Where was RUST founded?", "gold": ["Helsinki"], "pred": "San Francisco", "correct": false, "strict_correct": false}
+{"id": "P17:160", "question": "Which country is Museo dell'olivo e dell'olio located in?", "gold": ["Italy"], "pred": "Italy", "correct": true, "strict_correct": true}
+{"id": "P175:108", "question": "Who performed Real Man?", "gold": ["Billy Dean"], "pred": "The Alan Parsons Project", "correct": false, "strict_correct": false}
+{"id": "P26:297", "question": "Who is John McEnery married to?", "gold": ["Stephanie Beacham"], "pred": "Kathleen McEnery", "correct": false, "strict_correct": false}
+{"id": "P176:209", "question": "Which company is Type 206 submarine produced by?", "gold": ["Howaldtswerke-Deutsche Werft"], "pred": "Kiel Shipyard", "correct": false, "strict_correct": false}
+{"id": "P36:750", "question": "What is the capital of Malkangiri district?", "gold": ["Malkangiri"], "pred": "Malkangiri", "correct": true, "strict_correct": true}
+{"id": "P740:236", "question": "Where was The Yardbirds founded?", "gold": ["London"], "pred": "London", "correct": true, "strict_correct": true}
+{"id": "P50:61", "question": "Who is the author of Panic: The Story of Modern Financial Insanity?", "gold": ["Michael Lewis"], "pred": "David Wessel", "correct": false, "strict_correct": false}
+{"id": "P175:635", "question": "Who performed The One in the Middle?", "gold": ["Manfred Mann"], "pred": "The Black Eyed Peas", "correct": false, "strict_correct": false}
+{"id": "P276:460", "question": "Where is Battle of Schleiz located?", "gold": ["Schleiz"], "pred": "Schleiz", "correct": true, "strict_correct": true}
+{"id": "P112:442", "question": "Who founded Titan Entertainment Group?", "gold": ["Nick Landau"], "pred": "John and David Taylor", "correct": false, "strict_correct": false}
+{"id": "P136:845", "question": "What type of music does New Writings in SF 14 play?", "gold": ["science fiction"], "pred": "Post-punk", "correct": false, "strict_correct": false}
+{"id": "P159:282", "question": "Where is the headquarter of SO Cassis Carnoux?", "gold": ["Cassis"], "pred": "Cassis", "correct": true, "strict_correct": true}
+{"id": "P740:640", "question": "Where was Staedtler founded?", "gold": ["Nuremberg"], "pred": "Hamburg", "correct": false, "strict_correct": false}
+{"id": "P407:505", "question": "Which language was Cheonsa Misonyeo written in?", "gold": ["Korean"], "pred": "Korean", "correct": true, "strict_correct": true}
+{"id": "P127:424", "question": "Who owns ABQ Uptown?", "gold": ["Simon Property Group"], "pred": "The City of Albuquerque", "correct": false, "strict_correct": false}
+{"id": "P276:739", "question": "Where is Appomattox Court House National Historical Park ruins located?", "gold": ["Appomattox Court House National Historical Park"], "pred": "Appomattox County, Virginia", "correct": false, "strict_correct": false}
+{"id": "P175:736", "question": "Who performed Crashing Around You?", "gold": ["Machine Head"], "pred": "The Fray", "correct": false, "strict_correct": false}
+{"id": "P17:316", "question": "Which country is Nepal Pariwar Dal located in?", "gold": ["Nepal"], "pred": "Nepal", "correct": true, "strict_correct": true}
+{"id": "P40:906", "question": "Who is Shek Sau's child?", "gold": ["Sam Chan"], "pred": "Wong Chi-keung", "correct": false, "strict_correct": false}
+{"id": "P106:426", "question": "What kind of work does Hamilton Dyce do?", "gold": ["actor"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P36:516", "question": "What is the capital of Buchach Raion?", "gold": ["Buchach"], "pred": "Buchach", "correct": true, "strict_correct": true}
+{"id": "P264:72", "question": "What music label is Ricky Martin represented by?", "gold": ["Columbia Records"], "pred": "Sony Music Latin", "correct": false, "strict_correct": false}
+{"id": "P740:38", "question": "Where was Martha founded?", "gold": ["County Durham"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P36:134", "question": "What is the capital of Meeker County?", "gold": ["Litchfield"], "pred": "Meeker", "correct": false, "strict_correct": false}
+{"id": "P413:771", "question": "What position does Philippe Brunel play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P175:290", "question": "Who performed Outback?", "gold": ["Joe Farrell"], "pred": "The Beach Boys", "correct": false, "strict_correct": false}
+{"id": "P495:204", "question": "Which country was Sherlock Holmes created in?", "gold": ["United States of America"], "pred": "United Kingdom", "correct": false, "strict_correct": false}
+{"id": "P131:339", "question": "Where is Coolmunda Dam located?", "gold": ["Queensland"], "pred": "County Limerick", "correct": false, "strict_correct": false}
+{"id": "P36:766", "question": "What is the capital of Mosteiros?", "gold": ["Mosteiros, Cape Verde"], "pred": "Mosteiros", "correct": false, "strict_correct": false}
+{"id": "P19:794", "question": "Where was Dan Drysdale born?", "gold": ["Scotland"], "pred": "Baltimore, Maryland", "correct": false, "strict_correct": false}
+{"id": "P264:523", "question": "What music label is Thirteen Blue Magic Lane represented by?", "gold": ["Atco Records"], "pred": "Blue Magic Lane", "correct": false, "strict_correct": false}
+{"id": "P495:129", "question": "Which country was First Monday in October created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P106:601", "question": "What kind of work does J. Hyam Rubinstein do?", "gold": ["mathematician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P106:333", "question": "What kind of work does Kasra Naji do?", "gold": ["journalist"], "pred": "Music producer", "correct": false, "strict_correct": false}
+{"id": "P170:83", "question": "Who was McMillan Fountain created by?", "gold": ["Herbert Adams"], "pred": "John McMillan", "correct": false, "strict_correct": false}
+{"id": "P36:8", "question": "What is the capital of Rakvere Rural Municipality?", "gold": ["Rakvere"], "pred": "Rakvere", "correct": true, "strict_correct": true}
+{"id": "P264:330", "question": "What music label is Kitchie Nadal represented by?", "gold": ["Warner Music Group"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P136:291", "question": "What type of music does Nathan Abshire play?", "gold": ["Cajun music"], "pred": "Country music", "correct": false, "strict_correct": false}
+{"id": "P131:126", "question": "Where is Gare de Toulouse-Matabiau located?", "gold": ["Toulouse"], "pred": "Toulouse", "correct": true, "strict_correct": true}
+{"id": "P740:890", "question": "Where was Mudcrutch founded?", "gold": ["Gainesville"], "pred": "Los Angeles", "correct": false, "strict_correct": false}
+{"id": "P131:159", "question": "Where is Prata Sannita located?", "gold": ["Province of Caserta"], "pred": "Sardinia", "correct": false, "strict_correct": false}
+{"id": "P106:525", "question": "What kind of work does Clifford Glossop do?", "gold": ["politician"], "pred": "Architectural historian", "correct": false, "strict_correct": false}
+{"id": "P176:828", "question": "Which company is USS Toucan produced by?", "gold": ["American Ship Building Company"], "pred": "General Dynamics", "correct": false, "strict_correct": false}
+{"id": "P276:374", "question": "Where is 29 September 2008 western India bombings located?", "gold": ["Maharashtra"], "pred": "Mumbai", "correct": false, "strict_correct": false}
+{"id": "P19:5", "question": "Where was Émile Wegelin born?", "gold": ["Lyon"], "pred": "Neuchâtel", "correct": false, "strict_correct": false}
+{"id": "P127:343", "question": "Who owns RMS Mauretania?", "gold": ["Cunard Line"], "pred": "Cunard Line", "correct": true, "strict_correct": true}
+{"id": "P106:367", "question": "What kind of work does Shigeru Sugiura do?", "gold": ["mangaka"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P19:811", "question": "Where was Birgit Rosengren born?", "gold": ["Stockholm"], "pred": "Stockholm", "correct": true, "strict_correct": true}
+{"id": "P127:407", "question": "Who owns Renens VD railway station?", "gold": ["Swiss Federal Railways"], "pred": "CFF", "correct": false, "strict_correct": false}
+{"id": "P740:822", "question": "Where was Beulah founded?", "gold": ["San Francisco"], "pred": "Baltimore", "correct": false, "strict_correct": false}
+{"id": "P112:439", "question": "Who founded SELCO India?", "gold": ["Harish Hande"], "pred": "Rajesh Kumar", "correct": false, "strict_correct": false}
+{"id": "P159:251", "question": "Where is the headquarter of University Settlement?", "gold": ["Cleveland"], "pred": "New York", "correct": false, "strict_correct": false}
+{"id": "P112:384", "question": "Who founded Edison Studios?", "gold": ["Thomas Alva Edison"], "pred": "John D. Edison", "correct": false, "strict_correct": false}
+{"id": "P17:736", "question": "Which country is Zeydan, Khuzestan located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P170:443", "question": "Who was Triptych of the Virgin's Life created by?", "gold": ["Dieric Bouts"], "pred": "Giovanni Bellini", "correct": false, "strict_correct": false}
+{"id": "P176:399", "question": "Which company is Mazda6 produced by?", "gold": ["Mazda"], "pred": "Mazda Motor", "correct": true, "strict_correct": false}
+{"id": "P159:339", "question": "Where is the headquarter of Klingspor Type Foundry?", "gold": ["Offenbach am Main"], "pred": "Bonn", "correct": false, "strict_correct": false}
+{"id": "P407:482", "question": "Which language was Two Sides of the Moon written in?", "gold": ["English"], "pred": "English", "correct": true, "strict_correct": true}
+{"id": "P407:619", "question": "Which language was Vítor written in?", "gold": ["Portuguese"], "pred": "Portuguese", "correct": true, "strict_correct": true}
+{"id": "P175:770", "question": "Who performed My Baby?", "gold": ["The Temptations"], "pred": "The Beatles", "correct": false, "strict_correct": false}
+{"id": "P50:116", "question": "Who is the author of The Adding Machine?", "gold": ["Elmer Rice"], "pred": "John Updike", "correct": false, "strict_correct": false}
+{"id": "P159:682", "question": "Where is the headquarter of Vue Entertainment?", "gold": ["London"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P69:981", "question": "Where was Lydia Mordkovitch educated?", "gold": ["Moscow Conservatory"], "pred": "University of California, Berkeley", "correct": false, "strict_correct": false}
+{"id": "P106:93", "question": "What kind of work does Arne Bergsvåg do?", "gold": ["politician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P407:143", "question": "Which language was Nicola written in?", "gold": ["Italian"], "pred": "Latin", "correct": false, "strict_correct": false}
+{"id": "P170:48", "question": "Who was Men Reading created by?", "gold": ["Francisco Goya"], "pred": "John H. Johnson", "correct": false, "strict_correct": false}
+{"id": "P19:685", "question": "Where was Edward Miles born?", "gold": ["Hobart"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P136:922", "question": "What type of music does Get Cracking play?", "gold": ["war film"], "pred": "Alternative rock", "correct": false, "strict_correct": false}
+{"id": "P159:781", "question": "Where is the headquarter of Aviadvigatel?", "gold": ["Perm"], "pred": "Krasnoyarsk", "correct": false, "strict_correct": false}
+{"id": "P176:333", "question": "Which company is ZIL-115 produced by?", "gold": ["ZiL"], "pred": "ZIL", "correct": true, "strict_correct": true}
+{"id": "P175:906", "question": "Who performed Promises, Promises?", "gold": ["Dionne Warwick"], "pred": "The Ronettes", "correct": false, "strict_correct": false}
+{"id": "P170:247", "question": "Who was The Misanthrope created by?", "gold": ["Pieter Bruegel the Elder"], "pred": "Molière", "correct": false, "strict_correct": false}
+{"id": "P175:615", "question": "Who performed Rag Doll?", "gold": ["Aerosmith"], "pred": "The Kinks", "correct": false, "strict_correct": false}
+{"id": "P131:103", "question": "Where is Stillwater Area High School located?", "gold": ["Oak Park Heights"], "pred": "Stillwater, Minnesota", "correct": false, "strict_correct": false}
+{"id": "P276:154", "question": "Where is St David's Week located?", "gold": ["Swansea"], "pred": "Cardiff", "correct": false, "strict_correct": false}
+{"id": "P36:5", "question": "What is the capital of Emirate of Jabal Shammar?", "gold": ["Ha'il, Saudi Arabia"], "pred": "Al-Ahsa", "correct": false, "strict_correct": false}
+{"id": "P127:413", "question": "Who owns Ray Sheeran Field?", "gold": ["San Francisco"], "pred": "University of North Carolina", "correct": false, "strict_correct": false}
+{"id": "P17:612", "question": "Which country is Long Lane located in?", "gold": ["United States of America"], "pred": "United Kingdom", "correct": false, "strict_correct": false}
+{"id": "P20:762", "question": "Where did Nicodemus Tessin the Elder die?", "gold": ["Stockholm"], "pred": "Stockholm", "correct": true, "strict_correct": true}
+{"id": "P740:745", "question": "Where was Palladium Books founded?", "gold": ["Detroit"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P36:619", "question": "What is the capital of West?", "gold": ["Bafoussam"], "pred": "Bissau", "correct": false, "strict_correct": false}
+{"id": "P40:852", "question": "Who is Grigore II Ghica's child?", "gold": ["Matei Ghica", "Scarlat Ghica"], "pred": "Grigore III Ghica", "correct": false, "strict_correct": false}
+{"id": "P495:116", "question": "Which country was The Yellow Wall Paper created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P17:129", "question": "Which country is USS Epping Forest located in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P17:170", "question": "Which country is Sansare located in?", "gold": ["Guatemala"], "pred": "France", "correct": false, "strict_correct": false}
+{"id": "P112:207", "question": "Who founded Dangote Group?", "gold": ["Aliko Dangote"], "pred": "Dangote Brothers", "correct": false, "strict_correct": false}
+{"id": "P17:801", "question": "Which country is Little Cranberry Lake (Digby) located in?", "gold": ["Canada"], "pred": "Canada", "correct": true, "strict_correct": true}
+{"id": "P159:91", "question": "Where is the headquarter of Comunicaciones FC?", "gold": ["Guatemala City"], "pred": "San José, Costa Rica", "correct": false, "strict_correct": false}
+{"id": "P136:335", "question": "What type of music does Home Alone 3 play?", "gold": ["comedy film"], "pred": "Pop", "correct": false, "strict_correct": false}
+{"id": "P26:455", "question": "Who is Gian Gastone de' Medici married to?", "gold": ["Anna Maria Franziska of Saxe-Lauenburg"], "pred": "Margherita de' Medici", "correct": false, "strict_correct": false}
+{"id": "P20:507", "question": "Where did Cad Coles die?", "gold": ["Miami"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P264:609", "question": "What music label is Holy Sons represented by?", "gold": ["Partisan Records"], "pred": "Relapse Records", "correct": false, "strict_correct": false}
+{"id": "P17:690", "question": "Which country is Great Works River located in?", "gold": ["United States of America"], "pred": "Canada", "correct": false, "strict_correct": false}
+{"id": "P17:603", "question": "Which country is Harmon located in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P413:432", "question": "What position does Gary Thomasson play?", "gold": ["outfielder"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P26:767", "question": "Who is Janette Howard married to?", "gold": ["John Howard"], "pred": "John Howard", "correct": true, "strict_correct": true}
+{"id": "P19:141", "question": "Where was Bill Fairservice born?", "gold": ["Nunhead"], "pred": "Canton, Ohio", "correct": false, "strict_correct": false}
+{"id": "P264:327", "question": "What music label is God Bless the Grass represented by?", "gold": ["Columbia Records"], "pred": "Rise Records", "correct": false, "strict_correct": false}
+{"id": "P407:377", "question": "Which language was Here I Am written in?", "gold": ["English"], "pred": "English", "correct": true, "strict_correct": true}
+{"id": "P175:430", "question": "Who performed After Hours?", "gold": ["We Are Scientists"], "pred": "Michael Jackson", "correct": false, "strict_correct": false}
+{"id": "P170:596", "question": "Who was The Virgin created by?", "gold": ["Gustav Klimt"], "pred": "Michelangelo", "correct": false, "strict_correct": false}
+{"id": "P413:721", "question": "What position does Diego León play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P106:188", "question": "What kind of work does Zbigniew Herbert do?", "gold": ["poet"], "pred": "Poet", "correct": true, "strict_correct": true}
+{"id": "P176:10", "question": "Which company is MS Mega Express Four produced by?", "gold": ["Schichau Seebeckwerft"], "pred": "Mega Express", "correct": false, "strict_correct": false}
+{"id": "P26:1", "question": "Who is Philip the Bold married to?", "gold": ["Margaret III, Countess of Flanders"], "pred": "Joan of Burgundy", "correct": false, "strict_correct": false}
+{"id": "P106:138", "question": "What kind of work does František Kupka do?", "gold": ["graphic designer"], "pred": "Abstract painter", "correct": false, "strict_correct": false}
+{"id": "P176:520", "question": "Which company is Supermarine Sea Lion I produced by?", "gold": ["Supermarine"], "pred": "Supermarine", "correct": true, "strict_correct": true}
+{"id": "P106:420", "question": "What kind of work does Don Johnston do?", "gold": ["politician"], "pred": "Actor", "correct": false, "strict_correct": false}
+{"id": "P176:107", "question": "Which company is AIM-65 produced by?", "gold": ["Rockwell International"], "pred": "Raytheon", "correct": false, "strict_correct": false}
+{"id": "P131:163", "question": "Where is Leuk Daek District located?", "gold": ["Kandal Province"], "pred": "Phrae Province", "correct": false, "strict_correct": false}
+{"id": "P19:29", "question": "Where was Derrick Moore born?", "gold": ["Albany"], "pred": "New Orleans", "correct": false, "strict_correct": false}
+{"id": "P20:462", "question": "Where did William F. Coolbaugh die?", "gold": ["Chicago"], "pred": "New York", "correct": false, "strict_correct": false}
+{"id": "P20:963", "question": "Where did Bjørn G. Andersen die?", "gold": ["Asker"], "pred": "Oslo", "correct": false, "strict_correct": false}
+{"id": "P495:7", "question": "Which country was The Forester Sisters created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P159:762", "question": "Where is the headquarter of PSFC Chernomorets Burgas?", "gold": ["Burgas"], "pred": "Burgas", "correct": true, "strict_correct": true}
+{"id": "P127:184", "question": "Who owns Susquehanna?", "gold": ["Erie Railroad"], "pred": "Susquehanna River Authority", "correct": false, "strict_correct": false}
+{"id": "P740:132", "question": "Where was Westinghouse Electric Company founded?", "gold": ["Monroeville"], "pred": "Pittsburgh, Pennsylvania", "correct": false, "strict_correct": false}
+{"id": "P69:757", "question": "Where was Lev Vygotsky educated?", "gold": ["Moscow State University"], "pred": "Moscow", "correct": false, "strict_correct": false}
+{"id": "P112:174", "question": "Who founded Masco?", "gold": ["Alex Manoogian"], "pred": "William Masco", "correct": false, "strict_correct": false}
+{"id": "P136:294", "question": "What type of music does Panic! play?", "gold": ["puzzle video game"], "pred": "Alternative rock", "correct": false, "strict_correct": false}
+{"id": "P175:510", "question": "Who performed Boy George discography?", "gold": ["Boy George"], "pred": "Boy George", "correct": true, "strict_correct": true}
+{"id": "P170:397", "question": "Who was Evil Under the Sun created by?", "gold": ["Agatha Christie"], "pred": "David Ayer", "correct": false, "strict_correct": false}
+{"id": "P127:318", "question": "Who owns Vevey railway station?", "gold": ["Swiss Federal Railways"], "pred": "CFF", "correct": false, "strict_correct": false}
+{"id": "P136:72", "question": "What type of music does Bridget Kelly play?", "gold": ["pop music"], "pred": "Jazz", "correct": false, "strict_correct": false}
+{"id": "P413:600", "question": "What position does Brett Anderson play?", "gold": ["pitcher"], "pred": "Defensive midfielder", "correct": false, "strict_correct": false}
+{"id": "P175:799", "question": "Who performed 2002?", "gold": ["Tha Dogg Pound"], "pred": "The Cure", "correct": false, "strict_correct": false}
+{"id": "P176:931", "question": "Which company is Oldsmobile Starfire produced by?", "gold": ["General Motors"], "pred": "General Motors", "correct": true, "strict_correct": true}
+{"id": "P495:831", "question": "Which country was OutWeek created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P112:357", "question": "Who founded Strakka Racing?", "gold": ["Nick Leventis"], "pred": "Giancarlo Minardi", "correct": false, "strict_correct": false}
+{"id": "P407:477", "question": "Which language was Illallah written in?", "gold": ["English"], "pred": "Arabic", "correct": false, "strict_correct": false}
+{"id": "P264:615", "question": "What music label is In the Land of Hi-Fi with Julian Cannonball Adderley represented by?", "gold": ["EmArcy"], "pred": "Verve Records", "correct": false, "strict_correct": false}
+{"id": "P127:68", "question": "Who owns CBC Music?", "gold": ["Canadian Broadcasting Corporation"], "pred": "Canadian Broadcasting Corporation", "correct": true, "strict_correct": true}
+{"id": "P127:896", "question": "Who owns Wikiquote?", "gold": ["Wikimedia Foundation"], "pred": "Wikimedia Foundation", "correct": true, "strict_correct": true}
+{"id": "P170:586", "question": "Who was Portrait of Lorenzo Cybo created by?", "gold": ["Parmigianino"], "pred": "Giovanni Bellini", "correct": false, "strict_correct": false}
+{"id": "P19:295", "question": "Where was Bentley Mitchum born?", "gold": ["United States of America"], "pred": "Columbus, Ohio", "correct": false, "strict_correct": false}
+{"id": "P17:22", "question": "Which country is Bull Stone House located in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P413:427", "question": "What position does Doug Young play?", "gold": ["defenceman"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P127:255", "question": "Who owns Yahoo! Pipes?", "gold": ["Yahoo"], "pred": "Yahoo!", "correct": true, "strict_correct": true}
+{"id": "P112:445", "question": "Who founded Shanghai Jiao Tong University?", "gold": ["Sheng Xuanhuai"], "pred": "James Lick", "correct": false, "strict_correct": false}
+{"id": "P407:194", "question": "Which language was Bioconductor written in?", "gold": ["R"], "pred": "R", "correct": true, "strict_correct": true}
+{"id": "P20:804", "question": "Where did Mary Young die?", "gold": ["La Jolla"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P127:103", "question": "Who owns Burlingame Daily News?", "gold": ["MediaNews Group"], "pred": "Burlingame Press", "correct": false, "strict_correct": false}
+{"id": "P170:331", "question": "Who was Nick Freno: Licensed Teacher created by?", "gold": ["Marc Warren"], "pred": "Nick Freno", "correct": false, "strict_correct": false}
+{"id": "P264:501", "question": "What music label is Mellow represented by?", "gold": ["Muse Records"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P106:213", "question": "What kind of work does Maxwell Ayrton do?", "gold": ["architect"], "pred": "Architect", "correct": true, "strict_correct": true}
+{"id": "P50:239", "question": "Who is the author of Wicked: The Life and Times of the Wicked Witch of the West?", "gold": ["Gregory Maguire"], "pred": "David Gerrold", "correct": false, "strict_correct": false}
+{"id": "P17:97", "question": "Which country is Geleh Mahalleh located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P50:849", "question": "Who is the author of Germany is Our Problem?", "gold": ["Henry Morgenthau"], "pred": "Rainer Forst", "correct": false, "strict_correct": false}
+{"id": "P112:226", "question": "Who founded Barbizon school?", "gold": ["Jean-Baptiste Camille Corot"], "pred": "Jean-Baptiste-Camille Corot", "correct": false, "strict_correct": false}
+{"id": "P20:143", "question": "Where did Danilo Dolci die?", "gold": ["Trappeto"], "pred": "Bari", "correct": false, "strict_correct": false}
+{"id": "P50:605", "question": "Who is the author of Q?", "gold": ["Luther Blissett"], "pred": "David J. Schum", "correct": false, "strict_correct": false}
+{"id": "P19:642", "question": "Where was Paul Stringer born?", "gold": ["Gosford"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P413:191", "question": "What position does Michael Madsen play?", "gold": ["goaltender"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P175:711", "question": "Who performed Drive Through Charisma?", "gold": ["The Fauves"], "pred": "The Black Eyed Peas", "correct": false, "strict_correct": false}
+{"id": "P50:277", "question": "Who is the author of Extensa?", "gold": ["Jacek Dukaj"], "pred": "Giovanni Battista Vico", "correct": false, "strict_correct": false}
+{"id": "P175:164", "question": "Who performed Sycamore Meadows?", "gold": ["Butch Walker"], "pred": "The Band", "correct": false, "strict_correct": false}
+{"id": "P19:345", "question": "Where was Suzanne Berne born?", "gold": ["Washington, D.C."], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P413:33", "question": "What position does Khurelbaataryn Tsend-Ayush play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P131:637", "question": "Where is Puduvayal located?", "gold": ["Sivaganga District"], "pred": "Kannur district", "correct": false, "strict_correct": false}
+{"id": "P106:866", "question": "What kind of work does V. Navaratnam do?", "gold": ["politician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P413:284", "question": "What position does Phil Hardy play?", "gold": ["defender"], "pred": "Defender", "correct": true, "strict_correct": true}
+{"id": "P176:156", "question": "Which company is Sony NEX-7 produced by?", "gold": ["Sony"], "pred": "Sony", "correct": true, "strict_correct": true}
+{"id": "P159:172", "question": "Where is the headquarter of Studio Proteus?", "gold": ["San Francisco"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P407:109", "question": "Which language was Codex Sangallensis 48 written in?", "gold": ["Latin"], "pred": "Latin", "correct": true, "strict_correct": true}
+{"id": "P175:533", "question": "Who performed Room Service?", "gold": ["The Oak Ridge Boys"], "pred": "The Kinks", "correct": false, "strict_correct": false}
+{"id": "P276:42", "question": "Where is Gowbarrow Fell located?", "gold": ["Lake District"], "pred": "Cumbria", "correct": false, "strict_correct": false}
+{"id": "P36:430", "question": "What is the capital of Znojmo District?", "gold": ["Znojmo"], "pred": "Znojmo", "correct": true, "strict_correct": true}
+{"id": "P264:955", "question": "What music label is Jozef Cleber represented by?", "gold": ["Phonogram"], "pred": "Universal Music Group", "correct": false, "strict_correct": false}
+{"id": "P175:738", "question": "Who performed Oh Land?", "gold": ["Oh Land"], "pred": "Oh Land", "correct": true, "strict_correct": true}
+{"id": "P413:606", "question": "What position does Stewart Malgunas play?", "gold": ["defenceman"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P50:338", "question": "Who is the author of The Horror at Red Hook?", "gold": ["H. P. Lovecraft"], "pred": "Robert W. Chambers", "correct": false, "strict_correct": false}
+{"id": "P20:877", "question": "Where did Joan Cooper die?", "gold": ["Hayfield"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P19:645", "question": "Where was Radu Tudoran born?", "gold": ["Blejoi"], "pred": "Bucharest", "correct": false, "strict_correct": false}
+{"id": "P131:167", "question": "Where is Pirabad located?", "gold": ["Zhan Rural District"], "pred": "Iran", "correct": false, "strict_correct": false}
+{"id": "P26:52", "question": "Who is Michael Wynn-Jones married to?", "gold": ["Delia Smith"], "pred": "Liz Wynn-Jones", "correct": false, "strict_correct": false}
+{"id": "P50:187", "question": "Who is the author of The Newton Letter?", "gold": ["John Banville"], "pred": "John Newton", "correct": false, "strict_correct": false}
+{"id": "P264:239", "question": "What music label is They Will Return represented by?", "gold": ["Spinefarm Records"], "pred": "Rise Records", "correct": false, "strict_correct": false}
+{"id": "P112:412", "question": "Who founded Amblimation?", "gold": ["Steven Spielberg"], "pred": "Jim Henson", "correct": false, "strict_correct": false}
+{"id": "P127:513", "question": "Who owns Shine TV?", "gold": ["21st Century Fox"], "pred": "Shine Media", "correct": false, "strict_correct": false}
+{"id": "P69:711", "question": "Where was Navin Dissanayake educated?", "gold": ["Royal College, Colombo"], "pred": "University of Ceylon", "correct": false, "strict_correct": false}
+{"id": "P69:654", "question": "Where was David Keynes Hill educated?", "gold": ["Highgate School"], "pred": "Eton College", "correct": false, "strict_correct": false}
+{"id": "P26:774", "question": "Who is Lady Cynthia Mosley married to?", "gold": ["Oswald Mosley"], "pred": "Sir John Mosley", "correct": false, "strict_correct": false}
+{"id": "P20:167", "question": "Where did Lou Finney die?", "gold": ["LaFayette"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P495:593", "question": "Which country was Group Sex created in?", "gold": ["United States of America"], "pred": "United Kingdom", "correct": false, "strict_correct": false}
+{"id": "P26:679", "question": "Who is Sarah Lyttelton, Baroness Lyttelton married to?", "gold": ["William Lyttelton, 3rd Baron Lyttelton"], "pred": "Charles Lyttelton", "correct": false, "strict_correct": false}
+{"id": "P36:187", "question": "What is the capital of Cristóbal Rojas?", "gold": ["Charallave"], "pred": "Cristóbal Rojas", "correct": false, "strict_correct": false}
+{"id": "P407:468", "question": "Which language was Proto-Indo-European nominals written in?", "gold": ["Proto-Indo-European"], "pred": "Proto-Indo-European", "correct": true, "strict_correct": true}
+{"id": "P800:52", "question": "What is Ahn Eak-tai famous for?", "gold": ["Aegukga"], "pred": "Founding the Korean independence movement", "correct": false, "strict_correct": false}
+{"id": "P112:33", "question": "Who founded Lone Star Brewing Company?", "gold": ["Adolphus Busch"], "pred": "John and Bill Hargrove", "correct": false, "strict_correct": false}
+{"id": "P50:716", "question": "Who is the author of Hornblower and the Crisis?", "gold": ["C. S. Forester"], "pred": "C.S. Forester", "correct": false, "strict_correct": false}
+{"id": "P69:512", "question": "Where was Tomasz Zan educated?", "gold": ["Vilnius University"], "pred": "University of Warsaw", "correct": false, "strict_correct": false}
+{"id": "P20:6", "question": "Where did Innocent IV die?", "gold": ["Naples"], "pred": "Viterbo", "correct": false, "strict_correct": false}
+{"id": "P69:246", "question": "Where was Aslan Gahramanly educated?", "gold": ["Baku State University"], "pred": "Moscow State University", "correct": false, "strict_correct": false}
+{"id": "P276:824", "question": "Where is Clydebank Blitz located?", "gold": ["Clydebank"], "pred": "Clydebank", "correct": true, "strict_correct": true}
+{"id": "P176:864", "question": "Which company is CH 100 Mono-Z produced by?", "gold": ["Zenair"], "pred": "Chugai Pharmaceutical", "correct": false, "strict_correct": false}
+{"id": "P495:275", "question": "Which country was The Fear of Being Alone created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P36:760", "question": "What is the capital of Fond du Lac County?", "gold": ["Fond du Lac"], "pred": "Fond du Lac", "correct": true, "strict_correct": true}
+{"id": "P131:501", "question": "Where is Aliyanilai located?", "gold": ["Tamil Nadu", "Pudukkottai district"], "pred": "Kandy", "correct": false, "strict_correct": false}
+{"id": "P19:465", "question": "Where was John Orton born?", "gold": ["Santa Cruz"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P264:645", "question": "What music label is All Things in Time represented by?", "gold": ["Philadelphia International Records"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P40:385", "question": "Who is Þrúðgelmir's child?", "gold": ["Bergelmir"], "pred": "Þráinn", "correct": false, "strict_correct": false}
+{"id": "P176:986", "question": "Which company is Paddy Whiskey produced by?", "gold": ["Irish Distillers"], "pred": "Bacardi", "correct": false, "strict_correct": false}
+{"id": "P276:514", "question": "Where is Lega Lombardo Veneta located?", "gold": ["Northern Italy"], "pred": "Lombardy and Veneto", "correct": false, "strict_correct": false}
+{"id": "P127:910", "question": "Who owns Dornakal Junction railway station?", "gold": ["Indian Railways"], "pred": "Indian Railways", "correct": true, "strict_correct": true}
+{"id": "P413:8", "question": "What position does Ross Cockrell play?", "gold": ["cornerback"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P495:886", "question": "Which country was The Format created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P495:752", "question": "Which country was The B.S. of A. with Brian Sack created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P170:449", "question": "Who was The Dauphin's Entry Into Paris created by?", "gold": ["Jean Auguste Dominique Ingres"], "pred": "Jean-Baptiste-Camille Corot", "correct": false, "strict_correct": false}
+{"id": "P740:447", "question": "Where was MSC Industrial Direct founded?", "gold": ["New York City"], "pred": "New York", "correct": false, "strict_correct": false}
+{"id": "P175:33", "question": "Who performed Freddie Jackson discography?", "gold": ["Freddie Jackson"], "pred": "Freddie Jackson", "correct": true, "strict_correct": true}
+{"id": "P276:821", "question": "Where is Bijeljina massacre located?", "gold": ["Bijeljina"], "pred": "Bosnia and Herzegovina", "correct": false, "strict_correct": false}
+{"id": "P127:0", "question": "Who owns Mompesson House?", "gold": ["National Trust"], "pred": "The National Trust", "correct": true, "strict_correct": true}
+{"id": "P17:887", "question": "Which country is Tătârlaua River located in?", "gold": ["Romania"], "pred": "Romania", "correct": true, "strict_correct": true}
+{"id": "P413:786", "question": "What position does Pim Bouwman play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P36:161", "question": "What is the capital of Osijek Oblast?", "gold": ["Osijek"], "pred": "Osijek", "correct": true, "strict_correct": true}
+{"id": "P176:991", "question": "Which company is Fiat Idea produced by?", "gold": ["Fiat"], "pred": "Fiat Chrysler Automobiles", "correct": true, "strict_correct": false}
+{"id": "P50:120", "question": "Who is the author of Lucky Starr series?", "gold": ["Isaac Asimov"], "pred": "L. Sprague de Camp", "correct": false, "strict_correct": false}
+{"id": "P40:341", "question": "Who is Debby Boone's child?", "gold": ["Tessa Ferrer"], "pred": "Katie Boone", "correct": false, "strict_correct": false}
+{"id": "P413:353", "question": "What position does Tengku Mushadad play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P69:842", "question": "Where was Johann Wilhelm Baier educated?", "gold": ["Ehemaliges Melanchthon-Gymnasium in Altdorf bei Nürnberg"], "pred": "University of Jena", "correct": false, "strict_correct": false}
+{"id": "P50:234", "question": "Who is the author of Do Not Ask What Good We Do?", "gold": ["Robert Draper"], "pred": "John H. H. H.", "correct": false, "strict_correct": false}
+{"id": "P26:293", "question": "Who is Buffy Sainte-Marie married to?", "gold": ["Jack Nitzsche"], "pred": "John D. McCall", "correct": false, "strict_correct": false}
+{"id": "P131:565", "question": "Where is Hammoon located?", "gold": ["North Dorset"], "pred": "South Korea", "correct": false, "strict_correct": false}
+{"id": "P170:600", "question": "Who was Pop Tatari created by?", "gold": ["Boredoms"], "pred": "Giovanni Battista Tiepolo", "correct": false, "strict_correct": false}
+{"id": "P175:268", "question": "Who performed Funkadelic?", "gold": ["Funkadelic"], "pred": "George Clinton", "correct": false, "strict_correct": false}
+{"id": "P40:324", "question": "Who is Iris Wedgwood's child?", "gold": ["Veronica Wedgwood"], "pred": "Eleanor", "correct": false, "strict_correct": false}
+{"id": "P136:108", "question": "What type of music does Heroes of Horror play?", "gold": ["role-playing game"], "pred": "Death metal", "correct": false, "strict_correct": false}
+{"id": "P413:880", "question": "What position does John Carney play?", "gold": ["placekicker"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P136:588", "question": "What type of music does Vincenzo Volpe play?", "gold": ["genre painting"], "pred": "Classical music", "correct": false, "strict_correct": false}
+{"id": "P20:62", "question": "Where did Lorenzo Gafà die?", "gold": ["Birgu"], "pred": "Palermo", "correct": false, "strict_correct": false}
+{"id": "P40:954", "question": "Who is Juba II's child?", "gold": ["Ptolemy of Mauretania"], "pred": "Ptolemy of Mauretania", "correct": true, "strict_correct": true}
+{"id": "P20:884", "question": "Where did Bernard Faÿ die?", "gold": ["Tours"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P407:96", "question": "Which language was Bananas written in?", "gold": ["English"], "pred": "English", "correct": true, "strict_correct": true}
+{"id": "P17:27", "question": "Which country is Saidpur, Kotli located in?", "gold": ["Pakistan"], "pred": "Pakistan", "correct": true, "strict_correct": true}
+{"id": "P413:672", "question": "What position does Moustapha Choukri play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P413:394", "question": "What position does Ismail Mohamed play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P407:51", "question": "Which language was Ryan written in?", "gold": ["English", "Irish"], "pred": "C", "correct": false, "strict_correct": false}
+{"id": "P112:444", "question": "Who founded Hyundai Engineering and Construction?", "gold": ["Chung Ju-yung"], "pred": "Chung Ju-yung", "correct": true, "strict_correct": true}
+{"id": "P175:0", "question": "Who performed Don't Take It Away?", "gold": ["Conway Twitty"], "pred": "The Kinks", "correct": false, "strict_correct": false}
+{"id": "P264:866", "question": "What music label is Olly Murs represented by?", "gold": ["Epic"], "pred": "Sony Music UK", "correct": false, "strict_correct": false}
+{"id": "P170:101", "question": "Who was Indianapolis Island created by?", "gold": ["Andrea Zittel"], "pred": "William Henry Harrison", "correct": false, "strict_correct": false}
+{"id": "P50:461", "question": "Who is the author of The Year's Best Fantasy Stories?", "gold": ["Lin Carter"], "pred": "David G. Hartwell", "correct": false, "strict_correct": false}
+{"id": "P159:171", "question": "Where is the headquarter of Enfora?", "gold": ["Richardson"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P264:656", "question": "What music label is Welcome to Secret Time represented by?", "gold": ["Sony Music Entertainment Japan"], "pred": "Rise Records", "correct": false, "strict_correct": false}
+{"id": "P69:908", "question": "Where was Maya Bulgakovа educated?", "gold": ["Gerasimov Institute of Cinematography"], "pred": "Moscow State University", "correct": false, "strict_correct": false}
+{"id": "P26:755", "question": "Who is Ilia Kulik married to?", "gold": ["Ekaterina Gordeeva"], "pred": "Vladimir Kulik", "correct": false, "strict_correct": false}
+{"id": "P17:958", "question": "Which country is Bakhti-ye Bala located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P176:469", "question": "Which company is Texas Star Flyer produced by?", "gold": ["Funtime"], "pred": "Mack Rides", "correct": false, "strict_correct": false}
+{"id": "P26:711", "question": "Who is Pujie married to?", "gold": ["Hiro Saga"], "pred": "Wang Xiaoyu", "correct": false, "strict_correct": false}
+{"id": "P19:41", "question": "Where was Keith Richard born?", "gold": ["Baton Rouge"], "pred": "Birmingham, England", "correct": false, "strict_correct": false}
+{"id": "P50:650", "question": "Who is the author of Gospel of Luke?", "gold": ["Luke the Evangelist"], "pred": "Luke", "correct": false, "strict_correct": false}
+{"id": "P20:440", "question": "Where did Frank Lenz die?", "gold": ["Turkey"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P40:820", "question": "Who is Liu Shan's child?", "gold": ["Liu Xuan"], "pred": "Liu Shan", "correct": false, "strict_correct": false}
+{"id": "P69:55", "question": "Where was Mehmet Ali Şahin educated?", "gold": ["Istanbul University"], "pred": "University of Ulm", "correct": false, "strict_correct": false}
+{"id": "P69:85", "question": "Where was Talbot Dilworth-Harrison educated?", "gold": ["Ripon College Cuddesdon", "Keble College"], "pred": "University of Pennsylvania", "correct": false, "strict_correct": false}
+{"id": "P407:429", "question": "Which language was 1888 written in?", "gold": ["English"], "pred": "English", "correct": true, "strict_correct": true}
+{"id": "P495:554", "question": "Which country was Primal Scream created in?", "gold": ["United States of America"], "pred": "United Kingdom", "correct": false, "strict_correct": false}
+{"id": "P276:797", "question": "Where is Bosnian-Herzegovinian Film Festival located?", "gold": ["New York City"], "pred": "Sarajevo", "correct": false, "strict_correct": false}
+{"id": "P740:418", "question": "Where was Opal Butterfly founded?", "gold": ["Oxfordshire"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P264:288", "question": "What music label is Sheik Yerbouti represented by?", "gold": ["Zappa Records"], "pred": "Def Jam Recordings", "correct": false, "strict_correct": false}
+{"id": "P26:805", "question": "Who is Fiorella Kostoris married to?", "gold": ["Tommaso Padoa-Schioppa"], "pred": "Giorgio Costoris", "correct": false, "strict_correct": false}
+{"id": "P50:201", "question": "Who is the author of Arcades Project?", "gold": ["Walter Benjamin"], "pred": "Walter Benjamin", "correct": true, "strict_correct": true}
+{"id": "P276:134", "question": "Where is Ohio State University, Mansfield Campus located?", "gold": ["Mansfield"], "pred": "Mansfield, Ohio", "correct": true, "strict_correct": false}
+{"id": "P36:515", "question": "What is the capital of canton of Grand-Couronne?", "gold": ["Grand-Couronne"], "pred": "Grand-Couronne", "correct": true, "strict_correct": true}
+{"id": "P136:583", "question": "What type of music does Realms of the Elves play?", "gold": ["fantasy"], "pred": "Power metal", "correct": false, "strict_correct": false}
+{"id": "P136:182", "question": "What type of music does Paul Humphrey play?", "gold": ["jazz"], "pred": "Jazz", "correct": true, "strict_correct": true}
+{"id": "P136:855", "question": "What type of music does Lee Jeong-hyeon play?", "gold": ["K-pop"], "pred": "K-pop", "correct": true, "strict_correct": true}
+{"id": "P136:513", "question": "What type of music does Java Heat play?", "gold": ["action film"], "pred": "Hard rock", "correct": false, "strict_correct": false}
+{"id": "P264:201", "question": "What music label is Linda Davis represented by?", "gold": ["Liberty"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P131:814", "question": "Where is Grens located?", "gold": ["Canton of Vaud", "Nyon District"], "pred": "Grens, Saskatchewan", "correct": false, "strict_correct": false}
+{"id": "P36:336", "question": "What is the capital of Caucasian Albania?", "gold": ["Qabala"], "pred": "Dvin", "correct": false, "strict_correct": false}
+{"id": "P131:760", "question": "Where is Pine Apple located?", "gold": ["Wilcox County"], "pred": "Pineapple, New South Wales", "correct": false, "strict_correct": false}
+{"id": "P276:381", "question": "Where is The Lovers located?", "gold": ["Lynden Sculpture Garden"], "pred": "Beverly Hills", "correct": false, "strict_correct": false}
+{"id": "P159:534", "question": "Where is the headquarter of BTS Group?", "gold": ["Stockholm"], "pred": "Seoul", "correct": false, "strict_correct": false}
+{"id": "P176:193", "question": "Which company is Una-class submarine produced by?", "gold": ["Brodosplit"], "pred": "Kiel Shipyard", "correct": false, "strict_correct": false}
+{"id": "P127:886", "question": "Who owns SK Telecom?", "gold": ["SK Group"], "pred": "SK Group", "correct": true, "strict_correct": true}
+{"id": "P26:962", "question": "Who is Euphrosyne Doukaina Kamatera married to?", "gold": ["Alexios III Angelos"], "pred": "John Doukas", "correct": false, "strict_correct": false}
+{"id": "P159:285", "question": "Where is the headquarter of British American Tobacco Bangladesh Company Limited?", "gold": ["Dhaka"], "pred": "Dhaka", "correct": true, "strict_correct": true}
+{"id": "P495:111", "question": "Which country was RGD-5 created in?", "gold": ["Soviet Union"], "pred": "Russia", "correct": false, "strict_correct": false}
+{"id": "P495:223", "question": "Which country was The First Night created in?", "gold": ["United States of America"], "pred": "United Kingdom", "correct": false, "strict_correct": false}
+{"id": "P276:783", "question": "Where is Battle of Castillon located?", "gold": ["Castillon-la-Bataille"], "pred": "Castillon", "correct": false, "strict_correct": false}
+{"id": "P26:97", "question": "Who is Kamila Andini married to?", "gold": ["Ifa Isfansyah"], "pred": "Rian Verhoeven", "correct": false, "strict_correct": false}
+{"id": "P495:741", "question": "Which country was Pitar Ason created in?", "gold": ["Bangladesh"], "pred": "Greece", "correct": false, "strict_correct": false}
+{"id": "P106:497", "question": "What kind of work does Paavo Susitaival do?", "gold": ["politician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P800:95", "question": "What is Rudolf Emanuel Jacobsen famous for?", "gold": ["1914 Jubilee Exhibition"], "pred": "German chemist", "correct": false, "strict_correct": false}
+{"id": "P136:835", "question": "What type of music does Ethel Smyth play?", "gold": ["opera"], "pred": "Classical music", "correct": false, "strict_correct": false}
+{"id": "P131:679", "question": "Where is Baniachang Upazila located?", "gold": ["Habiganj District"], "pred": "Rangamati District", "correct": false, "strict_correct": false}
+{"id": "P17:868", "question": "Which country is Central District located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P175:914", "question": "Who performed Bye Bye Babylon?", "gold": ["Cryoshell"], "pred": "The Cure", "correct": false, "strict_correct": false}
+{"id": "P19:312", "question": "Where was Horacio Elizondo born?", "gold": ["Quilmes"], "pred": "San Juan, Puerto Rico", "correct": false, "strict_correct": false}
+{"id": "P131:874", "question": "Where is Zennor Quoit located?", "gold": ["Zennor"], "pred": "Cornwall", "correct": false, "strict_correct": false}
+{"id": "P106:564", "question": "What kind of work does Nicole Bourke do?", "gold": ["novelist"], "pred": "Journalist", "correct": false, "strict_correct": false}
+{"id": "P136:107", "question": "What type of music does Chris Laurence play?", "gold": ["jazz"], "pred": "Jazz", "correct": true, "strict_correct": true}
+{"id": "P264:436", "question": "What music label is One Day in Your Life represented by?", "gold": ["Motown"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P17:478", "question": "Which country is Larz Anderson Auto Museum located in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P131:376", "question": "Where is United States Post Office located?", "gold": ["New York"], "pred": "Washington, D.C.", "correct": false, "strict_correct": false}
+{"id": "P106:408", "question": "What kind of work does Roland Boyes do?", "gold": ["politician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P176:554", "question": "Which company is HTC Incredible S produced by?", "gold": ["HTC Corporation"], "pred": "HTC", "correct": false, "strict_correct": false}
+{"id": "P413:587", "question": "What position does June James play?", "gold": ["linebacker"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P264:405", "question": "What music label is Oh No represented by?", "gold": ["Stones Throw Records"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P740:184", "question": "Where was Dark Time Sunshine founded?", "gold": ["Seattle"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P276:505", "question": "Where is Charles River Reservation (Speedway)-Upper Basin Headquarters located?", "gold": ["Charles River Reservation"], "pred": "Boston, Massachusetts", "correct": false, "strict_correct": false}
+{"id": "P20:80", "question": "Where did Vincenzo Panormo die?", "gold": ["London"], "pred": "Naples", "correct": false, "strict_correct": false}
+{"id": "P170:63", "question": "Who was Ricochet Rabbit & Droop-a-Long created by?", "gold": ["Hanna-Barbera"], "pred": "George Herriman", "correct": false, "strict_correct": false}
+{"id": "P69:125", "question": "Where was David B. Haviland educated?", "gold": ["University of Minnesota", "Union College"], "pred": "University of Michigan", "correct": false, "strict_correct": false}
+{"id": "P40:368", "question": "Who is Nathan Bedford Forrest II's child?", "gold": ["Nathan Bedford Forrest III"], "pred": "Nathan Bedford Forrest III", "correct": true, "strict_correct": true}
+{"id": "P19:119", "question": "Where was Arthur Hayday born?", "gold": ["London"], "pred": "London", "correct": true, "strict_correct": true}
+{"id": "P26:3", "question": "Who is Francis Coleman married to?", "gold": ["Ann Beach"], "pred": "Linda Coleman", "correct": false, "strict_correct": false}
+{"id": "P413:651", "question": "What position does Dom DeCicco play?", "gold": ["linebacker"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P170:518", "question": "Who was Saint Jerome in Penitence created by?", "gold": ["Titian"], "pred": "Giovanni Battista Tiepolo", "correct": false, "strict_correct": false}
+{"id": "P50:72", "question": "Who is the author of Philosophy: Who Needs It?", "gold": ["Ayn Rand"], "pred": "John Dewey", "correct": false, "strict_correct": false}
+{"id": "P19:659", "question": "Where was Axel Chapelle born?", "gold": ["Colombes"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P740:252", "question": "Where was Servite Order founded?", "gold": ["Florence"], "pred": "Rome", "correct": false, "strict_correct": false}
+{"id": "P413:981", "question": "What position does Slavko Zagorac play?", "gold": ["defender"], "pred": "Defender", "correct": true, "strict_correct": true}
+{"id": "P19:516", "question": "Where was Elvyn Bowen born?", "gold": ["Llannon"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P264:554", "question": "What music label is Something Like Strangers represented by?", "gold": ["Sony BMG"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P136:800", "question": "What type of music does Have Rocket, Will Travel play?", "gold": ["comedy film", "science fiction film"], "pred": "Progressive rock", "correct": false, "strict_correct": false}
+{"id": "P17:203", "question": "Which country is Finnøy located in?", "gold": ["Norway"], "pred": "Norway", "correct": true, "strict_correct": true}
+{"id": "P264:925", "question": "What music label is Brothers Osborne represented by?", "gold": ["Capitol Records Nashville"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P800:21", "question": "What is Aristotile Fioravanti famous for?", "gold": ["Dormition Cathedral"], "pred": "Italian painter", "correct": false, "strict_correct": false}
+{"id": "P19:970", "question": "Where was Salvo D'Acquisto born?", "gold": ["Naples"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P40:634", "question": "Who is Roy Blunt's child?", "gold": ["Matt Blunt"], "pred": "Katie Blunt", "correct": false, "strict_correct": false}
+{"id": "P495:237", "question": "Which country was Made created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P20:342", "question": "Where did Paul Mauser die?", "gold": ["Oberndorf am Neckar"], "pred": "Munich", "correct": false, "strict_correct": false}
+{"id": "P136:239", "question": "What type of music does Haruna Iikubo play?", "gold": ["pop music"], "pred": "J-pop", "correct": false, "strict_correct": false}
+{"id": "P26:988", "question": "Who is Luke Bullen married to?", "gold": ["KT Tunstall"], "pred": "Katie Bullen", "correct": false, "strict_correct": false}
+{"id": "P17:42", "question": "Which country is Western Province located in?", "gold": ["Australia"], "pred": "Sri Lanka", "correct": false, "strict_correct": false}
+{"id": "P40:606", "question": "Who is Francis Burdett's child?", "gold": ["Francis Burdett"], "pred": "Francis Burdett", "correct": true, "strict_correct": true}
+{"id": "P36:702", "question": "What is the capital of Kadamba Dynasty?", "gold": ["Banavasi"], "pred": "Banasura", "correct": false, "strict_correct": false}
+{"id": "P176:133", "question": "Which company is A-17 produced by?", "gold": ["Northrop"], "pred": "A-17", "correct": false, "strict_correct": false}
+{"id": "P800:195", "question": "What is Horace famous for?", "gold": ["Ars Poetica"], "pred": "Roman poet", "correct": false, "strict_correct": false}
+{"id": "P413:63", "question": "What position does Bill Gadsby play?", "gold": ["defenceman"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P20:135", "question": "Where did Pigneau de Behaine die?", "gold": ["Cochinchina"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P127:525", "question": "Who owns The Forum of Fargo-Moorhead?", "gold": ["Forum Communications"], "pred": "Fargo-Moorhead Convention and Visitors Bureau", "correct": false, "strict_correct": false}
+{"id": "P50:760", "question": "Who is the author of Brilliance of the Moon?", "gold": ["Gillian Rubinstein"], "pred": "Yi Xian", "correct": false, "strict_correct": false}
+{"id": "P127:670", "question": "Who owns Sarnia railway station?", "gold": ["Via Rail"], "pred": "Canadian National Railway", "correct": false, "strict_correct": false}
+{"id": "P26:959", "question": "Who is Emperor Shirakawa married to?", "gold": ["Fujiwara no Kenshi"], "pred": "Empress Teishi", "correct": false, "strict_correct": false}
+{"id": "P69:343", "question": "Where was Martin Henry Dawson educated?", "gold": ["McGill University"], "pred": "Trinity College, Oxford", "correct": false, "strict_correct": false}
+{"id": "P26:498", "question": "Who is Isabella of Portugal married to?", "gold": ["Charles V"], "pred": "John II of Portugal", "correct": false, "strict_correct": false}
+{"id": "P40:560", "question": "Who is Suleiman the Magnificent's child?", "gold": ["Mihrimah Sultan", "Selim II"], "pred": "Selim I", "correct": false, "strict_correct": false}
+{"id": "P50:246", "question": "Who is the author of A Perfect Day for Bananafish?", "gold": ["J. D. Salinger"], "pred": "John F. Kennedy", "correct": false, "strict_correct": false}
+{"id": "P740:244", "question": "Where was Van Hool founded?", "gold": ["Lier"], "pred": "Antwerp", "correct": false, "strict_correct": false}
+{"id": "P106:191", "question": "What kind of work does John James Oddy do?", "gold": ["politician"], "pred": "Archaeologist", "correct": false, "strict_correct": false}
+{"id": "P175:253", "question": "Who performed Raymond Langston?", "gold": ["Laurence Fishburne"], "pred": "Michael J. Pollard", "correct": false, "strict_correct": false}
+{"id": "P50:157", "question": "Who is the author of Knockdown?", "gold": ["Alesha Dixon", "Xenomania"], "pred": "John Lanchester", "correct": false, "strict_correct": false}
+{"id": "P175:255", "question": "Who performed Äppelknyckarjazz?", "gold": ["Movits!"], "pred": "Lars Gårdh", "correct": false, "strict_correct": false}
+{"id": "P276:916", "question": "Where is Carnival of Limoux located?", "gold": ["Limoux"], "pred": "Limoux, France", "correct": true, "strict_correct": false}
+{"id": "P127:274", "question": "Who owns Riverside Station?", "gold": ["OC Transpo"], "pred": "Metropolitan Transportation Authority", "correct": false, "strict_correct": false}
+{"id": "P26:777", "question": "Who is Atia married to?", "gold": ["Lucius Marcius Philippus"], "pred": "Prince Muhammad", "correct": false, "strict_correct": false}
+{"id": "P170:678", "question": "Who was Crucifixion, seen from the Cross created by?", "gold": ["James Tissot"], "pred": "Giovanni Battista Tiepolo", "correct": false, "strict_correct": false}
+{"id": "P106:474", "question": "What kind of work does Danny Breaks do?", "gold": ["record producer", "disc jockey"], "pred": "Music", "correct": false, "strict_correct": false}
+{"id": "P176:802", "question": "Which company is Brennabor Typ C produced by?", "gold": ["Brennabor"], "pred": "Brennabor", "correct": true, "strict_correct": true}
+{"id": "P106:311", "question": "What kind of work does Benny Yau do?", "gold": ["television presenter"], "pred": "Actor", "correct": false, "strict_correct": false}
+{"id": "P17:608", "question": "Which country is Casselman railway station located in?", "gold": ["Canada"], "pred": "Canada", "correct": true, "strict_correct": true}
+{"id": "P170:850", "question": "Who was You've Got a Friend created by?", "gold": ["Jason Goldberg"], "pred": "Carole King", "correct": false, "strict_correct": false}
+{"id": "P20:132", "question": "Where did Praxedes die?", "gold": ["Rome"], "pred": "Jerusalem", "correct": false, "strict_correct": false}
+{"id": "P175:351", "question": "Who performed Deborah Fiderer?", "gold": ["Lily Tomlin"], "pred": "Linda Lavin", "correct": false, "strict_correct": false}
+{"id": "P69:938", "question": "Where was Alison Simmons educated?", "gold": ["Bucknell University"], "pred": "University of California, Berkeley", "correct": false, "strict_correct": false}
+{"id": "P106:102", "question": "What kind of work does François Spoerry do?", "gold": ["architect"], "pred": "Architect", "correct": true, "strict_correct": true}
+{"id": "P36:322", "question": "What is the capital of arrondissement of Brignoles?", "gold": ["Brignoles"], "pred": "Brignoles", "correct": true, "strict_correct": true}
+{"id": "P127:414", "question": "Who owns Gare de Niversac?", "gold": ["SNCF"], "pred": "SNCF", "correct": true, "strict_correct": true}
+{"id": "P159:385", "question": "Where is the headquarter of TelstraClear?", "gold": ["Auckland"], "pred": "Sydney", "correct": false, "strict_correct": false}
+{"id": "P264:834", "question": "What music label is Rhythm and Booze represented by?", "gold": ["Suburban Noize Records"], "pred": "Rhythm and Booze", "correct": false, "strict_correct": false}
+{"id": "P20:936", "question": "Where did Leonhard Lechner die?", "gold": ["Stuttgart"], "pred": "Vienna", "correct": false, "strict_correct": false}
+{"id": "P36:674", "question": "What is the capital of Malaya?", "gold": ["Kuala Lumpur"], "pred": "Kuala Lumpur", "correct": true, "strict_correct": true}
+{"id": "P19:983", "question": "Where was Herbert Ames born?", "gold": ["Montreal"], "pred": "Boston, Massachusetts", "correct": false, "strict_correct": false}
+{"id": "P740:398", "question": "Where was Paper Lions founded?", "gold": ["Belfast"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P106:280", "question": "What kind of work does Jessica Cauffiel do?", "gold": ["actor"], "pred": "Actress", "correct": false, "strict_correct": false}
+{"id": "P176:364", "question": "Which company is Olympus µ 1030 SW produced by?", "gold": ["Olympus"], "pred": "Olympus", "correct": true, "strict_correct": true}
+{"id": "P131:729", "question": "Where is Walmsgate located?", "gold": ["East Lindsey"], "pred": "Walmsley", "correct": false, "strict_correct": false}
+{"id": "P175:312", "question": "Who performed Sukiyanen, Osaka/Oh! Enka/Mugendai?", "gold": ["Kanjani Eight"], "pred": "Yūko Tanaka", "correct": false, "strict_correct": false}
+{"id": "P413:210", "question": "What position does Brandon Webb play?", "gold": ["pitcher"], "pred": "Pitcher", "correct": true, "strict_correct": true}
+{"id": "P159:937", "question": "Where is the headquarter of Nippon Cultural Broadcasting?", "gold": ["Tokyo", "Minato-ku"], "pred": "Tokyo", "correct": true, "strict_correct": true}
+{"id": "P69:974", "question": "Where was Liz McInnes educated?", "gold": ["University of Surrey", "University of Oxford"], "pred": "University of Toronto", "correct": false, "strict_correct": false}
+{"id": "P413:52", "question": "What position does Juan Pablo Carrasco play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P69:166", "question": "Where was Arthur Eisen educated?", "gold": ["Moscow Conservatory"], "pred": "University of Chicago", "correct": false, "strict_correct": false}
+{"id": "P175:814", "question": "Who performed Party to Damascus?", "gold": ["Missy Elliott", "Alona Tal", "Wyclef Jean"], "pred": "The Kinks", "correct": false, "strict_correct": false}
+{"id": "P276:580", "question": "Where is 2004 Ryder Cup located?", "gold": ["Oakland Hills Country Club"], "pred": "Beverly Hills, California", "correct": false, "strict_correct": false}
+{"id": "P176:264", "question": "Which company is USS McKee produced by?", "gold": ["Consolidated Steel Corporation"], "pred": "General Dynamics", "correct": false, "strict_correct": false}
+{"id": "P19:489", "question": "Where was Robert Frederick Collins born?", "gold": ["New Orleans"], "pred": "Baltimore, Maryland", "correct": false, "strict_correct": false}
+{"id": "P19:611", "question": "Where was Alokranjan Dasgupta born?", "gold": ["Kolkata"], "pred": "Kolkata", "correct": true, "strict_correct": true}
+{"id": "P40:486", "question": "Who is Sartaq Khan's child?", "gold": ["Ulaghchi"], "pred": "Sultan Khan", "correct": false, "strict_correct": false}
+{"id": "P159:316", "question": "Where is the headquarter of Corio?", "gold": ["Utrecht"], "pred": "Corio, Victoria", "correct": false, "strict_correct": false}
+{"id": "P131:12", "question": "Where is Lavon located?", "gold": ["Collin County"], "pred": "Kibbutz", "correct": false, "strict_correct": false}
+{"id": "P264:963", "question": "What music label is Godsville represented by?", "gold": ["Diggin' in the Crates Crew"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P740:217", "question": "Where was Wings founded?", "gold": ["South Korea"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P26:22", "question": "Who is Wolfgang Kieling married to?", "gold": ["Gisela Uhlen"], "pred": "Annette Kieling", "correct": false, "strict_correct": false}
+{"id": "P127:578", "question": "Who owns pyxis of al-Mughira?", "gold": ["Louvre Museum"], "pred": "Abd al-Malik ibn Marwan", "correct": false, "strict_correct": false}
+{"id": "P495:892", "question": "Which country was God Loves Uganda created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P50:397", "question": "Who is the author of The Cattle King?", "gold": ["Ion Idriess"], "pred": "John Steinbeck", "correct": false, "strict_correct": false}
+{"id": "P69:623", "question": "Where was Joe Wood educated?", "gold": ["Rice University"], "pred": "University of Michigan", "correct": false, "strict_correct": false}
+{"id": "P175:504", "question": "Who performed The Boys Are Back in Town: Live in Australia?", "gold": ["Thin Lizzy"], "pred": "Thin Lizzy", "correct": true, "strict_correct": true}
+{"id": "P50:350", "question": "Who is the author of The Merry Men and Other Tales and Fables?", "gold": ["Robert Louis Stevenson"], "pred": "John Galsworthy", "correct": false, "strict_correct": false}
+{"id": "P20:109", "question": "Where did Lauge Koch die?", "gold": ["Copenhagen"], "pred": "Copenhagen", "correct": true, "strict_correct": true}
+{"id": "P176:442", "question": "Which company is Robotron Z1013 produced by?", "gold": ["VEB Robotron"], "pred": "Robotron", "correct": false, "strict_correct": false}
+{"id": "P106:948", "question": "What kind of work does Daniel Cameron do?", "gold": ["politician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P413:984", "question": "What position does Pasquale Foggia play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P413:755", "question": "What position does Bobby Hooper play?", "gold": ["point guard"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P131:321", "question": "Where is Farim Rural District located?", "gold": ["Dodangeh District"], "pred": "Farim County", "correct": false, "strict_correct": false}
+{"id": "P176:760", "question": "Which company is Orenco IL-1 produced by?", "gold": ["Orenco"], "pred": "Orenco", "correct": true, "strict_correct": true}
+{"id": "P136:776", "question": "What type of music does Leo the Last play?", "gold": ["comedy-drama"], "pred": "Heavy metal", "correct": false, "strict_correct": false}
+{"id": "P69:674", "question": "Where was Robert Jameson educated?", "gold": ["University of Edinburgh"], "pred": "University of Glasgow", "correct": false, "strict_correct": false}
+{"id": "P175:203", "question": "Who performed The Heart and Difference Maker?", "gold": ["Needtobreathe"], "pred": "The Black Eyed Peas", "correct": false, "strict_correct": false}
+{"id": "P495:127", "question": "Which country was Seatrain created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P40:403", "question": "Who is Chen Qun's child?", "gold": ["Chen Tai"], "pred": "Chen Shu", "correct": false, "strict_correct": false}
+{"id": "P19:530", "question": "Where was Cláudio Botelho born?", "gold": ["Araguari"], "pred": "Lisbon", "correct": false, "strict_correct": false}
+{"id": "P69:840", "question": "Where was David López-Zubero educated?", "gold": ["University of Florida"], "pred": "University of the Basque Country", "correct": false, "strict_correct": false}
+{"id": "P495:626", "question": "Which country was Two Tickets to Paradise created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P17:484", "question": "Which country is Podstijena located in?", "gold": ["Bosnia and Herzegovina"], "pred": "Croatia", "correct": false, "strict_correct": false}
+{"id": "P159:587", "question": "Where is the headquarter of Kombiverkehr?", "gold": ["Frankfurt"], "pred": "Munich", "correct": false, "strict_correct": false}
+{"id": "P176:712", "question": "Which company is MQM-42 Redhead produced by?", "gold": ["North American Aviation"], "pred": "General Dynamics", "correct": false, "strict_correct": false}
+{"id": "P19:646", "question": "Where was Kristīne Gaile born?", "gold": ["Jelgava"], "pred": "Riga", "correct": false, "strict_correct": false}
+{"id": "P20:719", "question": "Where did Frederick William IV of Prussia die?", "gold": ["Potsdam"], "pred": "Berlin", "correct": false, "strict_correct": false}
+{"id": "P50:509", "question": "Who is the author of Apex Hides the Hurt?", "gold": ["Colson Whitehead"], "pred": "J. R. Ward", "correct": false, "strict_correct": false}
+{"id": "P495:827", "question": "Which country was Tom and Jerry created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P495:697", "question": "Which country was Project U.F.O. created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P159:192", "question": "Where is the headquarter of Pictometry International?", "gold": ["Henrietta"], "pred": "Bristol, England", "correct": false, "strict_correct": false}
+{"id": "P800:20", "question": "What is Harper Lee famous for?", "gold": ["To Kill a Mockingbird"], "pred": "To Kill a Mockingbird", "correct": true, "strict_correct": true}
+{"id": "P19:16", "question": "Where was Nelson San Martín born?", "gold": ["Santiago"], "pred": "Buenos Aires", "correct": false, "strict_correct": false}
+{"id": "P17:200", "question": "Which country is Feldbrunnen-St. Niklaus located in?", "gold": ["Switzerland"], "pred": "Switzerland", "correct": true, "strict_correct": true}
+{"id": "P407:480", "question": "Which language was Love Inventory written in?", "gold": ["Hebrew"], "pred": "C++", "correct": false, "strict_correct": false}
+{"id": "P495:592", "question": "Which country was Tennessee Waltz created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P276:879", "question": "Where is Battle of Hondschoote located?", "gold": ["Hondschoote"], "pred": "Hondschoote", "correct": true, "strict_correct": true}
+{"id": "P106:843", "question": "What kind of work does Doug Mowat do?", "gold": ["politician"], "pred": "Environmentalist", "correct": false, "strict_correct": false}
+{"id": "P276:676", "question": "Where is 1934 Grand National located?", "gold": ["Aintree Racecourse"], "pred": "Aintree", "correct": false, "strict_correct": false}
+{"id": "P36:86", "question": "What is the capital of Masbate?", "gold": ["Masbate City"], "pred": "Masbate City", "correct": true, "strict_correct": true}
+{"id": "P50:228", "question": "Who is the author of Lucky Starr and the Oceans of Venus?", "gold": ["Isaac Asimov"], "pred": "John C. Wright", "correct": false, "strict_correct": false}
+{"id": "P159:833", "question": "Where is the headquarter of Brummana High School?", "gold": ["Brummana"], "pred": "Bogor", "correct": false, "strict_correct": false}
+{"id": "P740:749", "question": "Where was City Reign founded?", "gold": ["Manchester"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P112:495", "question": "Who founded Northrop University?", "gold": ["Jack Northrop"], "pred": "William Northrop", "correct": false, "strict_correct": false}
+{"id": "P69:305", "question": "Where was Martin Friedland educated?", "gold": ["University of Toronto", "University of Cambridge"], "pred": "University of California, Berkeley", "correct": false, "strict_correct": false}
+{"id": "P159:184", "question": "Where is the headquarter of Warri Wolves F.C.?", "gold": ["Warri"], "pred": "Warri", "correct": true, "strict_correct": true}
+{"id": "P175:826", "question": "Who performed Covers?", "gold": ["A Camp"], "pred": "The Beatles", "correct": false, "strict_correct": false}
+{"id": "P40:431", "question": "Who is Keiji Sada's child?", "gold": ["Kiichi Nakai"], "pred": "Yoshiki Sada", "correct": false, "strict_correct": false}
+{"id": "P50:687", "question": "Who is the author of Mrs. Gibbons' Boys?", "gold": ["Will Glickman", "Joseph Stein"], "pred": "John L. O'Sullivan", "correct": false, "strict_correct": false}
+{"id": "P264:139", "question": "What music label is Garage Inc. represented by?", "gold": ["Elektra"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P50:874", "question": "Who is the author of The Castle of Adventure?", "gold": ["Enid Blyton"], "pred": "R. A. Lafferty", "correct": false, "strict_correct": false}
+{"id": "P20:945", "question": "Where did Jacques Companéez die?", "gold": ["Paris"], "pred": "Paris", "correct": true, "strict_correct": true}
+{"id": "P276:297", "question": "Where is Maricopa Association of Governments located?", "gold": ["Maricopa County"], "pred": "Phoenix, Arizona", "correct": false, "strict_correct": false}
+{"id": "P170:606", "question": "Who was Oscar Wilde's tomb created by?", "gold": ["Jacob Epstein"], "pred": "Charles Wheeler", "correct": false, "strict_correct": false}
+{"id": "P127:150", "question": "Who owns Chelsea Hotel, Toronto?", "gold": ["Great Eagle Holdings"], "pred": "The Toronto Hotel Group", "correct": false, "strict_correct": false}
+{"id": "P106:313", "question": "What kind of work does Fran Wilde do?", "gold": ["politician"], "pred": "Actress", "correct": false, "strict_correct": false}
+{"id": "P36:749", "question": "What is the capital of Greene County?", "gold": ["Waynesburg"], "pred": "Greensboro", "correct": false, "strict_correct": false}
+{"id": "P40:239", "question": "Who is Willem van Mieris's child?", "gold": ["Frans van Mieris the Younger"], "pred": "Willem van Mieris the Younger", "correct": false, "strict_correct": false}
+{"id": "P407:135", "question": "Which language was Mezzanine written in?", "gold": ["English"], "pred": "C++", "correct": false, "strict_correct": false}
+{"id": "P276:759", "question": "Where is 1856 Grand National located?", "gold": ["Aintree Racecourse"], "pred": "Aintree", "correct": false, "strict_correct": false}
+{"id": "P17:404", "question": "Which country is Turcovce located in?", "gold": ["Slovakia"], "pred": "Slovakia", "correct": true, "strict_correct": true}
+{"id": "P106:860", "question": "What kind of work does Alexis Conran do?", "gold": ["actor"], "pred": "Fashion designer", "correct": false, "strict_correct": false}
+{"id": "P175:509", "question": "Who performed The Lebanon?", "gold": ["The Human League"], "pred": "The Beatles", "correct": false, "strict_correct": false}
+{"id": "P19:837", "question": "Where was Mark Webster born?", "gold": ["St Asaph"], "pred": "Bristol", "correct": false, "strict_correct": false}
+{"id": "P26:915", "question": "Who is Parvati married to?", "gold": ["Shiva"], "pred": "Shiva", "correct": true, "strict_correct": true}
+{"id": "P276:86", "question": "Where is Rodenrijs located?", "gold": ["Berkel en Rodenrijs"], "pred": "Rijnwoude", "correct": false, "strict_correct": false}
+{"id": "P131:458", "question": "Where is Khvor-e Khiari located?", "gold": ["Takht Rural District"], "pred": "Kerman Province", "correct": false, "strict_correct": false}
+{"id": "P40:258", "question": "Who is Maybelle Carter's child?", "gold": ["Anita Carter", "Helen Carter", "June Carter Cash"], "pred": "June Carter", "correct": false, "strict_correct": false}
+{"id": "P19:989", "question": "Where was Suzanne Paradis born?", "gold": ["Quebec City"], "pred": "Montreal", "correct": false, "strict_correct": false}
+{"id": "P175:197", "question": "Who performed A Hundred Pounds of Clay?", "gold": ["Gene McDaniels"], "pred": "The Beatles", "correct": false, "strict_correct": false}
+{"id": "P413:514", "question": "What position does Vladimir Buač play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P112:255", "question": "Who founded David Beckham Academy?", "gold": ["David Beckham"], "pred": "David Beckham", "correct": true, "strict_correct": true}
+{"id": "P69:752", "question": "Where was Jennifer Dalton educated?", "gold": ["Pratt Institute"], "pred": "University of California, Berkeley", "correct": false, "strict_correct": false}
+{"id": "P106:86", "question": "What kind of work does Signy Fardal do?", "gold": ["journalist"], "pred": "Actress", "correct": false, "strict_correct": false}
+{"id": "P176:961", "question": "Which company is Bofors 152 mm gun m/42 produced by?", "gold": ["Bofors"], "pred": "Bofors", "correct": true, "strict_correct": true}
+{"id": "P17:80", "question": "Which country is Tapaktuan located in?", "gold": ["Indonesia"], "pred": "Iran", "correct": false, "strict_correct": false}
+{"id": "P740:136", "question": "Where was Princeton founded?", "gold": ["Los Angeles"], "pred": "New Jersey", "correct": false, "strict_correct": false}
+{"id": "P495:161", "question": "Which country was seven-layer salad created in?", "gold": ["United States of America"], "pred": "Russia", "correct": false, "strict_correct": false}
+{"id": "P413:412", "question": "What position does George Farmer play?", "gold": ["wide receiver"], "pred": "Shortstop", "correct": false, "strict_correct": false}
+{"id": "P17:686", "question": "Which country is Bayt al-Faqih located in?", "gold": ["Yemen"], "pred": "Iraq", "correct": false, "strict_correct": false}
+{"id": "P36:9", "question": "What is the capital of Chandauli district?", "gold": ["Chandauli"], "pred": "Chandauli", "correct": true, "strict_correct": true}
+{"id": "P20:516", "question": "Where did Vladimir Vikulov die?", "gold": ["Moscow"], "pred": "Moscow", "correct": true, "strict_correct": true}
+{"id": "P19:656", "question": "Where was Albert Aftalion born?", "gold": ["Ruse"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P740:641", "question": "Where was Ass Ponys founded?", "gold": ["Cincinnati"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P170:339", "question": "Who was Azula created by?", "gold": ["Bryan Konietzko"], "pred": "Glen Murakami", "correct": false, "strict_correct": false}
+{"id": "P276:64", "question": "Where is The Nobleman with his Hand on his Chest located?", "gold": ["Museo del Prado"], "pred": "National Gallery", "correct": false, "strict_correct": false}
+{"id": "P170:802", "question": "Who was The Chaser's War On Everything created by?", "gold": ["The Chaser"], "pred": "The Chaser", "correct": true, "strict_correct": true}
+{"id": "P106:895", "question": "What kind of work does George Tzavellas do?", "gold": ["playwright", "screenwriter", "film director"], "pred": "Archaeologist", "correct": false, "strict_correct": false}
+{"id": "P20:505", "question": "Where did Michael Denis die?", "gold": ["Vienna"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P740:644", "question": "Where was Kalinov Most founded?", "gold": ["Novosibirsk"], "pred": "Kalinovo", "correct": false, "strict_correct": false}
+{"id": "P175:70", "question": "Who performed In Memory Of... (song)?", "gold": ["Drowning Pool"], "pred": "The Cure", "correct": false, "strict_correct": false}
+{"id": "P40:12", "question": "Who is Philip Goodhart's child?", "gold": ["David Goodhart"], "pred": "Gareth Goodhart", "correct": false, "strict_correct": false}
+{"id": "P26:295", "question": "Who is Zein al-Sharaf Talal married to?", "gold": ["Talal of Jordan"], "pred": "Nour al-Sharaf", "correct": false, "strict_correct": false}
+{"id": "P495:99", "question": "Which country was Mutiny on the Bounty created in?", "gold": ["United States of America"], "pred": "United Kingdom", "correct": false, "strict_correct": false}
+{"id": "P176:349", "question": "Which company is StrataFlash produced by?", "gold": ["Intel"], "pred": "StrataFlash", "correct": false, "strict_correct": false}
+{"id": "P50:803", "question": "Who is the author of Queen Camilla?", "gold": ["Sue Townsend"], "pred": "Graham Swift", "correct": false, "strict_correct": false}
+{"id": "P40:237", "question": "Who is George Dyson's child?", "gold": ["Freeman Dyson"], "pred": "Gavin Dyson", "correct": false, "strict_correct": false}
+{"id": "P159:936", "question": "Where is the headquarter of Academy of Fine Arts?", "gold": ["Warsaw"], "pred": "Vienna", "correct": false, "strict_correct": false}
+{"id": "P40:137", "question": "Who is Elizabeth Tilney, Countess of Surrey's child?", "gold": ["Lord Edmund Howard"], "pred": "Henry Tilney", "correct": false, "strict_correct": false}
+{"id": "P112:147", "question": "Who founded Ulugh Beg Observatory?", "gold": ["Ulugh Beg"], "pred": "Ulugh Beg", "correct": true, "strict_correct": true}
+{"id": "P36:204", "question": "What is the capital of Park County?", "gold": ["Cody"], "pred": "Bozeman", "correct": false, "strict_correct": false}
+{"id": "P276:307", "question": "Where is 5th Cinemalaya Independent Film Festival located?", "gold": ["Metro Manila"], "pred": "Cinemalaya", "correct": false, "strict_correct": false}
+{"id": "P20:573", "question": "Where did Edmund Burke die?", "gold": ["Beaconsfield"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P136:161", "question": "What type of music does Old 97's play?", "gold": ["alternative country"], "pred": "Alternative rock", "correct": false, "strict_correct": false}
+{"id": "P136:199", "question": "What type of music does Knocky Parker play?", "gold": ["jazz"], "pred": "Country music", "correct": false, "strict_correct": false}
+{"id": "P407:231", "question": "Which language was Cibles written in?", "gold": ["French"], "pred": "French", "correct": true, "strict_correct": true}
+{"id": "P136:778", "question": "What type of music does Faye Carol play?", "gold": ["jazz"], "pred": "Jazz", "correct": true, "strict_correct": true}
+{"id": "P26:868", "question": "Who is Delia Smith married to?", "gold": ["Michael Wynn-Jones"], "pred": "David Smith", "correct": false, "strict_correct": false}
+{"id": "P175:190", "question": "Who performed The Morning Glory Ramblers?", "gold": ["Norman Blake"], "pred": "The Ramblers", "correct": false, "strict_correct": false}
+{"id": "P17:739", "question": "Which country is R.M. of Willowdale No. 153 Municipal Office located in?", "gold": ["Canada"], "pred": "Canada", "correct": true, "strict_correct": true}
+{"id": "P127:266", "question": "Who owns Zend Technologies?", "gold": ["Rogue Wave Software"], "pred": "Sri Sri Ravi Shankar", "correct": false, "strict_correct": false}
+{"id": "P276:77", "question": "Where is Coprates Chasma located?", "gold": ["Coprates quadrangle"], "pred": "Mars", "correct": false, "strict_correct": false}
+{"id": "P740:497", "question": "Where was Battles founded?", "gold": ["New York City"], "pred": "New York", "correct": false, "strict_correct": false}
+{"id": "P170:637", "question": "Who was second season of I Love Money created by?", "gold": ["Cris Abrego"], "pred": "David Cohen", "correct": false, "strict_correct": false}
+{"id": "P407:241", "question": "Which language was The Theme written in?", "gold": ["Russian"], "pred": "English", "correct": false, "strict_correct": false}
+{"id": "P136:740", "question": "What type of music does Rambo: First Blood Part II play?", "gold": ["action film"], "pred": "Heavy metal", "correct": false, "strict_correct": false}
+{"id": "P264:934", "question": "What music label is Johnny Woods represented by?", "gold": ["Arhoolie Records"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P276:555", "question": "Where is 2004 Karbala and Najaf bombings located?", "gold": ["Najaf"], "pred": "Iraq", "correct": false, "strict_correct": false}
+{"id": "P69:332", "question": "Where was Bill Schelter educated?", "gold": ["McGill University"], "pred": "University of Michigan", "correct": false, "strict_correct": false}
+{"id": "P112:215", "question": "Who founded Moulin Rouge?", "gold": ["Joseph Oller"], "pred": "Henri de Toulouse-Lautrec", "correct": false, "strict_correct": false}
+{"id": "P170:811", "question": "Who was Hawaii Five-O created by?", "gold": ["Leonard Freeman"], "pred": "George Newman", "correct": false, "strict_correct": false}
+{"id": "P131:272", "question": "Where is Akathiyoor located?", "gold": ["Thrissur district"], "pred": "Kannur district", "correct": false, "strict_correct": false}
+{"id": "P131:96", "question": "Where is Urad located?", "gold": ["Gmina Cybinka"], "pred": "India", "correct": false, "strict_correct": false}
+{"id": "P69:586", "question": "Where was Thomas Mengler educated?", "gold": ["University of Texas at Austin", "Carleton College"], "pred": "University of Tübingen", "correct": false, "strict_correct": false}
+{"id": "P106:946", "question": "What kind of work does Clifford Percy Evans do?", "gold": ["architect"], "pred": "Architect", "correct": true, "strict_correct": true}
+{"id": "P413:179", "question": "What position does Jordan Pearce play?", "gold": ["goaltender"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P17:558", "question": "Which country is John Locke's GAA located in?", "gold": ["Ireland"], "pred": "Ireland", "correct": true, "strict_correct": true}
+{"id": "P36:214", "question": "What is the capital of Marion County?", "gold": ["Salem"], "pred": "Marion", "correct": false, "strict_correct": false}
+{"id": "P127:848", "question": "Who owns Kix?", "gold": ["Celestial Tiger Entertainment"], "pred": "Kix Entertainment", "correct": false, "strict_correct": false}
+{"id": "P40:183", "question": "Who is Sibylla of Armenia's child?", "gold": ["Bohemond VII, Count of Tripoli"], "pred": "Constantine", "correct": false, "strict_correct": false}
+{"id": "P50:62", "question": "Who is the author of Avalon?", "gold": ["Anya Seton"], "pred": "John G. Cawthorne", "correct": false, "strict_correct": false}
+{"id": "P170:700", "question": "Who was Palazzo Giustinian created by?", "gold": ["Bartolomeo Bon"], "pred": "Giovanni Battista Tiepolo", "correct": false, "strict_correct": false}
+{"id": "P159:790", "question": "Where is the headquarter of Halifax?", "gold": ["Halifax"], "pred": "Halifax, Nova Scotia", "correct": true, "strict_correct": false}
+{"id": "P176:140", "question": "Which company is HK4 produced by?", "gold": ["Heckler & Koch"], "pred": "HK Industries", "correct": false, "strict_correct": false}
+{"id": "P106:863", "question": "What kind of work does Hugo Johnstone-Burt do?", "gold": ["actor"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P17:742", "question": "Which country is Bounouma located in?", "gold": ["Guinea"], "pred": "Benin", "correct": false, "strict_correct": false}
+{"id": "P20:763", "question": "Where did Conrad Wilhelm Hase die?", "gold": ["Hanover"], "pred": "Berlin", "correct": false, "strict_correct": false}
+{"id": "P36:339", "question": "What is the capital of Samtskhe-Javakheti?", "gold": ["Akhaltsikhe"], "pred": "Tskaltubo", "correct": false, "strict_correct": false}
+{"id": "P136:14", "question": "What type of music does Fanboys play?", "gold": ["comedy film"], "pred": "Alternative rock", "correct": false, "strict_correct": false}
+{"id": "P175:609", "question": "Who performed Watashi Sagashi?", "gold": ["Miho Komatsu"], "pred": "Yoko Kanno", "correct": false, "strict_correct": false}
+{"id": "P264:671", "question": "What music label is Homer Banks represented by?", "gold": ["Stax"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P170:368", "question": "Who was Self Portrait created by?", "gold": ["Ivan Kramskoi"], "pred": "Rembrandt", "correct": false, "strict_correct": false}
+{"id": "P276:630", "question": "Where is Mahesana railway station located?", "gold": ["Mehsana"], "pred": "Mahesana", "correct": false, "strict_correct": false}
+{"id": "P413:498", "question": "What position does Aaron Mitchell play?", "gold": ["cornerback"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P264:812", "question": "What music label is Jimmy Somerville represented by?", "gold": ["London Records"], "pred": "Rough Trade", "correct": false, "strict_correct": false}
+{"id": "P20:721", "question": "Where did Maa Naa Chowdappa die?", "gold": ["Bengaluru"], "pred": "Bangalore", "correct": false, "strict_correct": false}
+{"id": "P276:872", "question": "Where is Cheylesmore Memorial located?", "gold": ["Victoria Embankment Gardens"], "pred": "Cheylesmore", "correct": false, "strict_correct": false}
+{"id": "P40:422", "question": "Who is Prince Franz de Paula of Liechtenstein's child?", "gold": ["Prince Alfred of Liechtenstein"], "pred": "Prince Franz Joseph of Liechtenstein", "correct": false, "strict_correct": false}
+{"id": "P36:603", "question": "What is the capital of Province of Cuneo?", "gold": ["Cuneo"], "pred": "Cuneo", "correct": true, "strict_correct": true}
+{"id": "P131:383", "question": "Where is South Slough National Estuarine Research Reserve located?", "gold": ["Oregon"], "pred": "Oregon", "correct": true, "strict_correct": true}
+{"id": "P131:245", "question": "Where is Deh Bagh, Kuzaran located?", "gold": ["Sanjabi Rural District"], "pred": "Kuh-e Kuzaran", "correct": false, "strict_correct": false}
+{"id": "P17:623", "question": "Which country is Sar Bisheh, Lorestan located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P495:897", "question": "Which country was Rihaee created in?", "gold": ["India"], "pred": "Iran", "correct": false, "strict_correct": false}
+{"id": "P112:428", "question": "Who founded Democratic Forum for Labour and Liberties?", "gold": ["Mustapha Ben Jafar"], "pred": "Gerry Adams", "correct": false, "strict_correct": false}
+{"id": "P19:992", "question": "Where was Jorge Mautner born?", "gold": ["Rio de Janeiro"], "pred": "Buenos Aires", "correct": false, "strict_correct": false}
+{"id": "P69:705", "question": "Where was Bert Bolin educated?", "gold": ["Stockholm University"], "pred": "University of Michigan", "correct": false, "strict_correct": false}
+{"id": "P26:198", "question": "Who is Amado Cortez married to?", "gold": ["Gloria Sevilla"], "pred": "Linda Cortez", "correct": false, "strict_correct": false}
+{"id": "P276:343", "question": "Where is Ronde van Drenthe located?", "gold": ["Drenthe"], "pred": "Netherlands", "correct": false, "strict_correct": false}
+{"id": "P20:874", "question": "Where did Gustavo Adolfo Madero de luis die?", "gold": ["Mexico City"], "pred": "Mexico City", "correct": true, "strict_correct": true}
+{"id": "P136:443", "question": "What type of music does The Mine with the Iron Door play?", "gold": ["Western film"], "pred": "Post-hardcore", "correct": false, "strict_correct": false}
+{"id": "P495:67", "question": "Which country was Tori & Dean: Home Sweet Hollywood created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P159:139", "question": "Where is the headquarter of Bank of Beijing?", "gold": ["Beijing"], "pred": "Beijing", "correct": true, "strict_correct": true}
+{"id": "P50:679", "question": "Who is the author of Karl Marx's Theory of History: A Defence?", "gold": ["Gerald Cohen"], "pred": "R. J. Evans", "correct": false, "strict_correct": false}
+{"id": "P69:228", "question": "Where was Sir Francis Arthur Vick educated?", "gold": ["University of Birmingham"], "pred": "Eton College", "correct": false, "strict_correct": false}
+{"id": "P127:492", "question": "Who owns Bogart's?", "gold": ["Live Nation Entertainment"], "pred": "The Ritz-Carlton", "correct": false, "strict_correct": false}
+{"id": "P69:866", "question": "Where was Renée Fox educated?", "gold": ["Harvard University", "Smith College"], "pred": "University of California, Berkeley", "correct": false, "strict_correct": false}
+{"id": "P740:57", "question": "Where was Takasa founded?", "gold": ["Switzerland"], "pred": "Tokyo", "correct": false, "strict_correct": false}
+{"id": "P36:569", "question": "What is the capital of Gloucester County?", "gold": ["Gloucester Courthouse"], "pred": "Woodbridge", "correct": false, "strict_correct": false}
+{"id": "P176:353", "question": "Which company is USS Drayton produced by?", "gold": ["Bath Iron Works"], "pred": "General Dynamics", "correct": false, "strict_correct": false}
+{"id": "P20:979", "question": "Where did Josse Mertens de Wilmars die?", "gold": ["Antwerp"], "pred": "Brussels", "correct": false, "strict_correct": false}
+{"id": "P413:204", "question": "What position does Liam Agnew play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P36:151", "question": "What is the capital of canton of Vaison-la-Romaine?", "gold": ["Vaison-la-Romaine"], "pred": "Vaison-la-Romaine", "correct": true, "strict_correct": true}
+{"id": "P413:838", "question": "What position does Steve Ames play?", "gold": ["relief pitcher"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P159:544", "question": "Where is the headquarter of The Strongest?", "gold": ["La Paz"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P176:328", "question": "Which company is Pontiac Montana produced by?", "gold": ["General Motors"], "pred": "General Motors", "correct": true, "strict_correct": true}
+{"id": "P413:496", "question": "What position does Drew Coleman play?", "gold": ["cornerback"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P131:283", "question": "Where is Enochs, Texas located?", "gold": ["Texas"], "pred": "Hill County", "correct": false, "strict_correct": false}
+{"id": "P170:321", "question": "Who was 4chan created by?", "gold": ["Christopher Poole"], "pred": "Christopher Poole", "correct": true, "strict_correct": true}
+{"id": "P40:589", "question": "Who is Tashlultum's child?", "gold": ["Manishtushu", "Enheduanna", "Rimush"], "pred": "Tashlult", "correct": false, "strict_correct": false}
+{"id": "P40:180", "question": "Who is Graziano Rossi's child?", "gold": ["Valentino Rossi"], "pred": "Giovanni Rossi", "correct": false, "strict_correct": false}
+{"id": "P36:480", "question": "What is the capital of Afrin?", "gold": ["Afrin"], "pred": "Afrin", "correct": true, "strict_correct": true}
+{"id": "P276:216", "question": "Where is Blawith Knott located?", "gold": ["Lake District"], "pred": "Bristol", "correct": false, "strict_correct": false}
+{"id": "P170:831", "question": "Who was Eddsworld created by?", "gold": ["Edd Gould"], "pred": "Edd Gould", "correct": true, "strict_correct": true}
+{"id": "P26:715", "question": "Who is Bhushan Kumar married to?", "gold": ["Divya Khosla Kumar"], "pred": "Sonalika", "correct": false, "strict_correct": false}
+{"id": "P176:244", "question": "Which company is Invincible-class submarine produced by?", "gold": ["ThyssenKrupp Marine Systems"], "pred": "Bathurst Shipbuilding", "correct": false, "strict_correct": false}
+{"id": "P264:618", "question": "What music label is Mutiny Within represented by?", "gold": ["Roadrunner Records"], "pred": "Relapse Records", "correct": false, "strict_correct": false}
+{"id": "P131:265", "question": "Where is Barciany located?", "gold": ["Gmina Barciany"], "pred": "Gdańsk", "correct": false, "strict_correct": false}
+{"id": "P495:314", "question": "Which country was Watching You created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P276:394", "question": "Where is Sino-Indonesian Dual Nationality Treaty located?", "gold": ["Bandung"], "pred": "Jakarta", "correct": false, "strict_correct": false}
+{"id": "P69:152", "question": "Where was Rob Teilhet educated?", "gold": ["University of Georgia"], "pred": "University of Liège", "correct": false, "strict_correct": false}
+{"id": "P19:216", "question": "Where was Giovanni Angelo Borroni born?", "gold": ["Cremona"], "pred": "Bologna", "correct": false, "strict_correct": false}
+{"id": "P136:384", "question": "What type of music does Outta Here play?", "gold": ["pop music"], "pred": "Hardcore punk", "correct": false, "strict_correct": false}
+{"id": "P36:589", "question": "What is the capital of Autonomous Region in Muslim Mindanao?", "gold": ["Cotabato City"], "pred": "Cotabato City", "correct": true, "strict_correct": true}
+{"id": "P36:54", "question": "What is the capital of Tiflis Governorate?", "gold": ["Tbilisi"], "pred": "Tiflis", "correct": false, "strict_correct": false}
+{"id": "P69:614", "question": "Where was Ola Gjeilo educated?", "gold": ["Juilliard School"], "pred": "University of Oslo", "correct": false, "strict_correct": false}
+{"id": "P106:85", "question": "What kind of work does Irlo Bronson, Jr. do?", "gold": ["politician"], "pred": "FBI agent", "correct": false, "strict_correct": false}
+{"id": "P19:402", "question": "Where was Cristoforo Rustici born?", "gold": ["Siena"], "pred": "Bologna", "correct": false, "strict_correct": false}
+{"id": "P170:81", "question": "Who was The Amazing Race created by?", "gold": ["Elise Doganieri"], "pred": "Jeff Probst", "correct": false, "strict_correct": false}
+{"id": "P17:822", "question": "Which country is Dvrsnica located in?", "gold": ["Bosnia and Herzegovina"], "pred": "Bosnia and Herzegovina", "correct": true, "strict_correct": true}
+{"id": "P159:87", "question": "Where is the headquarter of Normandy Youth Club–The N-Factor?", "gold": ["Normandy"], "pred": "Boulogne-Billancourt", "correct": false, "strict_correct": false}
+{"id": "P495:134", "question": "Which country was Rogues' Gallery created in?", "gold": ["United States of America"], "pred": "United Kingdom", "correct": false, "strict_correct": false}
+{"id": "P264:931", "question": "What music label is The Eternal Triangle represented by?", "gold": ["Blue Note Records"], "pred": "Mute Records", "correct": false, "strict_correct": false}
+{"id": "P69:734", "question": "Where was William F. Ballhaus, Sr. educated?", "gold": ["Stanford University"], "pred": "University of Michigan", "correct": false, "strict_correct": false}
+{"id": "P106:867", "question": "What kind of work does George Messo do?", "gold": ["poet"], "pred": "Musician", "correct": false, "strict_correct": false}
+{"id": "P264:320", "question": "What music label is D'Molls represented by?", "gold": ["Atlantic Records"], "pred": "Roc Nation", "correct": false, "strict_correct": false}
+{"id": "P19:548", "question": "Where was Gabe Muoneke born?", "gold": ["Ann Arbor"], "pred": "Lagos", "correct": false, "strict_correct": false}
+{"id": "P159:695", "question": "Where is the headquarter of Roewe?", "gold": ["Shanghai"], "pred": "Shanghai", "correct": true, "strict_correct": true}
+{"id": "P112:29", "question": "Who founded Domaine Clarence Dillon?", "gold": ["Clarence Dillon"], "pred": "Jean-Pierre Claret", "correct": false, "strict_correct": false}
+{"id": "P276:761", "question": "Where is Battle of Scimitar Hill located?", "gold": ["Suvla"], "pred": "Kashmir", "correct": false, "strict_correct": false}
+{"id": "P176:339", "question": "Which company is USS Lapwing produced by?", "gold": ["Vigor Shipyards"], "pred": "General Dynamics", "correct": false, "strict_correct": false}
+{"id": "P26:952", "question": "Who is Elizabeth Cromwell married to?", "gold": ["Oliver Cromwell"], "pred": "John Cromwell", "correct": false, "strict_correct": false}
+{"id": "P36:538", "question": "What is the capital of Haninge Municipality?", "gold": ["Handen"], "pred": "Haninge", "correct": false, "strict_correct": false}
+{"id": "P26:209", "question": "Who is Aidan Quinn married to?", "gold": ["Elizabeth Bracco"], "pred": "Kathleen Quinn", "correct": false, "strict_correct": false}
+{"id": "P26:713", "question": "Who is Tso Wong Man-yin married to?", "gold": ["Tso Wung-Wai"], "pred": "Tso Wong Man-kei", "correct": false, "strict_correct": false}
+{"id": "P50:259", "question": "Who is the author of Miss in Her Teens?", "gold": ["David Garrick"], "pred": "M. E. S. Sand", "correct": false, "strict_correct": false}
+{"id": "P131:757", "question": "Where is Bhaluka Upazila located?", "gold": ["Mymensingh District"], "pred": "Rangamati District", "correct": false, "strict_correct": false}
+{"id": "P495:673", "question": "Which country was X Ambassadors created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P495:4", "question": "Which country was Sons of the Pioneers created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P19:427", "question": "Where was Alexander Scott Bullitt born?", "gold": ["Prince William County"], "pred": "Cincinnati, Ohio", "correct": false, "strict_correct": false}
+{"id": "P26:223", "question": "Who is Alexander I of Russia married to?", "gold": ["Elizabeth Alexeievna"], "pred": "Maria Feodorovna", "correct": false, "strict_correct": false}
+{"id": "P740:151", "question": "Where was Anyday founded?", "gold": ["Springdale"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P136:217", "question": "What type of music does Lost Embrace play?", "gold": ["comedy-drama"], "pred": "Death metal", "correct": false, "strict_correct": false}
+{"id": "P176:407", "question": "Which company is BMW Vision ConnectedDrive produced by?", "gold": ["Arman Ansari"], "pred": "BMW", "correct": false, "strict_correct": false}
+{"id": "P40:963", "question": "Who is Nulji of Silla's child?", "gold": ["Jabi of Silla"], "pred": "Jangheung", "correct": false, "strict_correct": false}
+{"id": "P413:982", "question": "What position does Sergei Vyshedkevich play?", "gold": ["defenceman"], "pred": "Defensive midfielder", "correct": false, "strict_correct": false}
+{"id": "P740:653", "question": "Where was The Original Rudeboys founded?", "gold": ["Dublin"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P176:167", "question": "Which company is Colt Pocket Percussion Revolvers produced by?", "gold": ["Colt's Manufacturing Company"], "pred": "Colt", "correct": false, "strict_correct": false}
+{"id": "P413:858", "question": "What position does Steve Tovar play?", "gold": ["linebacker"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P50:520", "question": "Who is the author of Fath al-Bari?", "gold": ["Ibn Hajar al-Asqalani"], "pred": "Ibn Hajar al-Asqalani", "correct": true, "strict_correct": true}
+{"id": "P413:576", "question": "What position does Muhsin Muhammad play?", "gold": ["wide receiver"], "pred": "Wide receiver", "correct": true, "strict_correct": true}
+{"id": "P20:32", "question": "Where did Bevo Howard die?", "gold": ["Greenville"], "pred": "Baltimore, Maryland", "correct": false, "strict_correct": false}
+{"id": "P176:366", "question": "Which company is Boeing KC-46 produced by?", "gold": ["Boeing"], "pred": "Boeing", "correct": true, "strict_correct": true}
+{"id": "P19:163", "question": "Where was Zoran Urumov born?", "gold": ["Belgrade"], "pred": "Sofia", "correct": false, "strict_correct": false}
+{"id": "P264:798", "question": "What music label is Unique represented by?", "gold": ["Ariola"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P136:866", "question": "What type of music does Ian Curtis play?", "gold": ["rock music"], "pred": "Post-punk", "correct": false, "strict_correct": false}
+{"id": "P276:718", "question": "Where is ViBGYOR Film Festival located?", "gold": ["Thrissur"], "pred": "Gyor", "correct": false, "strict_correct": false}
+{"id": "P136:304", "question": "What type of music does King Crimson play?", "gold": ["progressive rock", "art rock"], "pred": "Progressive rock", "correct": true, "strict_correct": true}
+{"id": "P19:615", "question": "Where was Jean-Christophe Ravier born?", "gold": ["Avignon"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P176:834", "question": "Which company is A-27 produced by?", "gold": ["North American Aviation"], "pred": "Audi", "correct": false, "strict_correct": false}
+{"id": "P69:206", "question": "Where was Herb Steger educated?", "gold": ["University of Michigan"], "pred": "University of Wisconsin", "correct": false, "strict_correct": false}
+{"id": "P264:388", "question": "What music label is Go represented by?", "gold": ["Epitaph Records"], "pred": "Roc Nation", "correct": false, "strict_correct": false}
+{"id": "P26:203", "question": "Who is John Hamburg married to?", "gold": ["Christina Kirk"], "pred": "Kathleen Hamburg", "correct": false, "strict_correct": false}
+{"id": "P159:445", "question": "Where is the headquarter of KXEN Inc.?", "gold": ["San Francisco"], "pred": "Columbus, Ohio", "correct": false, "strict_correct": false}
+{"id": "P50:644", "question": "Who is the author of Sherlock Holmes: The Breath of God?", "gold": ["Guy Adams"], "pred": "John Dickson Carr", "correct": false, "strict_correct": false}
+{"id": "P19:740", "question": "Where was Mikko Lahtio born?", "gold": ["Loppi"], "pred": "Helsinki", "correct": false, "strict_correct": false}
+{"id": "P50:377", "question": "Who is the author of The Reluctant Dragon?", "gold": ["Kenneth Grahame"], "pred": "Ruth Manning-Sanders", "correct": false, "strict_correct": false}
+{"id": "P407:250", "question": "Which language was Europe Échecs written in?", "gold": ["French"], "pred": "French", "correct": true, "strict_correct": true}
+{"id": "P276:239", "question": "Where is Chicago International Film Festival located?", "gold": ["Chicago"], "pred": "Chicago", "correct": true, "strict_correct": true}
+{"id": "P36:689", "question": "What is the capital of Pangaio Municipality?", "gold": ["Eleftheroupoli"], "pred": "Pangaio", "correct": false, "strict_correct": false}
+{"id": "P20:833", "question": "Where did Mado Maurin die?", "gold": ["Paris"], "pred": "Paris", "correct": true, "strict_correct": true}
+{"id": "P136:769", "question": "What type of music does Accidental Family play?", "gold": ["sitcom"], "pred": "Alternative rock", "correct": false, "strict_correct": false}
+{"id": "P20:920", "question": "Where did John Blair Smith die?", "gold": ["Philadelphia"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P26:874", "question": "Who is Harry Fowler married to?", "gold": ["Joan Dowling"], "pred": "Linda Fowler", "correct": false, "strict_correct": false}
+{"id": "P50:536", "question": "Who is the author of The Well-Mannered War?", "gold": ["Gareth Roberts"], "pred": "John Keegan", "correct": false, "strict_correct": false}
+{"id": "P159:248", "question": "Where is the headquarter of Tempo Beer Industries?", "gold": ["Netanya"], "pred": "Kolkata", "correct": false, "strict_correct": false}
+{"id": "P19:415", "question": "Where was Otumfuo Nana Osei Tutu II born?", "gold": ["Kumasi"], "pred": "Kwame Nkrumah Circle", "correct": false, "strict_correct": false}
+{"id": "P176:572", "question": "Which company is USNS Sea Lift produced by?", "gold": ["Lockheed Shipbuilding and Construction Company"], "pred": "General Dynamics", "correct": false, "strict_correct": false}
+{"id": "P20:254", "question": "Where did Orazio Fidani die?", "gold": ["Florence"], "pred": "Rome", "correct": false, "strict_correct": false}
+{"id": "P17:634", "question": "Which country is Hajji Kandi-ye Sofla located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P495:203", "question": "Which country was Eat Sleep Die created in?", "gold": ["Sweden"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P20:520", "question": "Where did Charles W. Bryan die?", "gold": ["Lincoln"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P740:836", "question": "Where was Acclarent, Inc. founded?", "gold": ["Menlo Park"], "pred": "San Francisco", "correct": false, "strict_correct": false}
+{"id": "P407:540", "question": "Which language was Belfagor written in?", "gold": ["Italian"], "pred": "Italian", "correct": true, "strict_correct": true}
+{"id": "P159:585", "question": "Where is the headquarter of Nordhavn?", "gold": ["Dana Point"], "pred": "Copenhagen", "correct": false, "strict_correct": false}
+{"id": "P50:574", "question": "Who is the author of The Clue of the Leaning Chimney?", "gold": ["Carolyn Keene"], "pred": "John Dickson Carr", "correct": false, "strict_correct": false}
+{"id": "P170:714", "question": "Who was Codes of Conduct created by?", "gold": ["Steve McQueen", "Matthew Michael Carnahan"], "pred": "The United Nations", "correct": false, "strict_correct": false}
+{"id": "P131:555", "question": "Where is Prata di Principato Ultra located?", "gold": ["Province of Avellino"], "pred": "Principato Ultra", "correct": false, "strict_correct": false}
+{"id": "P264:29", "question": "What music label is Blue represented by?", "gold": ["Epic"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P407:277", "question": "Which language was A Mis Amigos written in?", "gold": ["Spanish"], "pred": "Spanish", "correct": true, "strict_correct": true}
+{"id": "P112:37", "question": "Who founded Blake, Cassels & Graydon?", "gold": ["Edward Blake"], "pred": "William Blake", "correct": false, "strict_correct": false}
+{"id": "P413:733", "question": "What position does Roberto Torres Morales play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P413:135", "question": "What position does Wyatt Toregas play?", "gold": ["catcher"], "pred": "Wide receiver", "correct": false, "strict_correct": false}
+{"id": "P26:18", "question": "Who is Margaret Drabble married to?", "gold": ["Michael Holroyd"], "pred": "John Drabble", "correct": false, "strict_correct": false}
+{"id": "P127:562", "question": "Who owns MY Bob Barker?", "gold": ["Sea Shepherd Conservation Society"], "pred": "Bob Barker", "correct": false, "strict_correct": false}
+{"id": "P276:721", "question": "Where is Rozwój Katowice located?", "gold": ["Katowice"], "pred": "Katowice", "correct": true, "strict_correct": true}
+{"id": "P413:69", "question": "What position does Dimitrios Spanoulis play?", "gold": ["shooting guard", "point guard"], "pred": "Point guard", "correct": true, "strict_correct": true}
+{"id": "P264:351", "question": "What music label is Flame represented by?", "gold": ["MCA Records"], "pred": "Roc Nation", "correct": false, "strict_correct": false}
+{"id": "P740:875", "question": "Where was Deep Purple founded?", "gold": ["Hertford"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P69:250", "question": "Where was Stanisław Głąbiński educated?", "gold": ["Lviv University"], "pred": "University of Warsaw", "correct": false, "strict_correct": false}
+{"id": "P36:816", "question": "What is the capital of Kuvshinovsky District?", "gold": ["Kuvshinovo"], "pred": "Kuvshinovo", "correct": true, "strict_correct": true}
+{"id": "P50:610", "question": "Who is the author of Fertilisation of Orchids?", "gold": ["Charles Darwin"], "pred": "John Lindley", "correct": false, "strict_correct": false}
+{"id": "P69:662", "question": "Where was James Salisbury educated?", "gold": ["Rensselaer Polytechnic Institute"], "pred": "Trinity College, Cambridge", "correct": false, "strict_correct": false}
+{"id": "P131:798", "question": "Where is Witheridge located?", "gold": ["North Devon"], "pred": "Wiltshire", "correct": false, "strict_correct": false}
+{"id": "P19:109", "question": "Where was Bettye Danoff born?", "gold": ["Dallas"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P131:63", "question": "Where is San Miguel located?", "gold": ["San Luis Obispo County"], "pred": "Mexico", "correct": false, "strict_correct": false}
+{"id": "P495:509", "question": "Which country was The Friday Times created in?", "gold": ["Pakistan"], "pred": "South Africa", "correct": false, "strict_correct": false}
+{"id": "P176:928", "question": "Which company is British Rail Class 307 produced by?", "gold": ["Eastleigh Works"], "pred": "Beyer, Peacock and Company", "correct": false, "strict_correct": false}
+{"id": "P127:371", "question": "Who owns Pantin?", "gold": ["SNCF"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P69:925", "question": "Where was Christopher Mellon educated?", "gold": ["Yale University"], "pred": "Harvard University", "correct": false, "strict_correct": false}
+{"id": "P495:833", "question": "Which country was Baruto no Gakuen created in?", "gold": ["Japan"], "pred": "Japan", "correct": true, "strict_correct": true}
+{"id": "P264:407", "question": "What music label is Gypsy Punks: Underdog World Strike represented by?", "gold": ["SideOneDummy Records"], "pred": "Rise Records", "correct": false, "strict_correct": false}
+{"id": "P19:840", "question": "Where was Sven Beuckert born?", "gold": ["Stollberg"], "pred": "Bonn", "correct": false, "strict_correct": false}
+{"id": "P131:170", "question": "Where is 14th Regiment Armory located?", "gold": ["Brooklyn"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P69:747", "question": "Where was Ludovico Einaudi educated?", "gold": ["Milan Conservatory"], "pred": "Milan Conservatory", "correct": true, "strict_correct": true}
+{"id": "P40:919", "question": "Who is Princess Sana Asem's child?", "gold": ["Princess Salha bint Asem"], "pred": "Prince Hamad", "correct": false, "strict_correct": false}
+{"id": "P69:80", "question": "Where was Fred Winchester Sladen educated?", "gold": ["United States Military Academy"], "pred": "St. Paul's School", "correct": false, "strict_correct": false}
+{"id": "P176:692", "question": "Which company is Enzo Ferrari produced by?", "gold": ["Ferrari"], "pred": "Ferrari", "correct": true, "strict_correct": true}
+{"id": "P20:0", "question": "Where did Yuri Krylov die?", "gold": ["Moscow"], "pred": "Moscow", "correct": true, "strict_correct": true}
+{"id": "P40:704", "question": "Who is Tugela's child?", "gold": ["Makybe Diva"], "pred": "Mzansi", "correct": false, "strict_correct": false}
+{"id": "P17:836", "question": "Which country is New Munich located in?", "gold": ["United States of America"], "pred": "Germany", "correct": false, "strict_correct": false}
+{"id": "P170:303", "question": "Who was Blood Ties created by?", "gold": ["Tanya Huff"], "pred": "David J. Schow", "correct": false, "strict_correct": false}
+{"id": "P136:656", "question": "What type of music does The Contender Australia play?", "gold": ["reality television"], "pred": "Hard rock", "correct": false, "strict_correct": false}
+{"id": "P495:406", "question": "Which country was Surabhi created in?", "gold": ["India"], "pred": "India", "correct": true, "strict_correct": true}
+{"id": "P407:399", "question": "Which language was Alice written in?", "gold": ["Italian"], "pred": "C", "correct": false, "strict_correct": false}
+{"id": "P36:706", "question": "What is the capital of Western Area?", "gold": ["Freetown"], "pred": "Freetown", "correct": true, "strict_correct": true}
+{"id": "P106:22", "question": "What kind of work does Adélard Bellemare do?", "gold": ["politician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P176:109", "question": "Which company is Type 32 Bullet produced by?", "gold": ["Bristol Aeroplane Company"], "pred": "Mannlicher", "correct": false, "strict_correct": false}
+{"id": "P159:857", "question": "Where is the headquarter of Pardee Homes?", "gold": ["Los Angeles"], "pred": "San Francisco", "correct": false, "strict_correct": false}
+{"id": "P740:167", "question": "Where was Harland and Wolff founded?", "gold": ["Belfast"], "pred": "Glasgow", "correct": false, "strict_correct": false}
+{"id": "P106:27", "question": "What kind of work does Joaquín Eufrasio Guzmán do?", "gold": ["politician"], "pred": "Architect", "correct": false, "strict_correct": false}
+{"id": "P36:0", "question": "What is the capital of Marin County?", "gold": ["San Rafael"], "pred": "Tiburon", "correct": false, "strict_correct": false}
+{"id": "P131:594", "question": "Where is Nazareth College located?", "gold": ["New York"], "pred": "Rochester, New York", "correct": true, "strict_correct": false}
+{"id": "P36:325", "question": "What is the capital of Maha Sarakham?", "gold": ["Maha Sarakham"], "pred": "Maha Sarakham", "correct": true, "strict_correct": true}
+{"id": "P159:639", "question": "Where is the headquarter of Kalahandi district?", "gold": ["Bhawanipatna"], "pred": "Kalahandi", "correct": false, "strict_correct": false}
+{"id": "P413:20", "question": "What position does Patrick Oboya play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P127:342", "question": "Who owns Circuit de la Sarthe?", "gold": ["Le Mans", "Automobile Club de l'Ouest"], "pred": "Société des Courses de France", "correct": false, "strict_correct": false}
+{"id": "P264:570", "question": "What music label is Kingdom of XII represented by?", "gold": ["SPV"], "pred": "Mute Records", "correct": false, "strict_correct": false}
+{"id": "P176:292", "question": "Which company is PGM-17 Thor produced by?", "gold": ["Douglas"], "pred": "General Dynamics", "correct": false, "strict_correct": false}
+{"id": "P106:841", "question": "What kind of work does Jerry Hayes do?", "gold": ["politician"], "pred": "Actor", "correct": false, "strict_correct": false}
+{"id": "P264:648", "question": "What music label is Every Day I Have to Cry represented by?", "gold": ["Checker"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P176:445", "question": "Which company is SM UB-4 produced by?", "gold": ["Friedrich Krupp Germaniawerft"], "pred": "Krupp", "correct": false, "strict_correct": false}
+{"id": "P19:736", "question": "Where was Vic Harris born?", "gold": ["Los Angeles"], "pred": "Baltimore, Maryland", "correct": false, "strict_correct": false}
+{"id": "P264:363", "question": "What music label is Nordic Quartet represented by?", "gold": ["ECM Records"], "pred": "Deutsche Grammophon", "correct": false, "strict_correct": false}
+{"id": "P127:432", "question": "Who owns Olga Mural Field at Schoonover Stadium?", "gold": ["Kent State University"], "pred": "Schoonover Stadium", "correct": false, "strict_correct": false}
+{"id": "P170:540", "question": "Who was St. Petronius created by?", "gold": ["Michelangelo"], "pred": "Pope Sixtus II", "correct": false, "strict_correct": false}
+{"id": "P112:201", "question": "Who founded CBS?", "gold": ["William S. Paley"], "pred": "William S. Paley", "correct": true, "strict_correct": true}
+{"id": "P740:218", "question": "Where was 98 Degrees founded?", "gold": ["Los Angeles"], "pred": "Los Angeles", "correct": true, "strict_correct": true}
+{"id": "P175:350", "question": "Who performed American Recordings?", "gold": ["Johnny Cash"], "pred": "The Grateful Dead", "correct": false, "strict_correct": false}
+{"id": "P17:928", "question": "Which country is Cîșla located in?", "gold": ["Moldova"], "pred": "Romania", "correct": false, "strict_correct": false}
+{"id": "P20:992", "question": "Where did Constantin Karadja die?", "gold": ["Bucharest"], "pred": "Sofia", "correct": false, "strict_correct": false}
+{"id": "P19:551", "question": "Where was Hans-Peter Gies born?", "gold": ["Berlin"], "pred": "Munich", "correct": false, "strict_correct": false}
+{"id": "P159:83", "question": "Where is the headquarter of Mitsui Group?", "gold": ["Tokyo"], "pred": "Tokyo", "correct": true, "strict_correct": true}
+{"id": "P264:749", "question": "What music label is Ace Troubleshooter represented by?", "gold": ["BEC Recordings"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P413:734", "question": "What position does Kimmo Timonen play?", "gold": ["defenceman"], "pred": "Defenceman", "correct": true, "strict_correct": true}
+{"id": "P176:890", "question": "Which company is Fiat 509 produced by?", "gold": ["Fiat"], "pred": "Fiat Chrysler Automobiles", "correct": true, "strict_correct": false}
+{"id": "P170:160", "question": "Who was The Story of Virginia created by?", "gold": ["Sandro Botticelli"], "pred": "John H. Johnson", "correct": false, "strict_correct": false}
+{"id": "P26:333", "question": "Who is Elias Disney married to?", "gold": ["Flora Call Disney"], "pred": "Doris Haddock", "correct": false, "strict_correct": false}
+{"id": "P50:921", "question": "Who is the author of The Nonexistent Knight?", "gold": ["Italo Calvino"], "pred": "Ernst Toller", "correct": false, "strict_correct": false}
+{"id": "P175:150", "question": "Who performed Hookah?", "gold": ["Tyga"], "pred": "The Kinks", "correct": false, "strict_correct": false}
+{"id": "P131:805", "question": "Where is Cragford located?", "gold": ["Clay County"], "pred": "Cragford, New South Wales", "correct": false, "strict_correct": false}
+{"id": "P131:673", "question": "Where is Coton Hill rail crash located?", "gold": ["Shrewsbury"], "pred": "Coton, Nottinghamshire", "correct": false, "strict_correct": false}
+{"id": "P20:675", "question": "Where did Raúl Sanguineti die?", "gold": ["Buenos Aires"], "pred": "Buenos Aires", "correct": true, "strict_correct": true}
+{"id": "P19:677", "question": "Where was G. Edward Bradley born?", "gold": ["Somerville"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P20:876", "question": "Where did James Leonard Gordon die?", "gold": ["Olongapo"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P413:756", "question": "What position does Mélido Pérez play?", "gold": ["pitcher"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P69:655", "question": "Where was Charles Abbott educated?", "gold": ["Winchester College"], "pred": "Eton College", "correct": false, "strict_correct": false}
+{"id": "P36:677", "question": "What is the capital of Gia Lai?", "gold": ["Pleiku"], "pred": "Pluak", "correct": false, "strict_correct": false}
+{"id": "P413:830", "question": "What position does Andrei Vasilevski play?", "gold": ["goaltender"], "pred": "Goaltender", "correct": true, "strict_correct": true}
+{"id": "P136:173", "question": "What type of music does Missing Daughters play?", "gold": ["action film"], "pred": "Post-hardcore", "correct": false, "strict_correct": false}
+{"id": "P26:54", "question": "Who is Mata Jito married to?", "gold": ["Guru Gobind Singh"], "pred": "Mata Jito", "correct": false, "strict_correct": false}
+{"id": "P264:698", "question": "What music label is Náttúra represented by?", "gold": ["One Little Indian"], "pred": "Nattura Records", "correct": false, "strict_correct": false}
+{"id": "P20:500", "question": "Where did Mohamed Boudiaf die?", "gold": ["Annaba"], "pred": "Algiers", "correct": false, "strict_correct": false}
+{"id": "P69:534", "question": "Where was Amy Wynn Pastor educated?", "gold": ["Pennsylvania State University"], "pred": "University of the South", "correct": false, "strict_correct": false}
+{"id": "P36:46", "question": "What is the capital of Rockhampton Region?", "gold": ["Rockhampton"], "pred": "Rockhampton", "correct": true, "strict_correct": true}
+{"id": "P495:620", "question": "Which country was Wheel Ghar Ghar Mein created in?", "gold": ["India"], "pred": "India", "correct": true, "strict_correct": true}
+{"id": "P740:130", "question": "Where was Simon Hackett founded?", "gold": ["Adelaide"], "pred": "New South Wales", "correct": false, "strict_correct": false}
+{"id": "P407:168", "question": "Which language was Pussy Riot: A Punk Prayer written in?", "gold": ["Russian"], "pred": "Russian", "correct": true, "strict_correct": true}
+{"id": "P50:491", "question": "Who is the author of Sunset Park?", "gold": ["Paul Auster"], "pred": "John F. Kennedy", "correct": false, "strict_correct": false}
+{"id": "P264:787", "question": "What music label is It Would Be You represented by?", "gold": ["Decca"], "pred": "RCA Records", "correct": false, "strict_correct": false}
+{"id": "P127:721", "question": "Who owns Broadgate?", "gold": ["GIC Private Limited", "British Land"], "pred": "Land Securities", "correct": false, "strict_correct": false}
+{"id": "P131:765", "question": "Where is Mascarville located?", "gold": ["Haute-Garonne"], "pred": "Mascarene Islands", "correct": false, "strict_correct": false}
+{"id": "P17:444", "question": "Which country is Stade Ange Casanova located in?", "gold": ["France"], "pred": "France", "correct": true, "strict_correct": true}
+{"id": "P131:858", "question": "Where is Hemmatabad-e Vahab located?", "gold": ["Gonbaki District"], "pred": "Tehran", "correct": false, "strict_correct": false}
+{"id": "P176:267", "question": "Which company is GWR 1661 Class produced by?", "gold": ["Swindon Works"], "pred": "Beyer, Peacock & Co.", "correct": false, "strict_correct": false}
+{"id": "P136:783", "question": "What type of music does Io ti amo play?", "gold": ["romantic comedy"], "pred": "Italian pop", "correct": false, "strict_correct": false}
+{"id": "P176:265", "question": "Which company is Hyundai Tucson produced by?", "gold": ["Hyundai Motor Company"], "pred": "Hyundai Motor Company", "correct": true, "strict_correct": true}
+{"id": "P136:51", "question": "What type of music does Punks not dad play?", "gold": ["punk rock"], "pred": "Heavy metal", "correct": false, "strict_correct": false}
+{"id": "P131:894", "question": "Where is Jakunówko located?", "gold": ["Gmina Pozezdrze"], "pred": "Poland", "correct": false, "strict_correct": false}
+{"id": "P36:525", "question": "What is the capital of canton of Bayeux?", "gold": ["Bayeux"], "pred": "Bayeux", "correct": true, "strict_correct": true}
+{"id": "P17:168", "question": "Which country is Shobeyshi-ye Kuchak located in?", "gold": ["Iran"], "pred": "Iran", "correct": true, "strict_correct": true}
+{"id": "P127:480", "question": "Who owns KBS N?", "gold": ["Korean Broadcasting System"], "pred": "KBS", "correct": false, "strict_correct": false}
+{"id": "P413:107", "question": "What position does Jim Neilson play?", "gold": ["defenceman"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P136:61", "question": "What type of music does Simon Kvamm play?", "gold": ["rock music"], "pred": "Progressive rock", "correct": false, "strict_correct": false}
+{"id": "P170:64", "question": "Who was Ruby created by?", "gold": ["Henry Scott Tuke"], "pred": "The Ruby Group", "correct": false, "strict_correct": false}
+{"id": "P19:535", "question": "Where was Alexandra Taylor born?", "gold": ["Egkomi Lefkosias"], "pred": "London", "correct": false, "strict_correct": false}
+{"id": "P176:757", "question": "Which company is Mercedes-Benz A-Class produced by?", "gold": ["Mercedes-Benz"], "pred": "Mercedes-Benz", "correct": true, "strict_correct": true}
+{"id": "P112:454", "question": "Who founded Adyar Library?", "gold": ["Henry Steel Olcott"], "pred": "S. Adyar", "correct": false, "strict_correct": false}
+{"id": "P40:101", "question": "Who is Charles XIII of Sweden's child?", "gold": ["Carl Löwenhielm"], "pred": "Charles XV of Sweden", "correct": false, "strict_correct": false}
+{"id": "P495:149", "question": "Which country was Giant created in?", "gold": ["Argentina"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P127:190", "question": "Who owns Murrayfield Stadium?", "gold": ["Scottish Rugby Union"], "pred": "Murrayfield Stadium Trust", "correct": false, "strict_correct": false}
+{"id": "P17:259", "question": "Which country is Mercato Shopping Mall located in?", "gold": ["United Arab Emirates"], "pred": "Italy", "correct": false, "strict_correct": false}
+{"id": "P40:474", "question": "Who is Matias Skard's child?", "gold": ["Sigmund Skard"], "pred": "Mats Skard", "correct": false, "strict_correct": false}
+{"id": "P175:347", "question": "Who performed Human?", "gold": ["Leo Ku"], "pred": "The Killers", "correct": false, "strict_correct": false}
+{"id": "P175:226", "question": "Who performed Come On Get Higher?", "gold": ["Matt Nathanson"], "pred": "The Rolling Stones", "correct": false, "strict_correct": false}
+{"id": "P495:222", "question": "Which country was Mantracker created in?", "gold": ["Canada"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P136:322", "question": "What type of music does Collie Buddz play?", "gold": ["reggae"], "pred": "Hip hop", "correct": false, "strict_correct": false}
+{"id": "P800:75", "question": "What is Thomas Davis famous for?", "gold": ["A Nation Once Again"], "pred": "African American abolitionist", "correct": false, "strict_correct": false}
+{"id": "P17:249", "question": "Which country is 22nd United States Congress located in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P127:142", "question": "Who owns Bay Park Square?", "gold": ["Simon Property Group"], "pred": "Bay Park Square", "correct": false, "strict_correct": false}
+{"id": "P19:183", "question": "Where was John Forgeham born?", "gold": ["Kidderminster"], "pred": "Baltimore", "correct": false, "strict_correct": false}
+{"id": "P20:177", "question": "Where did Yefim Golyshev die?", "gold": ["Paris"], "pred": "Moscow", "correct": false, "strict_correct": false}
+{"id": "P264:617", "question": "What music label is Coco Jones represented by?", "gold": ["Hollywood Records"], "pred": "Sony Music UK", "correct": false, "strict_correct": false}
+{"id": "P740:592", "question": "Where was Fishbone founded?", "gold": ["Los Angeles"], "pred": "Los Angeles", "correct": true, "strict_correct": true}
+{"id": "P175:824", "question": "Who performed December, 1963?", "gold": ["The Four Seasons"], "pred": "The Beatles", "correct": false, "strict_correct": false}
+{"id": "P495:514", "question": "Which country was Soulful Old Man Sunshine created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P159:247", "question": "Where is the headquarter of Lifepoint Hospitals?", "gold": ["Brentwood"], "pred": "New York", "correct": false, "strict_correct": false}
+{"id": "P407:551", "question": "Which language was Journal of Ancient History written in?", "gold": ["Russian"], "pred": "Latin", "correct": false, "strict_correct": false}
+{"id": "P26:497", "question": "Who is Milton Resnick married to?", "gold": ["Pat Passlof"], "pred": "Lillian Resnick", "correct": false, "strict_correct": false}
+{"id": "P407:453", "question": "Which language was Cisneros written in?", "gold": ["Spanish"], "pred": "Spanish", "correct": true, "strict_correct": true}
+{"id": "P20:406", "question": "Where did Salima Machamba die?", "gold": ["Pesmes"], "pred": "Dar es Salaam", "correct": false, "strict_correct": false}
+{"id": "P159:447", "question": "Where is the headquarter of Alere?", "gold": ["Waltham"], "pred": "Tarrytown, New York", "correct": false, "strict_correct": false}
+{"id": "P740:783", "question": "Where was The Hertz Corporation founded?", "gold": ["Chicago"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P159:593", "question": "Where is the headquarter of Leeds Federated Housing Association?", "gold": ["Leeds"], "pred": "Leeds", "correct": true, "strict_correct": true}
+{"id": "P40:455", "question": "Who is Moshe Ivgy's child?", "gold": ["Dana Ivgy"], "pred": "Yael Ivgy", "correct": false, "strict_correct": false}
+{"id": "P170:398", "question": "Who was Night of the Hurricane created by?", "gold": ["Seth MacFarlane"], "pred": "Mike Friedrich", "correct": false, "strict_correct": false}
+{"id": "P176:793", "question": "Which company is Bentley S1 produced by?", "gold": ["Bentley"], "pred": "Bentley", "correct": true, "strict_correct": true}
+{"id": "P40:922", "question": "Who is Ælfgifu of York's child?", "gold": ["Edmund II of England"], "pred": "Cnut the Great", "correct": false, "strict_correct": false}
+{"id": "P69:121", "question": "Where was Janet Cobbs educated?", "gold": ["North Dakota State University"], "pred": "University of North Carolina at Chapel Hill", "correct": false, "strict_correct": false}
+{"id": "P17:238", "question": "Which country is Wikiwoods located in?", "gold": ["Germany"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P127:644", "question": "Who owns Lahti Stadium?", "gold": ["Lahti"], "pred": "Lahti City", "correct": true, "strict_correct": false}
+{"id": "P20:900", "question": "Where did Hans Westman die?", "gold": ["Lund"], "pred": "Stockholm", "correct": false, "strict_correct": false}
+{"id": "P127:510", "question": "Who owns Bristol Observer?", "gold": ["Local World"], "pred": "Bristol Media Group", "correct": false, "strict_correct": false}
+{"id": "P276:428", "question": "Where is Battle of Nykarleby located?", "gold": ["Nykarleby"], "pred": "Nykarleby", "correct": true, "strict_correct": true}
+{"id": "P112:16", "question": "Who founded Sahara India Pariwar?", "gold": ["Subrata Roy"], "pred": "Gulshan Kumar", "correct": false, "strict_correct": false}
+{"id": "P175:784", "question": "Who performed Potential New Boyfriend?", "gold": ["Dolly Parton"], "pred": "The 1975", "correct": false, "strict_correct": false}
+{"id": "P36:632", "question": "What is the capital of canton of Vittel?", "gold": ["Vittel"], "pred": "Vittel", "correct": true, "strict_correct": true}
+{"id": "P407:595", "question": "Which language was Europa Magazine written in?", "gold": ["Bosnian"], "pred": "English", "correct": false, "strict_correct": false}
+{"id": "P26:176", "question": "Who is César Ramírez married to?", "gold": ["Alicia Vergel"], "pred": "María José Ramírez", "correct": false, "strict_correct": false}
+{"id": "P131:395", "question": "Where is East Taphouse located?", "gold": ["St Pinnock"], "pred": "Glasgow", "correct": false, "strict_correct": false}
+{"id": "P26:492", "question": "Who is Charles T. Hayden married to?", "gold": ["Sallie Davis Hayden"], "pred": "Mary Hayden", "correct": false, "strict_correct": false}
+{"id": "P17:2", "question": "Which country is Lanumodera located in?", "gold": ["Sri Lanka"], "pred": "Indonesia", "correct": false, "strict_correct": false}
+{"id": "P20:211", "question": "Where did Đorđe Vajfert die?", "gold": ["Belgrade"], "pred": "Belgrade", "correct": true, "strict_correct": true}
+{"id": "P26:477", "question": "Who is Margaret Tallichet married to?", "gold": ["William Wyler"], "pred": "John Tallichet", "correct": false, "strict_correct": false}
+{"id": "P276:769", "question": "Where is Delivery of the Keys located?", "gold": ["Sistine Chapel"], "pred": "New York", "correct": false, "strict_correct": false}
+{"id": "P40:481", "question": "Who is Vijay Mallya's child?", "gold": ["Sid Mallya"], "pred": "Vijay Mallya's son", "correct": false, "strict_correct": false}
+{"id": "P159:793", "question": "Where is the headquarter of Università Cattolica del Sacro Cuore?", "gold": ["Milan"], "pred": "Milan", "correct": true, "strict_correct": true}
+{"id": "P106:642", "question": "What kind of work does Lois Walden do?", "gold": ["record producer", "songwriter"], "pred": "Actress", "correct": false, "strict_correct": false}
+{"id": "P136:350", "question": "What type of music does Running Man play?", "gold": ["action film"], "pred": "Rock", "correct": false, "strict_correct": false}
+{"id": "P413:257", "question": "What position does Ángel de Los Santos Cano play?", "gold": ["midfielder"], "pred": "Defender", "correct": false, "strict_correct": false}
+{"id": "P26:890", "question": "Who is Amanda Palmer married to?", "gold": ["Neil Gaiman"], "pred": "Ben Gibbard", "correct": false, "strict_correct": false}
+{"id": "P159:878", "question": "Where is the headquarter of S.S. Formia Calcio?", "gold": ["Formia"], "pred": "Formia", "correct": true, "strict_correct": true}
+{"id": "P69:647", "question": "Where was Robert Dillon, 3rd Baron Clonbrock educated?", "gold": ["Christ Church", "Eton College"], "pred": "Trinity College Dublin", "correct": false, "strict_correct": false}
+{"id": "P170:377", "question": "Who was Neil's Puppet Dreams created by?", "gold": ["Neil Patrick Harris"], "pred": "Neil Gaiman", "correct": false, "strict_correct": false}
+{"id": "P40:139", "question": "Who is Chakrabongse Bhuvanadh's child?", "gold": ["Chula Chakrabongse"], "pred": "Bhumibol Adulyadej", "correct": false, "strict_correct": false}
+{"id": "P112:309", "question": "Who founded Holiday Magic?", "gold": ["William Penn Patrick"], "pred": "John and Mary Ann", "correct": false, "strict_correct": false}
+{"id": "P170:467", "question": "Who was Linda Green created by?", "gold": ["Paul Abbott"], "pred": "Linda Green", "correct": false, "strict_correct": false}
+{"id": "P407:556", "question": "Which language was An Easy Life written in?", "gold": ["Russian"], "pred": "English", "correct": false, "strict_correct": false}
+{"id": "P17:503", "question": "Which country is Wallerstein located in?", "gold": ["Germany"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P20:648", "question": "Where did Josef Ackermann die?", "gold": ["Vallendar"], "pred": "Berlin", "correct": false, "strict_correct": false}
+{"id": "P176:327", "question": "Which company is Crow produced by?", "gold": ["Pacific Missile Test Center"], "pred": "Crow Communications", "correct": false, "strict_correct": false}
+{"id": "P36:235", "question": "What is the capital of Basilicata?", "gold": ["Potenza"], "pred": "Potenza", "correct": true, "strict_correct": true}
+{"id": "P136:270", "question": "What type of music does The Henningsens play?", "gold": ["country music"], "pred": "Folk music", "correct": false, "strict_correct": false}
+{"id": "P264:804", "question": "What music label is Mathematics represented by?", "gold": ["Heavenly Recordings"], "pred": "Rise Records", "correct": false, "strict_correct": false}
+{"id": "P413:837", "question": "What position does Brad Tiley play?", "gold": ["defenceman"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P112:139", "question": "Who founded Winona Cargile Alexander?", "gold": ["Delta Sigma Theta"], "pred": "Winona Cargile", "correct": false, "strict_correct": false}
+{"id": "P40:312", "question": "Who is Fyodor Petrovich Komissarzhevsky's child?", "gold": ["Theodore Komisarjevsky", "Vera Komissarzhevskaya"], "pred": "Vladimir Komissarzhevsky", "correct": false, "strict_correct": false}
+{"id": "P26:318", "question": "Who is Anthony Squire married to?", "gold": ["Shelagh Fraser"], "pred": "Liz Squire", "correct": false, "strict_correct": false}
+{"id": "P131:674", "question": "Where is John F. Kennedy Presidential Library and Museum located?", "gold": ["Boston"], "pred": "Boston, Massachusetts", "correct": true, "strict_correct": false}
+{"id": "P740:577", "question": "Where was Biff Bang Pow! founded?", "gold": ["London"], "pred": "Los Angeles", "correct": false, "strict_correct": false}
+{"id": "P106:143", "question": "What kind of work does Steven Roman do?", "gold": ["mathematician"], "pred": "Music producer", "correct": false, "strict_correct": false}
+{"id": "P17:362", "question": "Which country is San Mauro Pascoli located in?", "gold": ["Italy"], "pred": "Italy", "correct": true, "strict_correct": true}
+{"id": "P276:51", "question": "Where is 1948 Cairo bombings located?", "gold": ["Cairo"], "pred": "Cairo", "correct": true, "strict_correct": true}
+{"id": "P740:250", "question": "Where was Q-York founded?", "gold": ["Queens"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P50:378", "question": "Who is the author of Scarlet Feather?", "gold": ["Maeve Binchy"], "pred": "G. P. Putnam's Sons", "correct": false, "strict_correct": false}
+{"id": "P495:670", "question": "Which country was Sexy Evil Genius created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P20:236", "question": "Where did Ernst Lissauer die?", "gold": ["Vienna"], "pred": "Berlin", "correct": false, "strict_correct": false}
+{"id": "P136:764", "question": "What type of music does C-Block play?", "gold": ["hip hop music"], "pred": "Hip hop", "correct": false, "strict_correct": false}
+{"id": "P40:247", "question": "Who is Yakov Eshpay's child?", "gold": ["Andrei Eshpai"], "pred": "Yakov Eshpay", "correct": false, "strict_correct": false}
+{"id": "P264:147", "question": "What music label is Ai Otsuka represented by?", "gold": ["Avex Trax", "Avex Group"], "pred": "Sony Music Japan", "correct": false, "strict_correct": false}
+{"id": "P159:330", "question": "Where is the headquarter of Hash House a go go?", "gold": ["San Diego"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P20:131", "question": "Where did François Byssot de la Rivière die?", "gold": ["Quebec"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P26:724", "question": "Who is Ethel D. Jacobs married to?", "gold": ["Hirsch Jacobs"], "pred": "William H. Jacobs", "correct": false, "strict_correct": false}
+{"id": "P26:804", "question": "Who is Carlotta Grisi married to?", "gold": ["Jules Perrot"], "pred": "Giacomo Meyerbeer", "correct": false, "strict_correct": false}
+{"id": "P50:948", "question": "Who is the author of Zweites Buch?", "gold": ["Adolf Hitler"], "pred": "Johann Georg Hamann", "correct": false, "strict_correct": false}
+{"id": "P407:396", "question": "Which language was Charuga written in?", "gold": ["Croatian"], "pred": "Latin", "correct": false, "strict_correct": false}
+{"id": "P407:123", "question": "Which language was Mlada written in?", "gold": ["Russian"], "pred": "Czech", "correct": false, "strict_correct": false}
+{"id": "P69:763", "question": "Where was Mika Arisaka educated?", "gold": ["Berklee College of Music"], "pred": "University of Tokyo", "correct": false, "strict_correct": false}
+{"id": "P740:25", "question": "Where was The Quireboys founded?", "gold": ["London"], "pred": "London", "correct": true, "strict_correct": true}
+{"id": "P413:986", "question": "What position does Tore Söderholm play?", "gold": ["midfielder"], "pred": "Defensive midfielder", "correct": true, "strict_correct": false}
+{"id": "P264:33", "question": "What music label is True represented by?", "gold": ["Chrysalis Records"], "pred": "Roc Nation", "correct": false, "strict_correct": false}
+{"id": "P50:778", "question": "Who is the author of The Dark Is Rising Sequence?", "gold": ["Susan Cooper"], "pred": "Susan Cooper", "correct": true, "strict_correct": true}
+{"id": "P407:139", "question": "Which language was Protimuhurtey written in?", "gold": ["Bengali"], "pred": "Bengali", "correct": true, "strict_correct": true}
+{"id": "P276:541", "question": "Where is Battle of Fraustadt located?", "gold": ["Wschowa"], "pred": "Fraustadt", "correct": false, "strict_correct": false}
+{"id": "P159:131", "question": "Where is the headquarter of Summerhill College?", "gold": ["Sligo"], "pred": "Summerhill, Suffolk", "correct": false, "strict_correct": false}
+{"id": "P159:409", "question": "Where is the headquarter of Leonid Chernovetskyi Bloc?", "gold": ["Kyiv"], "pred": "Kyiv", "correct": true, "strict_correct": true}
+{"id": "P40:331", "question": "Who is Constantine I of Torres's child?", "gold": ["Gonario II of Torres"], "pred": "Constantine II of Torres", "correct": false, "strict_correct": false}
+{"id": "P20:533", "question": "Where did Shimon Yaakov Gliksberg die?", "gold": ["Tel Aviv"], "pred": "Jerusalem", "correct": false, "strict_correct": false}
+{"id": "P495:126", "question": "Which country was Let the Good Times Roll created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P413:131", "question": "What position does Lee Bell play?", "gold": ["midfielder"], "pred": "Defensive back", "correct": false, "strict_correct": false}
+{"id": "P176:661", "question": "Which company is Selmer Mark VI produced by?", "gold": ["Henri Selmer Paris"], "pred": "Selmer", "correct": false, "strict_correct": false}
+{"id": "P407:329", "question": "Which language was La Conexion written in?", "gold": ["Spanish", "English"], "pred": "Spanish", "correct": true, "strict_correct": true}
+{"id": "P19:513", "question": "Where was Derek Clarke born?", "gold": ["Willenhall"], "pred": "Belfast", "correct": false, "strict_correct": false}
+{"id": "P136:445", "question": "What type of music does The Mother We Share play?", "gold": ["synth-pop"], "pred": "Post-hardcore", "correct": false, "strict_correct": false}
+{"id": "P69:636", "question": "Where was Eben Jenks Loomis educated?", "gold": ["Harvard University"], "pred": "Harvard University", "correct": true, "strict_correct": true}
+{"id": "P159:554", "question": "Where is the headquarter of TTS Marine?", "gold": ["Bergen"], "pred": "Mumbai", "correct": false, "strict_correct": false}
+{"id": "P40:166", "question": "Who is Ham's child?", "gold": ["Phut", "Mizraim"], "pred": "Abraham", "correct": false, "strict_correct": false}
+{"id": "P50:960", "question": "Who is the author of Brihatkatha?", "gold": ["Gunadhya"], "pred": "Bana Bhatta", "correct": false, "strict_correct": false}
+{"id": "P800:117", "question": "What is Günter Grass famous for?", "gold": ["The Tin Drum"], "pred": "The Nobel Prize in Literature", "correct": false, "strict_correct": false}
+{"id": "P19:595", "question": "Where was Kreesha Turner born?", "gold": ["Edmonton"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P17:64", "question": "Which country is Valea Neagră River located in?", "gold": ["Romania"], "pred": "Romania", "correct": true, "strict_correct": true}
+{"id": "P131:870", "question": "Where is Vosketap located?", "gold": ["Ararat Province"], "pred": "Vosketap", "correct": false, "strict_correct": false}
+{"id": "P19:610", "question": "Where was Christian Geo Heltboe born?", "gold": ["Aalborg"], "pred": "Helsingør", "correct": false, "strict_correct": false}
+{"id": "P69:284", "question": "Where was Patrick Balfour, 3rd Baron Kinross educated?", "gold": ["Winchester College"], "pred": "Eton College", "correct": false, "strict_correct": false}
+{"id": "P740:157", "question": "Where was Jenny & Tyler founded?", "gold": ["Newark"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P495:944", "question": "Which country was Swiss war tax referendum, 1915 created in?", "gold": ["Switzerland"], "pred": "Switzerland", "correct": true, "strict_correct": true}
+{"id": "P495:96", "question": "Which country was Earth and Ashes created in?", "gold": ["Afghanistan"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P740:389", "question": "Where was Heritage Auctions founded?", "gold": ["Dallas"], "pred": "Dallas", "correct": true, "strict_correct": true}
+{"id": "P112:441", "question": "Who founded The Liberals?", "gold": ["Stefanos Manos"], "pred": "Sir Robert Borden", "correct": false, "strict_correct": false}
+{"id": "P159:708", "question": "Where is the headquarter of Hunter Douglas?", "gold": ["Rotterdam"], "pred": "Beverly, Massachusetts", "correct": false, "strict_correct": false}
+{"id": "P40:840", "question": "Who is Roy Castle's child?", "gold": ["Ben Castle"], "pred": "Glynis Johns", "correct": false, "strict_correct": false}
+{"id": "P264:38", "question": "What music label is Only You represented by?", "gold": ["Zetima"], "pred": "Sony Music Entertainment", "correct": false, "strict_correct": false}
+{"id": "P127:348", "question": "Who owns Starr Arena?", "gold": ["Colgate University"], "pred": "Starr Center for the Performing Arts", "correct": false, "strict_correct": false}
+{"id": "P495:463", "question": "Which country was See You Tomorrow, Everyone created in?", "gold": ["Japan"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P159:470", "question": "Where is the headquarter of Thales Rail Signalling Solutions?", "gold": ["Toronto"], "pred": "Paris", "correct": false, "strict_correct": false}
+{"id": "P413:240", "question": "What position does Corey Mays play?", "gold": ["linebacker"], "pred": "Shortstop", "correct": false, "strict_correct": false}
+{"id": "P495:38", "question": "Which country was Good Charlotte created in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P131:656", "question": "Where is Chataparru located?", "gold": ["Andhra Pradesh"], "pred": "Andhra Pradesh", "correct": true, "strict_correct": true}
+{"id": "P50:608", "question": "Who is the author of Phoebe, Junior?", "gold": ["Margaret Oliphant"], "pred": "John L. O'Sullivan", "correct": false, "strict_correct": false}
+{"id": "P800:199", "question": "What is Stephen King famous for?", "gold": ["The Dark Tower", "From a Buick 8", "Needful Things"], "pred": "Horror fiction", "correct": false, "strict_correct": false}
+{"id": "P69:239", "question": "Where was Michel Boudart educated?", "gold": ["Princeton University"], "pred": "École Polytechnique", "correct": false, "strict_correct": false}
+{"id": "P19:476", "question": "Where was Emmett Davis born?", "gold": ["Gloversville"], "pred": "Chicago", "correct": false, "strict_correct": false}
+{"id": "P175:729", "question": "Who performed Bop Doo-Wopp?", "gold": ["The Manhattan Transfer"], "pred": "The Four Lads", "correct": false, "strict_correct": false}
+{"id": "P175:469", "question": "Who performed Buckets of Rain?", "gold": ["Bob Dylan"], "pred": "The Kinks", "correct": false, "strict_correct": false}
+{"id": "P26:723", "question": "Who is Josh Randall married to?", "gold": ["Claire Rankin"], "pred": "Katie Randall", "correct": false, "strict_correct": false}
+{"id": "P20:960", "question": "Where did Gene Snyder die?", "gold": ["York"], "pred": "New York City", "correct": true, "strict_correct": false}
+{"id": "P276:220", "question": "Where is Noordenveld, Norg located?", "gold": ["Norg"], "pred": "Netherlands", "correct": false, "strict_correct": false}
+{"id": "P276:17", "question": "Where is Agony in the Garden located?", "gold": ["National Gallery"], "pred": "Bath", "correct": false, "strict_correct": false}
+{"id": "P17:884", "question": "Which country is Research Park, University of Illinois at Urbana-Champaign located in?", "gold": ["United States of America"], "pred": "United States", "correct": false, "strict_correct": false}
+{"id": "P740:200", "question": "Where was Dakrya founded?", "gold": ["Athens"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P407:394", "question": "Which language was Pütsep written in?", "gold": ["Estonian"], "pred": "Estonian", "correct": true, "strict_correct": true}
+{"id": "P127:71", "question": "Who owns M-179?", "gold": ["Michigan Department of Transportation"], "pred": "M-179", "correct": false, "strict_correct": false}
+{"id": "P26:524", "question": "Who is Harry Shearer married to?", "gold": ["Judith Owen"], "pred": "Linda Shearer", "correct": false, "strict_correct": false}
+{"id": "P106:146", "question": "What kind of work does Marion Molteno do?", "gold": ["novelist"], "pred": "Actress", "correct": false, "strict_correct": false}
+{"id": "P26:132", "question": "Who is Humphrey Bogart married to?", "gold": ["Mary Philips", "Mayo Methot", "Lauren Bacall"], "pred": "Paulette Goddard", "correct": false, "strict_correct": false}
+{"id": "P740:107", "question": "Where was Ludus founded?", "gold": ["Manchester"], "pred": "Rome", "correct": false, "strict_correct": false}
+{"id": "P20:984", "question": "Where did Michele Pane die?", "gold": ["Chicago"], "pred": "Rome", "correct": false, "strict_correct": false}
+{"id": "P159:230", "question": "Where is the headquarter of National Party?", "gold": ["Warsaw"], "pred": "Auckland", "correct": false, "strict_correct": false}
+{"id": "P276:50", "question": "Where is Frog Baby Fountain located?", "gold": ["Ball State University"], "pred": "Garden of the Gods", "correct": false, "strict_correct": false}
+{"id": "P40:943", "question": "Who is Ariobarzanes I of Cappadocia's child?", "gold": ["Isias", "Ariobarzanes II of Cappadocia"], "pred": "Ariobarzanes II", "correct": false, "strict_correct": false}
+{"id": "P19:651", "question": "Where was Jean van de Velde born?", "gold": ["Mont-de-Marsan"], "pred": "Brussels", "correct": false, "strict_correct": false}
+{"id": "P19:311", "question": "Where was Mahyadi Panggabean born?", "gold": ["Tapanuli Tengah"], "pred": "Jakarta", "correct": false, "strict_correct": false}
+{"id": "P176:654", "question": "Which company is German submarine U-533 produced by?", "gold": ["Deutsche Werft"], "pred": "Krupp", "correct": false, "strict_correct": false}
+{"id": "P740:291", "question": "Where was Unlocking the Truth founded?", "gold": ["Brooklyn"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P264:905", "question": "What music label is Open Excursions represented by?", "gold": ["Curling Legs"], "pred": "Rough Trade", "correct": false, "strict_correct": false}
+{"id": "P20:466", "question": "Where did Hy Vandenberg die?", "gold": ["Bloomington"], "pred": "New York City", "correct": false, "strict_correct": false}
+{"id": "P40:40", "question": "Who is Hosokawa Katsumoto's child?", "gold": ["Hosokawa Masamoto"], "pred": "Hosokawa Masamoto", "correct": true, "strict_correct": true}
+{"id": "P131:932", "question": "Where is Kilby Provincial Park located?", "gold": ["British Columbia"], "pred": "British Columbia", "correct": true, "strict_correct": true}

@@ -232,7 +232,8 @@ def hash_doc_list(
             prefix = format_qa_prefix(rec_tok, row["question"])
             p_ids = rec_tok.encode(prefix, add_special_tokens=False)
             ans = row["answers"][0] if row.get("answers") else ""
-            full_ids = rec_tok.encode(prefix + ans, add_special_tokens=False)[:max_len]
+            eos_str = rec_tok.eos_token or ""
+            full_ids = rec_tok.encode(prefix + ans + eos_str, add_special_tokens=False)[:max_len]
             if len(full_ids) <= len(p_ids):
                 continue
             loss_start = max(0, len(p_ids) - 1)
@@ -637,9 +638,11 @@ def main() -> None:
     ap.add_argument("--token-map-bin", required=True)
     ap.add_argument("--build-cache", action="store_true")
     ap.add_argument("--recompute-centering", action="store_true")
+    ap.add_argument("--refresh-qa-cache", action="store_true")
     ap.add_argument("--cache-path", default="/home/ces/nemosand/data/df1_09/phase_b_cache.pt")
     ap.add_argument("--prose-train-jsonl", default="/home/ces/nemosand/data/df1_09/phase_b_mix/prose_train.jsonl")
     ap.add_argument("--qa-train-jsonl", default="/home/ces/nemosand/data/df1_09/phase_b_mix/qa_train.jsonl")
+    ap.add_argument("--qa-val-jsonl", default="/home/ces/nemosand/data/df1_09/phase_b_mix/qa_val_v2.jsonl")
     ap.add_argument("--anchor-train-jsonl", default="/home/ces/nemosand/data/df1_09/phase_b_mix/anchor_train.jsonl")
     ap.add_argument("--anchor-eval-jsonl", default="/home/ces/nemosand/data/df1_09/phase_b_mix/anchor_eval.jsonl")
     ap.add_argument("--sealed-dir", default="/home/ces/nemosand/data/df_v1")
@@ -660,6 +663,7 @@ def main() -> None:
     ap.add_argument("--surprisal-beta", type=float, default=1.0)
     ap.add_argument("--qa-frac", type=float, default=0.0)
     ap.add_argument("--resume-readers-from", default="")
+    ap.add_argument("--resume-lora-from", default="")
     ap.add_argument("--freeze-readers", action="store_true")
     ap.add_argument("--use-lora", action="store_true")
     ap.add_argument("--lora-start-layer", type=int, default=11)
@@ -709,6 +713,58 @@ def main() -> None:
         print(f"[recenter] DONE in {time.perf_counter() - t0:.1f}s -> {cache_path}", flush=True)
         return
 
+    if args.refresh_qa_cache:
+        t0 = time.perf_counter()
+        cache_path = pathlib.Path(args.cache_path)
+        device = torch.device("cuda:0")
+        used_slots = (0, 1)
+        print(f"[refresh_qa] Loading cache {cache_path} ...", flush=True)
+        cache = torch.load(cache_path, map_location="cpu", weights_only=False)
+        rec_tok = AutoTokenizer.from_pretrained(args.model_dir, trust_remote_code=True)
+        don_tok = AutoTokenizer.from_pretrained(args.donor_tok_id, trust_remote_code=True)
+        meta = load_ds41_engram_meta(args.meta_json)
+        bridge = DS41CrossTokenizerBridge(
+            recipient_tokenizer=rec_tok, donor_tokenizer=don_tok,
+            meta_json_path=args.meta_json, token_map_bin_path=args.token_map_bin, window_tokens=8,
+        )
+        qa_tr_rows = load_jsonl_any(pathlib.Path(args.qa_train_jsonl))
+        qa_va_rows = load_jsonl_any(pathlib.Path(args.qa_val_jsonl)) if pathlib.Path(args.qa_val_jsonl).exists() else []
+        print(f"[refresh_qa] Hashing qa_train={len(qa_tr_rows)} qa_val={len(qa_va_rows)} (with EOS={rec_tok.eos_token!r}) ...", flush=True)
+        qa_train = hash_doc_list_parallel(qa_tr_rows, rec_tok, bridge, max_len=args.max_len, used_slots=used_slots, qa=True, n_workers=16)
+        qa_val = hash_doc_list_parallel(qa_va_rows, rec_tok, bridge, max_len=args.max_len, used_slots=used_slots, qa=True, n_workers=8) if qa_va_rows else []
+        eos_id = rec_tok.eos_token_id
+        short_tr = [it for it in qa_train if len(it["ids"]) < args.max_len]
+        eos_ok = sum(1 for it in short_tr if int(it["ids"][-1]) == eos_id)
+        assert eos_ok == len(short_tr), f"EOS assertion failed: {eos_ok}/{len(short_tr)} short QA items end with eos_id={eos_id}"
+        print(f"[refresh_qa] EOS verified on {eos_ok}/{len(short_tr)} short qa_train items", flush=True)
+
+        print("[refresh_qa] Precomputing base_nll_u8 on qa_train ...", flush=True)
+        model = AutoModelForCausalLM.from_pretrained(args.model_dir, dtype=torch.float16, trust_remote_code=True).to(device).eval()
+        rec_tok_pad = rec_tok.pad_token_id if rec_tok.pad_token_id is not None else (eos_id or 0)
+        with torch.no_grad():
+            for i in range(0, len(qa_train), 8):
+                chunk = qa_train[i: i + 8]
+                max_t = max(len(it["ids"]) for it in chunk)
+                x = torch.full((len(chunk), max_t), rec_tok_pad, dtype=torch.long, device=device)
+                m = torch.zeros((len(chunk), max_t), dtype=torch.bool, device=device)
+                for bi, it in enumerate(chunk):
+                    t = len(it["ids"])
+                    x[bi, :t] = torch.from_numpy(it["ids"].astype(np.int64))
+                    m[bi, :t] = True
+                logits = model(input_ids=x, attention_mask=m, use_cache=False).logits.float()
+                nll = F.cross_entropy(logits[:, :-1].reshape(-1, logits.size(-1)), x[:, 1:].reshape(-1), reduction="none").view(len(chunk), max_t - 1).cpu().numpy()
+                for bi, it in enumerate(chunk):
+                    t = len(it["ids"])
+                    ls = int(it["loss_start"])
+                    it["base_nll_u8"] = np.clip(np.round(nll[bi, ls: t - 1] * 20.0), 0, 255).astype(np.uint8)
+                if (i + 8) % 4000 == 0 or i + 8 >= len(qa_train):
+                    print(f"[refresh_qa]   base_nll {min(i+8, len(qa_train))}/{len(qa_train)} ({time.perf_counter()-t0:.1f}s)", flush=True)
+        cache["qa_train"] = qa_train
+        cache["qa_val"] = qa_val
+        torch.save(cache, cache_path)
+        print(f"[refresh_qa] DONE in {time.perf_counter()-t0:.1f}s -> {cache_path} (qa_train={len(qa_train)}, qa_val={len(qa_val)})", flush=True)
+        return
+
     assert args.out_dir, "--out-dir is required"
     random.seed(args.seed)
     np.random.seed(args.seed)
@@ -733,6 +789,7 @@ def main() -> None:
     cache = torch.load(args.cache_path, map_location="cpu", weights_only=False)
     prose_train = cache["prose_train"]
     qa_train = cache["qa_train"]
+    qa_val = cache.get("qa_val", [])
     anchor_train = cache["anchor_train"]
     anchor_eval = cache["anchor_eval"]
     sealed_prose = cache["sealed_prose"]
@@ -834,6 +891,10 @@ def main() -> None:
         )
         model.enable_input_require_grads()
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        if args.resume_lora_from:
+            l_ckpt = torch.load(args.resume_lora_from, map_location="cpu", weights_only=False)
+            lora_wrappers.load_state_dict(l_ckpt["lora"], strict=True)
+            print(f"[{tag}] Loaded LoRA weights from {args.resume_lora_from}", flush=True)
 
     n_reader_p = sum(p.numel() for p in readers.parameters())
     n_reader_tr = sum(p.numel() for p in readers.parameters() if p.requires_grad)
@@ -1283,7 +1344,9 @@ def main() -> None:
                         pmode = "perm_sham" if is_mh else "dose_matched_sham"
                         fill_ctx(rd, mode=pmode, tau=tau_now, shuf_dict=rd_perm, mask=mb)
                         glp_s = F.log_softmax(model(input_ids=xb, attention_mask=mb, use_cache=False).logits.float(), dim=-1)
-                        loss_sham_kl = ((bp_s * (blp_s - glp_s)).sum(dim=-1) * mb.float()).sum() / mb.float().sum().clamp(min=1.0)
+                        # Focus sham_kl strictly on shifted supervised tokens lmb (answer+EOS on QA, all tokens on prose)
+                        lm_f = lmb.float()
+                        loss_sham_kl = ((bp_s[:, :-1] * (blp_s[:, :-1] - glp_s[:, :-1])).sum(dim=-1) * lm_f).sum() / lm_f.sum().clamp(min=1.0)
                         (args.lambda_sham_kl * loss_sham_kl).backward()
                         sham_kl_val = float(loss_sham_kl.item())
                         del blp_s, bp_s, glp_s, loss_sham_kl
@@ -1352,12 +1415,31 @@ def main() -> None:
                         rec["val_zh_novel"] = val_zh.get("novel")
                         rec["val_anc_kl"] = val_anc["overall_kl"]
                         rec["val_anc_g"] = {k: v["mean_g"] for k, v in val_anc["by_stratum"].items()}
+                        if qa_val and args.qa_frac > 0.0:
+                            qsub = qa_val[:100]
+                            qperm = make_permuted_donor_list(qsub, used_slots)
+                            vq: dict = {}
+                            qmodes = ["true"] if is_ffn else ["true", ("perm_sham" if is_mh else "dose_matched_sham")]
+                            for qm in qmodes:
+                                qc = qs = ql = 0
+                                for qi, qit in enumerate(qsub):
+                                    _gids, pred = decode_qa_one_cache(qit, qperm[qi], qm, max_new=16)
+                                    qc += int(answer_matches(pred, qit["answers"]))
+                                    qs += int(answer_matches_strict(pred, qit["answers"]))
+                                    ql += len(pred)
+                                pfx = "true" if qm == "true" else "perm"
+                                vq[f"{pfx}_acc"] = round(qc / max(1, len(qsub)), 4)
+                                vq[f"{pfx}_strict"] = round(qs / max(1, len(qsub)), 4)
+                                vq[f"{pfx}_avg_len"] = round(ql / max(1, len(qsub)), 1)
+                            rec["val_qa"] = vq
                         ckpt_mid = {
                             "arm": args.arm, "tag": tag, "step": step, "hooks": slot_for_layer,
                             "use_ctx_mod": (not args.no_w_ctx), "readers": readers.state_dict(),
                         }
                         if args.use_lora:
                             ckpt_mid["lora"] = lora_wrappers.state_dict()
+                            ckpt_mid["lora_start_layer"] = args.lora_start_layer
+                            ckpt_mid["lora_rank"] = args.lora_rank
                         torch.save(ckpt_mid, out_dir / f"checkpoint_step{step}.pt")
                     log_fh.write(json.dumps(rec) + "\n")
                     log_fh.flush()
@@ -1369,6 +1451,8 @@ def main() -> None:
         }
         if args.use_lora:
             ckpt["lora"] = lora_wrappers.state_dict()
+            ckpt["lora_start_layer"] = args.lora_start_layer
+            ckpt["lora_rank"] = args.lora_rank
         torch.save(ckpt, out_dir / "checkpoint.pt")
         if args.use_lora:
             model.gradient_checkpointing_disable()

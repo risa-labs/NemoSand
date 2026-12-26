@@ -1,0 +1,645 @@
+{
+  "sealed_prose_b3": {
+    "enwiki_clean_1k": {
+      "mh_all": {
+        "tokens": 250193,
+        "base": 2.22627,
+        "true": 2.16989,
+        "t_minus_b": -0.05638,
+        "perm": 2.22191,
+        "p_minus_b": -0.00436,
+        "t_minus_p": -0.05201
+      },
+      "mh_novel": {
+        "tokens": 186290,
+        "base": 2.31038,
+        "true": 2.2647,
+        "t_minus_b": -0.04568,
+        "perm": 2.30672,
+        "p_minus_b": -0.00365,
+        "t_minus_p": -0.04203
+      },
+      "mh_paired": {
+        "mean_dNLL": -0.053128,
+        "se": 0.001971,
+        "t_stat": -26.95,
+        "true_wins": 888,
+        "perm_wins": 112
+      },
+      "ffn_all_t_minus_b": -0.04784,
+      "ffn_novel_t_minus_b": -0.03458
+    },
+    "zhwiki_clean_500": {
+      "mh_all": {
+        "tokens": 127500,
+        "base": 2.81714,
+        "true": 2.81126,
+        "t_minus_b": -0.00589,
+        "perm": 2.82328,
+        "p_minus_b": 0.00613,
+        "t_minus_p": -0.01202
+      },
+      "mh_novel": {
+        "tokens": 118065,
+        "base": 2.84954,
+        "true": 2.84482,
+        "t_minus_b": -0.00472,
+        "perm": 2.85597,
+        "p_minus_b": 0.00643,
+        "t_minus_p": -0.01116
+      },
+      "mh_paired": {
+        "mean_dNLL": -0.012018,
+        "se": 0.002072,
+        "t_stat": -5.8,
+        "true_wins": 344,
+        "perm_wins": 156
+      },
+      "ffn_all_t_minus_b": 0.26742,
+      "ffn_novel_t_minus_b": 0.27935
+    },
+    "pubmed_eval_500": {
+      "mh_all": {
+        "tokens": 127425,
+        "base": 2.02616,
+        "true": 2.02282,
+        "t_minus_b": -0.00334,
+        "perm": 2.0249,
+        "p_minus_b": -0.00126,
+        "t_minus_p": -0.00208
+      },
+      "mh_novel": {
+        "tokens": 106804,
+        "base": 2.0204,
+        "true": 2.01725,
+        "t_minus_b": -0.00315,
+        "perm": 2.01915,
+        "p_minus_b": -0.00126,
+        "t_minus_p": -0.00189
+      },
+      "mh_paired": {
+        "mean_dNLL": -0.002079,
+        "se": 0.000226,
+        "t_stat": -9.181,
+        "true_wins": 359,
+        "perm_wins": 141
+      },
+      "ffn_all_t_minus_b": -0.02526,
+      "ffn_novel_t_minus_b": -0.02506
+    },
+    "tech_docs_eval_500": {
+      "mh_all": {
+        "tokens": 126300,
+        "base": 2.08588,
+        "true": 2.08119,
+        "t_minus_b": -0.00469,
+        "perm": 2.08434,
+        "p_minus_b": -0.00154,
+        "t_minus_p": -0.00315
+      },
+      "mh_novel": {
+        "tokens": 104181,
+        "base": 2.14492,
+        "true": 2.14013,
+        "t_minus_b": -0.00479,
+        "perm": 2.14317,
+        "p_minus_b": -0.00175,
+        "t_minus_p": -0.00304
+      },
+      "mh_paired": {
+        "mean_dNLL": -0.003161,
+        "se": 0.00028,
+        "t_stat": -11.284,
+        "true_wins": 378,
+        "perm_wins": 122
+      },
+      "ffn_all_t_minus_b": -0.03935,
+      "ffn_novel_t_minus_b": -0.03571
+    }
+  },
+  "anchor_eval": {
+    "b3_mh": {
+      "overall_kl": 0.000732,
+      "by_stratum": {
+        "chat": {
+          "kl": 0.001597,
+          "mean_g": 0.0456
+        },
+        "code": {
+          "kl": 0.000417,
+          "mean_g": 0.0267
+        },
+        "math": {
+          "kl": 0.000588,
+          "mean_g": 0.0241
+        },
+        "prose": {
+          "kl": 0.000783,
+          "mean_g": 0.0232
+        }
+      }
+    },
+    "b3_ffn": {
+      "overall_kl": 0.001364,
+      "by_stratum": {
+        "chat": {
+          "kl": 0.002008,
+          "mean_g": 0.0
+        },
+        "code": {
+          "kl": 0.000739,
+          "mean_g": 0.0
+        },
+        "math": {
+          "kl": 0.001468,
+          "mean_g": 0.0
+        },
+        "prose": {
+          "kl": 0.001563,
+          "mean_g": 0.0
+        }
+      }
+    }
+  },
+  "slot_ablation_b3_mh": {
+    "enwiki_clean_1k": {
+      "L2_only": {
+        "all_t_minus_p": -0.05961,
+        "all_t_minus_b": -0.0631,
+        "novel_t_minus_p": -0.05296
+      },
+      "L10_only": {
+        "all_t_minus_p": -0.00773,
+        "all_t_minus_b": -0.01104,
+        "novel_t_minus_p": -0.00545
+      },
+      "all_2": {
+        "all_t_minus_p": -0.05452,
+        "all_t_minus_b": -0.06046,
+        "novel_t_minus_p": -0.04501
+      }
+    },
+    "zhwiki_clean_500": {
+      "L2_only": {
+        "all_t_minus_p": -0.03856,
+        "all_t_minus_b": -0.03334,
+        "novel_t_minus_p": -0.03816
+      },
+      "L10_only": {
+        "all_t_minus_p": -0.00539,
+        "all_t_minus_b": 0.00191,
+        "novel_t_minus_p": -0.00541
+      },
+      "all_2": {
+        "all_t_minus_p": -0.01195,
+        "all_t_minus_b": -0.00648,
+        "novel_t_minus_p": -0.01121
+      }
+    }
+  },
+  "qa_paired": {
+    "popqa-1000": {
+      "b3_mh_vs_b1_mh_wb": {
+        "n": 1000,
+        "a_acc": 0.19,
+        "b_acc": 0.19,
+        "a_wins": 23,
+        "b_wins": 23,
+        "delta": 0.0,
+        "p_exact": 1.0
+      },
+      "b3_mh_vs_b3_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.19,
+        "b_acc": 0.192,
+        "a_wins": 20,
+        "b_wins": 22,
+        "delta": -0.002,
+        "p_exact": 0.877614
+      },
+      "b3_mh_vs_b3_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.183,
+        "b_acc": 0.189,
+        "a_wins": 19,
+        "b_wins": 25,
+        "delta": -0.006,
+        "p_exact": 0.451381
+      },
+      "b3_mh_vs_b3_ffn_wb": {
+        "n": 1000,
+        "a_acc": 0.19,
+        "b_acc": 0.177,
+        "a_wins": 26,
+        "b_wins": 13,
+        "delta": 0.013,
+        "p_exact": 0.053252
+      },
+      "b3_mh_vs_b3_ffn_strict": {
+        "n": 1000,
+        "a_acc": 0.183,
+        "b_acc": 0.171,
+        "a_wins": 26,
+        "b_wins": 14,
+        "delta": 0.012,
+        "p_exact": 0.08069
+      },
+      "b3_mh_vs_base_orig": {
+        "n": 1000,
+        "a_acc": 0.19,
+        "b_acc": 0.226,
+        "a_wins": 16,
+        "b_wins": 52,
+        "delta": -0.036,
+        "p_exact": 1.4e-05
+      }
+    },
+    "popqa_d38": {
+      "b3_mh_vs_b3_perm_wb": {
+        "n": 600,
+        "a_acc": 0.0967,
+        "b_acc": 0.09,
+        "a_wins": 10,
+        "b_wins": 6,
+        "delta": 0.0067,
+        "p_exact": 0.454498
+      },
+      "b3_mh_vs_b3_ffn_wb": {
+        "n": 600,
+        "a_acc": 0.0967,
+        "b_acc": 0.0817,
+        "a_wins": 11,
+        "b_wins": 2,
+        "delta": 0.015,
+        "p_exact": 0.022461
+      },
+      "b3_mh_vs_b1_mh_wb": {
+        "n": 600,
+        "a_acc": 0.0967,
+        "b_acc": 0.0883,
+        "a_wins": 11,
+        "b_wins": 6,
+        "delta": 0.0083,
+        "p_exact": 0.332306
+      }
+    },
+    "triviaqa-1000": {
+      "b3_mh_vs_b1_mh_wb": {
+        "n": 1000,
+        "a_acc": 0.469,
+        "b_acc": 0.471,
+        "a_wins": 43,
+        "b_wins": 45,
+        "delta": -0.002,
+        "p_exact": 0.915187
+      },
+      "b3_mh_vs_b3_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.469,
+        "b_acc": 0.471,
+        "a_wins": 42,
+        "b_wins": 44,
+        "delta": -0.002,
+        "p_exact": 0.914212
+      },
+      "b3_mh_vs_b3_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.44,
+        "b_acc": 0.458,
+        "a_wins": 36,
+        "b_wins": 54,
+        "delta": -0.018,
+        "p_exact": 0.07255
+      },
+      "b3_mh_vs_b3_ffn_wb": {
+        "n": 1000,
+        "a_acc": 0.469,
+        "b_acc": 0.479,
+        "a_wins": 34,
+        "b_wins": 44,
+        "delta": -0.01,
+        "p_exact": 0.308168
+      },
+      "b3_mh_vs_b3_ffn_strict": {
+        "n": 1000,
+        "a_acc": 0.44,
+        "b_acc": 0.444,
+        "a_wins": 41,
+        "b_wins": 45,
+        "delta": -0.004,
+        "p_exact": 0.746534
+      },
+      "b3_mh_vs_base_orig": {
+        "n": 1000,
+        "a_acc": 0.469,
+        "b_acc": 0.512,
+        "a_wins": 32,
+        "b_wins": 75,
+        "delta": -0.043,
+        "p_exact": 3.9e-05
+      }
+    },
+    "entityquestions-1000": {
+      "b3_mh_vs_b1_mh_wb": {
+        "n": 1000,
+        "a_acc": 0.195,
+        "b_acc": 0.181,
+        "a_wins": 26,
+        "b_wins": 12,
+        "delta": 0.014,
+        "p_exact": 0.033552
+      },
+      "b3_mh_vs_b3_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.195,
+        "b_acc": 0.185,
+        "a_wins": 22,
+        "b_wins": 12,
+        "delta": 0.01,
+        "p_exact": 0.121449
+      },
+      "b3_mh_vs_b3_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.182,
+        "b_acc": 0.174,
+        "a_wins": 21,
+        "b_wins": 13,
+        "delta": 0.008,
+        "p_exact": 0.229481
+      },
+      "b3_mh_vs_b3_ffn_wb": {
+        "n": 1000,
+        "a_acc": 0.195,
+        "b_acc": 0.189,
+        "a_wins": 25,
+        "b_wins": 19,
+        "delta": 0.006,
+        "p_exact": 0.451381
+      },
+      "b3_mh_vs_b3_ffn_strict": {
+        "n": 1000,
+        "a_acc": 0.182,
+        "b_acc": 0.178,
+        "a_wins": 26,
+        "b_wins": 22,
+        "delta": 0.004,
+        "p_exact": 0.665466
+      },
+      "b3_mh_vs_base_orig": {
+        "n": 1000,
+        "a_acc": 0.195,
+        "b_acc": 0.235,
+        "a_wins": 21,
+        "b_wins": 61,
+        "delta": -0.04,
+        "p_exact": 1.1e-05
+      }
+    },
+    "simpleqa-1000": {
+      "b3_mh_vs_b1_mh_wb": {
+        "n": 1000,
+        "a_acc": 0.034,
+        "b_acc": 0.037,
+        "a_wins": 11,
+        "b_wins": 14,
+        "delta": -0.003,
+        "p_exact": 0.690038
+      },
+      "b3_mh_vs_b3_perm_wb": {
+        "n": 1000,
+        "a_acc": 0.034,
+        "b_acc": 0.04,
+        "a_wins": 10,
+        "b_wins": 16,
+        "delta": -0.006,
+        "p_exact": 0.32694
+      },
+      "b3_mh_vs_b3_perm_strict": {
+        "n": 1000,
+        "a_acc": 0.028,
+        "b_acc": 0.039,
+        "a_wins": 7,
+        "b_wins": 18,
+        "delta": -0.011,
+        "p_exact": 0.043285
+      },
+      "b3_mh_vs_b3_ffn_wb": {
+        "n": 1000,
+        "a_acc": 0.034,
+        "b_acc": 0.04,
+        "a_wins": 9,
+        "b_wins": 15,
+        "delta": -0.006,
+        "p_exact": 0.307456
+      },
+      "b3_mh_vs_b3_ffn_strict": {
+        "n": 1000,
+        "a_acc": 0.028,
+        "b_acc": 0.037,
+        "a_wins": 6,
+        "b_wins": 15,
+        "delta": -0.009,
+        "p_exact": 0.078354
+      },
+      "b3_mh_vs_base_orig": {
+        "n": 1000,
+        "a_acc": 0.034,
+        "b_acc": 0.051,
+        "a_wins": 11,
+        "b_wins": 28,
+        "delta": -0.017,
+        "p_exact": 0.009475
+      }
+    }
+  },
+  "popqa_d38_samples": {
+    "n_wins": 10,
+    "n_losses": 6,
+    "wins_25": [
+      {
+        "id": "3198744",
+        "d": 3,
+        "q": "Who is the author of A Moreninha?",
+        "gold": [
+          "Joaquim Manuel de Macedo"
+        ],
+        "true": "Joaquim Manuel de Macedo",
+        "perm": "José de Alencar"
+      },
+      {
+        "id": "6204612",
+        "d": 4,
+        "q": "What genre is Window?",
+        "gold": [
+          "SF",
+          "sci Fi",
+          "sci fi"
+        ],
+        "true": "Science fiction",
+        "perm": "Action"
+      },
+      {
+        "id": "5575241",
+        "d": 4,
+        "q": "What is Richard Howland Hunt's occupation?",
+        "gold": [
+          "architect"
+        ],
+        "true": "Architect",
+        "perm": "Artist"
+      },
+      {
+        "id": "1720737",
+        "d": 6,
+        "q": "What is the capital of Quneitra Governorate?",
+        "gold": [
+          "Qunaitira",
+          "Quneitra"
+        ],
+        "true": "Quneitra",
+        "perm": "Al-Buqayra"
+      },
+      {
+        "id": "788766",
+        "d": 6,
+        "q": "What genre is Hang-On?",
+        "gold": [
+          "arcade game",
+          "arcade game machine",
+          "arcade machine"
+        ],
+        "true": "Racing game",
+        "perm": "Racing"
+      },
+      {
+        "id": "2867800",
+        "d": 6,
+        "q": "What genre is Light?",
+        "gold": [
+          "SF",
+          "sci Fi",
+          "sci fi"
+        ],
+        "true": "Science fiction",
+        "perm": "Light novel"
+      },
+      {
+        "id": "523043",
+        "d": 7,
+        "q": "What genre is X?",
+        "gold": [
+          "SF",
+          "sci Fi",
+          "sci fi"
+        ],
+        "true": "Science fiction",
+        "perm": "Unknown"
+      },
+      {
+        "id": "6088731",
+        "d": 7,
+        "q": "What is Val McLane's occupation?",
+        "gold": [
+          "actor",
+          "actors",
+          "actress"
+        ],
+        "true": "Actor",
+        "perm": "Police officer"
+      },
+      {
+        "id": "3031144",
+        "d": 7,
+        "q": "Who is the mother of Eryx?",
+        "gold": [
+          "Aphrodite",
+          "Cytherea"
+        ],
+        "true": "Aphrodite",
+        "perm": "Alcyone"
+      },
+      {
+        "id": "2938424",
+        "d": 8,
+        "q": "Who is the father of Ptolemy V Epiphanes?",
+        "gold": [
+          "Ptolemy IV Philopator"
+        ],
+        "true": "Ptolemy IV Philopator",
+        "perm": "Ptolemy IV"
+      }
+    ],
+    "losses_25": [
+      {
+        "id": "1438473",
+        "d": 3,
+        "q": "Who is the author of First Family?",
+        "gold": [
+          "David Baldacci"
+        ],
+        "true": "John Grisham",
+        "perm": "David Baldacci"
+      },
+      {
+        "id": "2331940",
+        "d": 3,
+        "q": "Who was the producer of Freddie Foxxx Is Here?",
+        "gold": [
+          "Bumpy Knuckles",
+          "Eric B & Rakim",
+          "Eric B. & Rakim"
+        ],
+        "true": "David Foster",
+        "perm": "Freddie Foxxx"
+      },
+      {
+        "id": "2869541",
+        "d": 4,
+        "q": "What sport does Łukasz Szukała play?",
+        "gold": [
+          "association football",
+          "football",
+          "soccer"
+        ],
+        "true": "Handball",
+        "perm": "Football"
+      },
+      {
+        "id": "6084236",
+        "d": 6,
+        "q": "Who is the father of Yonglin?",
+        "gold": [
+          "Aisin Gioro Hongli",
+          "Aixinjueluo Hongli",
+          "Changchunjushi"
+        ],
+        "true": "Yongzhen",
+        "perm": "Qianlong"
+      },
+      {
+        "id": "6522136",
+        "d": 7,
+        "q": "Who is the author of U.S.A.?",
+        "gold": [
+          "J. R. Dos Passos",
+          "John Dos Passos",
+          "John Roderigo Dos Passos"
+        ],
+        "true": "John F. Kennedy",
+        "perm": "John Dos Passos"
+      },
+      {
+        "id": "3546242",
+        "d": 8,
+        "q": "What sport does bonus play?",
+        "gold": [
+          "BB",
+          "Basketball",
+          "b-ball"
+        ],
+        "true": "American football",
+        "perm": "Basketball"
+      }
+    ]
+  }
+}
