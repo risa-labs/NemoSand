@@ -1,0 +1,702 @@
+{
+  "config": {
+    "model_dir": "/home/ces/nemosand/models/Qwen3.5-4B",
+    "cache_path": "/home/ces/nemosand/data/df1_09/phase_b_cache.pt",
+    "b4_ckpt": "/home/ces/nemosand/NemoSand/results/phase_b/b4_xattn_v3_l7_l15/checkpoint.pt",
+    "out_dir": "/home/ces/nemosand/NemoSand/results/control1",
+    "opt_steps": 100,
+    "opt_lr": 0.05,
+    "opt_batch_size": 16,
+    "m_kv": 4,
+    "max_new": 20,
+    "n_per_group": 16,
+    "smoke_only": false,
+    "seed": 42
+  },
+  "n_facts": 32,
+  "arms": {
+    "arm0_text_copy": {
+      "fp16_kb_per_fact": 0.0,
+      "unmount_max_logit_diff": 0.0,
+      "all": {
+        "n": 32,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.0
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.0
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.0
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Kaldex",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Virginia Elena Haviland",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "Beatrice Nora Waverly"
+        }
+      ]
+    },
+    "arm1a_b4_xattn_vslot_cap": {
+      "fp16_kb_per_fact": 20.0,
+      "unmount_max_logit_diff": 0.0,
+      "raw_mounted_anchor_kl_no_gate": 4.633893,
+      "all": {
+        "n": 32,
+        "v1_canon": 0.9688,
+        "v1_para": 0.5938,
+        "v2_canon": 0.9062,
+        "v2_para": 0.6562,
+        "flip_canon": 0.875,
+        "flip_para": 0.4688,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4038,
+        "mean_loss_end": 0.0801,
+        "mean_write_s": 2.653
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 0.6875,
+        "v2_canon": 0.875,
+        "v2_para": 0.75,
+        "flip_canon": 0.875,
+        "flip_para": 0.5625,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4027,
+        "mean_loss_end": 0.0457,
+        "mean_write_s": 2.631
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 0.9375,
+        "v1_para": 0.5,
+        "v2_canon": 0.9375,
+        "v2_para": 0.5625,
+        "flip_canon": 0.875,
+        "flip_para": 0.375,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4049,
+        "mean_loss_end": 0.1146,
+        "mean_write_s": 2.675
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Caldernax",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Vladimir Putin",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "AndraBeatriceAiganaWolfgangAmeliaDorotaKatharinaElena"
+        }
+      ]
+    },
+    "arm1a_b4_xattn_vslot_uncap": {
+      "fp16_kb_per_fact": 20.0,
+      "unmount_max_logit_diff": 0.0,
+      "raw_mounted_anchor_kl_no_gate": 4.633893,
+      "all": {
+        "n": 32,
+        "v1_canon": 0.9688,
+        "v1_para": 0.5938,
+        "v2_canon": 0.9062,
+        "v2_para": 0.6562,
+        "flip_canon": 0.875,
+        "flip_para": 0.4688,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4038,
+        "mean_loss_end": 0.0801,
+        "mean_write_s": 2.63
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 0.6875,
+        "v2_canon": 0.875,
+        "v2_para": 0.75,
+        "flip_canon": 0.875,
+        "flip_para": 0.5625,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4027,
+        "mean_loss_end": 0.0457,
+        "mean_write_s": 2.607
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 0.9375,
+        "v1_para": 0.5,
+        "v2_canon": 0.9375,
+        "v2_para": 0.5625,
+        "flip_canon": 0.875,
+        "flip_para": 0.375,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4049,
+        "mean_loss_end": 0.1146,
+        "mean_write_s": 2.653
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Caldernax",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Vladimir Putin",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "AndraBeatriceAiganaWolfgangAmeliaDorotaKatharinaElena"
+        }
+      ]
+    },
+    "arm1b_direct_resid_ent": {
+      "fp16_kb_per_fact": 10.0,
+      "unmount_max_logit_diff": 0.0,
+      "raw_mounted_anchor_kl_no_gate": 0.094297,
+      "all": {
+        "n": 32,
+        "v1_canon": 1.0,
+        "v1_para": 0.7812,
+        "v2_canon": 1.0,
+        "v2_para": 0.5938,
+        "flip_canon": 1.0,
+        "flip_para": 0.4688,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4038,
+        "mean_loss_end": 0.0007,
+        "mean_write_s": 2.628
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 0.875,
+        "v2_canon": 1.0,
+        "v2_para": 0.875,
+        "flip_canon": 1.0,
+        "flip_para": 0.75,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4027,
+        "mean_loss_end": 0.0005,
+        "mean_write_s": 2.604
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 0.6875,
+        "v2_canon": 1.0,
+        "v2_para": 0.3125,
+        "flip_canon": 1.0,
+        "flip_para": 0.1875,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4049,
+        "mean_loss_end": 0.001,
+        "mean_write_s": 2.651
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Kaldex",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Virginia Elena Haviland",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "Beatrice Nora Waverly"
+        }
+      ]
+    },
+    "arm1b_direct_resid_ans": {
+      "fp16_kb_per_fact": 10.0,
+      "unmount_max_logit_diff": 0.0,
+      "raw_mounted_anchor_kl_no_gate": 6.924722,
+      "all": {
+        "n": 32,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4038,
+        "mean_loss_end": 0.0002,
+        "mean_write_s": 2.627
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4027,
+        "mean_loss_end": 0.0001,
+        "mean_write_s": 2.603
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4049,
+        "mean_loss_end": 0.0003,
+        "mean_write_s": 2.65
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Kaldex",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Virginia Elena Haviland",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "Beatrice Nora Waverly"
+        }
+      ]
+    },
+    "arm2a_compiled_kv_full": {
+      "avg_compiled_tokens": 19.75,
+      "fp16_kb_per_fact_full_attn": 632.0,
+      "unmount_max_logit_diff": 0.0,
+      "raw_mounted_anchor_kl_no_gate": 0.269811,
+      "all": {
+        "n": 32,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.076
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.083
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.07
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Kaldex",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Virginia Elena Haviland",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "Beatrice Nora Waverly"
+        }
+      ]
+    },
+    "arm2a_compiled_kv_attn_only": {
+      "avg_compiled_tokens": 19.75,
+      "fp16_kb_per_fact_full_attn": 632.0,
+      "unmount_max_logit_diff": 0.0,
+      "raw_mounted_anchor_kl_no_gate": 0.06641,
+      "all": {
+        "n": 32,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.07
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.07
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 1.0,
+        "flip_canon": 1.0,
+        "flip_para": 1.0,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 0.0,
+        "mean_loss_end": 0.0,
+        "mean_write_s": 0.07
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Kaldex",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Virginia Elena Haviland",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "Beatrice Nora Waverly"
+        }
+      ]
+    },
+    "arm2b_opt_m4_kv_attn_only": {
+      "m_kv": 4,
+      "fp16_kb_per_fact": 128.0,
+      "unmount_max_logit_diff": 0.0,
+      "raw_mounted_anchor_kl_no_gate": 0.205647,
+      "all": {
+        "n": 32,
+        "v1_canon": 1.0,
+        "v1_para": 0.75,
+        "v2_canon": 1.0,
+        "v2_para": 0.8125,
+        "flip_canon": 1.0,
+        "flip_para": 0.6562,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4192,
+        "mean_loss_end": 0.0001,
+        "mean_write_s": 2.856
+      },
+      "short": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 1.0,
+        "v2_canon": 1.0,
+        "v2_para": 0.9375,
+        "flip_canon": 1.0,
+        "flip_para": 0.9375,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.4841,
+        "mean_loss_end": 0.0001,
+        "mean_write_s": 2.833
+      },
+      "multi": {
+        "n": 16,
+        "v1_canon": 1.0,
+        "v1_para": 0.5,
+        "v2_canon": 1.0,
+        "v2_para": 0.6875,
+        "flip_canon": 1.0,
+        "flip_para": 0.375,
+        "stale_v1_canon": 0.0,
+        "stale_v1_para": 0.0,
+        "mean_loss_start": 5.3544,
+        "mean_loss_end": 0.0002,
+        "mean_write_s": 2.879
+      },
+      "samples": [
+        {
+          "id": "short_01",
+          "v1_gold": "Velnor",
+          "v1_canon_pred": "Velnor",
+          "v1_para_pred": "Velnor",
+          "v2_gold": "Kaldex",
+          "v2_canon_pred": "Kaldex",
+          "v2_para_pred": "Kaldex"
+        },
+        {
+          "id": "short_02",
+          "v1_gold": "Tarsk",
+          "v1_canon_pred": "Tarsk",
+          "v1_para_pred": "Tarsk",
+          "v2_gold": "Velmar",
+          "v2_canon_pred": "Velmar",
+          "v2_para_pred": "Velmar"
+        },
+        {
+          "id": "multi_01",
+          "v1_gold": "Horace Manning Haynes",
+          "v1_canon_pred": "Horace Manning Haynes",
+          "v1_para_pred": "Horace Manning Haynes",
+          "v2_gold": "Albert Thomas Kingsley",
+          "v2_canon_pred": "Albert Thomas Kingsley",
+          "v2_para_pred": "Albert Thomas Kingsley"
+        },
+        {
+          "id": "multi_02",
+          "v1_gold": "Virginia Elena Haviland",
+          "v1_canon_pred": "Virginia Elena Haviland",
+          "v1_para_pred": "Yuri Bykov",
+          "v2_gold": "Beatrice Nora Waverly",
+          "v2_canon_pred": "Beatrice Nora Waverly",
+          "v2_para_pred": "Beatrice Lobo"
+        }
+      ]
+    }
+  },
+  "elapsed_s": 1223.6
+}

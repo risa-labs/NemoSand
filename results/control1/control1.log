@@ -1,0 +1,29 @@
+[control1] Loading frozen FP16 Qwen3.5-4B ...
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:00, 1155.05it/s]Loading weights:  56%|█████▌    | 238/426 [00:00<00:00, 1160.10it/s]Loading weights:  83%|████████▎ | 355/426 [00:00<00:00, 1159.63it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 1152.29it/s]
+[control1] Loading frozen B4 reader /home/ces/nemosand/NemoSand/results/phase_b/b4_xattn_v3_l7_l15/checkpoint.pt ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[control1] Cache probe: type=DynamicCache len(l0)=16 len(l3)=16 n_layers=32
+[control1] Check 1 PASSED: Arm 2a full cache parity max_diff=0.070312 top1_match=True
+[control1] Check 2 PASSED: Arm 2a attn-only (24 DeltaNet layers empty) q0_delta=0.4312
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[control1] Check 3 PASSED: Incremental decode parity with attn-only cache max_diff=0.015625 top1_match=True
+[control1] Check 4 PASSED: Arm 2b autograd live across all 8 layers x 4 slots!
+[control1] Running Arm 0: Text-Copy Upper Bound ...
+[control1] Arm 0 DONE: {"n": 32, "v1_canon": 1.0, "v1_para": 1.0, "v2_canon": 1.0, "v2_para": 1.0, "flip_canon": 1.0, "flip_para": 1.0, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 0.0, "mean_loss_end": 0.0, "mean_write_s": 0.0}
+[control1] Running arm1a_b4_xattn_vslot_cap (rms_cap=1.0) ...
+[control1] arm1a_b4_xattn_vslot_cap DONE: {"n": 32, "v1_canon": 0.9688, "v1_para": 0.5938, "v2_canon": 0.9062, "v2_para": 0.6562, "flip_canon": 0.875, "flip_para": 0.4688, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 5.4038, "mean_loss_end": 0.0801, "mean_write_s": 2.653} um=0.0 raw_kl=4.633893
+[control1] Running arm1a_b4_xattn_vslot_uncap (rms_cap=None) ...
+[control1] arm1a_b4_xattn_vslot_uncap DONE: {"n": 32, "v1_canon": 0.9688, "v1_para": 0.5938, "v2_canon": 0.9062, "v2_para": 0.6562, "flip_canon": 0.875, "flip_para": 0.4688, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 5.4038, "mean_loss_end": 0.0801, "mean_write_s": 2.63} um=0.0 raw_kl=4.633893
+[control1] Running arm1b_direct_resid_ent (inj_mode=ent) ...
+[control1] arm1b_direct_resid_ent DONE: {"n": 32, "v1_canon": 1.0, "v1_para": 0.7812, "v2_canon": 1.0, "v2_para": 0.5938, "flip_canon": 1.0, "flip_para": 0.4688, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 5.4038, "mean_loss_end": 0.0007, "mean_write_s": 2.628} um=0.0 raw_kl=0.094297
+[control1] Running arm1b_direct_resid_ans (inj_mode=ans) ...
+[control1] arm1b_direct_resid_ans DONE: {"n": 32, "v1_canon": 1.0, "v1_para": 1.0, "v2_canon": 1.0, "v2_para": 1.0, "flip_canon": 1.0, "flip_para": 1.0, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 5.4038, "mean_loss_end": 0.0002, "mean_write_s": 2.627} um=0.0 raw_kl=6.924722
+[control1] Running arm2a_compiled_kv_full (zero_linear_states=False) ...
+[control1] arm2a_compiled_kv_full DONE: {"n": 32, "v1_canon": 1.0, "v1_para": 1.0, "v2_canon": 1.0, "v2_para": 1.0, "flip_canon": 1.0, "flip_para": 1.0, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 0.0, "mean_loss_end": 0.0, "mean_write_s": 0.076} um=0.0 raw_kl=0.269811
+[control1] Running arm2a_compiled_kv_attn_only (zero_linear_states=True) ...
+[control1] arm2a_compiled_kv_attn_only DONE: {"n": 32, "v1_canon": 1.0, "v1_para": 1.0, "v2_canon": 1.0, "v2_para": 1.0, "flip_canon": 1.0, "flip_para": 1.0, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 0.0, "mean_loss_end": 0.0, "mean_write_s": 0.07} um=0.0 raw_kl=0.06641
+[control1] Running arm2b_opt_m4_kv_attn_only ...
+[control1] arm2b DONE: {"n": 32, "v1_canon": 1.0, "v1_para": 0.75, "v2_canon": 1.0, "v2_para": 0.8125, "flip_canon": 1.0, "flip_para": 0.6562, "stale_v1_canon": 0.0, "stale_v1_para": 0.0, "mean_loss_start": 5.4192, "mean_loss_end": 0.0001, "mean_write_s": 2.856} um=0.0 raw_kl=0.205647
+[control1] ALL DONE in 1223.6s -> /home/ces/nemosand/NemoSand/results/control1/value_channel_summary.json
