@@ -1,0 +1,24 @@
+{
+  "tag": "canary_xattn_v2",
+  "arm": "donor_xattn",
+  "hook_layers": [
+    7,
+    15
+  ],
+  "hook_slots": [
+    0,
+    1
+  ],
+  "steps": 300,
+  "qa_frac": 0.5,
+  "surprisal_beta": 0.5,
+  "lr_reader": 0.0003,
+  "lr_lora": null,
+  "reader_params": 26219576,
+  "reader_trainable": 26219576,
+  "lora_trainable": 0,
+  "qwen35_recurrent_fp32_verified": true,
+  "nan_skips": 0,
+  "peak_vram_gb": 19.17,
+  "total_elapsed_s": 957.5
+}

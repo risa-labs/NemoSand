@@ -1,0 +1,69 @@
+{
+  "checkpoint": "/home/ces/nemosand/NemoSand/results/phase_b/b1_mh_l2_l10_sham/checkpoint.pt",
+  "hook_layers": [
+    2,
+    10
+  ],
+  "use_ctx_mod": false,
+  "part1_real_table_row_swap": {
+    "n_swap_docs": 200,
+    "n_redirected_rows": 0,
+    "mean_swap_dNLL_vs_true": 0.050163,
+    "se": 0.003279,
+    "t_stat": 15.297,
+    "degraded_docs": 187,
+    "degraded_frac": 0.935,
+    "n_unrelated_docs": 50,
+    "unrelated_max_logit_diff_mounted": 0.0,
+    "unrelated_max_logit_diff_unmounted": 0.0,
+    "triviaqa_top_wins_swap": {
+      "available": true,
+      "n_wins_tested": 15,
+      "unswapped_correct": 11,
+      "swapped_correct": 11,
+      "flip_loss_rate": 0.0
+    }
+  },
+  "part2_synthetic_cartridge": {
+    "n_entities": 64,
+    "n_facts": 128,
+    "cartridge_fp16_mb": 1.25,
+    "rms_cap": 2.0963,
+    "unmounted_v1": {
+      "n": 128,
+      "correct": 0,
+      "acc": 0.0,
+      "v1_match_rate": 0.0
+    },
+    "mounted_v1": {
+      "n": 128,
+      "correct": 0,
+      "acc": 0.0,
+      "v1_match_rate": 0.0
+    },
+    "permuted_sham_v1": {
+      "n": 128,
+      "correct": 0,
+      "acc": 0.0,
+      "v1_match_rate": 0.0
+    },
+    "supersession_n_entities": 16,
+    "superseded_v2": {
+      "n": 32,
+      "correct": 0,
+      "acc": 0.0,
+      "v1_match_rate": 0.0
+    },
+    "stale_v1_suppression": 1.0,
+    "untouched_v1_preservation": {
+      "n": 96,
+      "correct": 0,
+      "acc": 0.0,
+      "v1_match_rate": 0.0
+    },
+    "anchor_kl_leak_unrelated": 0.0,
+    "unmount_max_logit_diff": 0.0
+  },
+  "bar_4a_pass": false,
+  "elapsed_s": 555.5
+}

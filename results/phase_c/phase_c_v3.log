@@ -1,0 +1,24 @@
+[phase_c] Loading frozen checkpoint /home/ces/nemosand/NemoSand/results/phase_b/b1_mh_l2_l10_sham/checkpoint.pt ...
+[transformers] You are using a model of type `deepseek_v41` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[phase_c] Loading frozen FP16 Qwen3.5-4B ...
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:00, 1157.63it/s]Loading weights:  55%|█████▌    | 235/426 [00:00<00:00, 1154.57it/s]Loading weights:  82%|████████▏ | 351/426 [00:00<00:00, 1141.59it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 1138.25it/s]
+[phase_c] Part 1: Real-table row-swap on 200 enwiki docs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[phase_c] Part 1 DONE: {"n_swap_docs": 200, "n_redirected_rows": 0, "mean_swap_dNLL_vs_true": 0.050163, "se": 0.003279, "t_stat": 15.297, "degraded_docs": 187, "degraded_frac": 0.935, "n_unrelated_docs": 50, "unrelated_max_logit_diff_mounted": 0.0, "unrelated_max_logit_diff_unmounted": 0.0, "triviaqa_top_wins_swap": {"available": true, "n_wins_tested": 15, "unswapped_correct": 11, "swapped_correct": 11, "flip_loss_rate": 0.0}}
+[phase_c] Part 2: 64-entity synthetic cartridge (64 entities, 2 relations) ...
+[phase_c] Natural v_donor RMS cap: 1.0482
+[phase_c] Unmounted v1: {'n': 128, 'correct': 0, 'acc': 0.0, 'v1_match_rate': 0.0}
+[phase_c][cart_v1] step=1/250 loss=5.2191
+[phase_c][cart_v1] step=50/250 loss=4.8278
+[phase_c][cart_v1] step=100/250 loss=4.6593
+[phase_c][cart_v1] step=150/250 loss=4.7305
+[phase_c][cart_v1] step=200/250 loss=4.7704
+[phase_c][cart_v1] step=250/250 loss=5.5416
+[phase_c] Mounted v1: {'n': 128, 'correct': 0, 'acc': 0.0, 'v1_match_rate': 0.0} | Permuted v1: {'n': 128, 'correct': 0, 'acc': 0.0, 'v1_match_rate': 0.0}
+[phase_c][cart_v2_sup16] step=1/250 loss=5.1957
+[phase_c][cart_v2_sup16] step=50/250 loss=5.2275
+[phase_c][cart_v2_sup16] step=100/250 loss=5.3637
+[phase_c][cart_v2_sup16] step=150/250 loss=4.7859
+[phase_c][cart_v2_sup16] step=200/250 loss=5.4180
+[phase_c][cart_v2_sup16] step=250/250 loss=4.8425

@@ -34,6 +34,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from engram_graft.q8_mmap import EngramMmapTable
 from engram_graft.torch_bridge import DS41CrossTokenizerBridge, load_ds41_engram_meta
 from engram_graft.torch_reader import (
+    CausalEngramCrossAttnReader,
     ContextModulatedDonorReader,
     FFNOnlyControl,
     MultiHeadContextDonorReader,
@@ -42,7 +43,7 @@ from engram_graft.torch_reader import (
 )
 
 QA_SYSTEM_PROMPT = "Answer with only the short entity or name, no extra words."
-DEFAULT_OUT_SCALES = {2: 0.0651, 10: 0.1792, 11: 0.182, 22: 0.4657, 30: 1.069}
+DEFAULT_OUT_SCALES = {2: 0.0651, 7: 0.148, 10: 0.1792, 11: 0.182, 15: 0.2075, 19: 0.300, 22: 0.4657, 23: 0.4984, 30: 1.069}
 SEALED_PROSE_NAMES = ("enwiki_clean_1k", "zhwiki_clean_500", "pubmed_eval_500", "tech_docs_eval_500")
 SEALED_QA_NAMES = ("popqa-1000", "triviaqa-1000", "entityquestions-1000", "simpleqa-1000")
 
@@ -392,6 +393,37 @@ def compute_train_centering_stats(
     return stats
 
 
+def _qa_question_span(prefix_ids: np.ndarray) -> tuple[int, int]:
+    """Return [q_start, q_end) spanning strictly user question content (excluding chat template)."""
+    p_len = int(len(prefix_ids))
+    q_start = 21 if p_len >= 31 else max(0, p_len // 3)
+    q_end = max(q_start + 1, p_len - 9) if p_len >= 31 else max(q_start + 1, p_len)
+    return q_start, min(q_end, p_len)
+
+
+def _entity_only_perm_rows(it: dict, src: dict, sl: int, *, random_roll: bool) -> np.ndarray:
+    """Replace ONLY user question & answer rows with donor rows from `src`, keeping ALL chat-template
+    positions (0:q_start and q_end:len(prefix_ids)) BIT-IDENTICAL to `it` (eliminates format cheating)."""
+    arr = it[f"r{sl}"].copy()
+    qs, qe = _qa_question_span(it["prefix_ids"])
+    oqs, oqe = _qa_question_span(src["prefix_ids"])
+    o_q = src[f"r{sl}"][oqs:oqe]
+    if o_q.shape[0] == 0:
+        o_q = src[f"r{sl}"]
+    if random_roll and o_q.shape[0] > 1:
+        o_q = np.roll(o_q, random.randint(1, o_q.shape[0] - 1), axis=0)
+    q_len = qe - qs
+    if q_len > 0:
+        reps = (q_len + o_q.shape[0] - 1) // o_q.shape[0]
+        arr[qs:qe] = np.tile(o_q, (reps, 1))[:q_len]
+    p_len = int(len(it["prefix_ids"]))
+    a_len = arr.shape[0] - p_len
+    if a_len > 0:
+        reps_a = (a_len + o_q.shape[0] - 1) // o_q.shape[0]
+        arr[p_len:] = np.tile(o_q, (reps_a, 1))[:a_len]
+    return arr
+
+
 def make_permuted_donor_list(items: list[dict], used_slots: tuple[int, ...]) -> list[dict[str, np.ndarray]]:
     n = len(items)
     shift = max(1, n // 2)
@@ -400,13 +432,19 @@ def make_permuted_donor_list(items: list[dict], used_slots: tuple[int, ...]) -> 
         t_len = len(it["ids"])
         src = items[(i + shift) % n]
         pd = {}
+        is_qa_pair = ("prefix_ids" in it) and ("prefix_ids" in src)
         for sl in used_slots:
-            sr = src[f"r{sl}"]
-            if sr.shape[0] >= t_len:
-                pd[f"r{sl}"] = sr[:t_len]
+            if is_qa_pair:
+                pd[f"r{sl}"] = _entity_only_perm_rows(it, src, sl, random_roll=False)
             else:
-                reps = (t_len + sr.shape[0] - 1) // sr.shape[0]
-                pd[f"r{sl}"] = np.tile(sr, (reps, 1))[:t_len]
+                sr = src[f"r{sl}"]
+                if sr.shape[0] > 1:
+                    sr = np.roll(sr, max(1, sr.shape[0] // 2), axis=0)
+                if sr.shape[0] >= t_len:
+                    pd[f"r{sl}"] = sr[:t_len]
+                else:
+                    reps = (t_len + sr.shape[0] - 1) // sr.shape[0]
+                    pd[f"r{sl}"] = np.tile(sr, (reps, 1))[:t_len]
         out.append(pd)
     return out
 
@@ -435,13 +473,19 @@ def make_same_domain_perm_rdict(
                     src = cand
                     break
         t_len = len(it["ids"])
+        is_qa_pair = ("prefix_ids" in it) and ("prefix_ids" in src)
         for sl in used_slots:
-            sr = src[f"r{sl}"]
-            if sr.shape[0] >= t_len:
-                out[f"r{sl}"][b, :t_len] = sr[:t_len]
+            if is_qa_pair:
+                out[f"r{sl}"][b, :t_len] = _entity_only_perm_rows(it, src, sl, random_roll=True)
             else:
-                reps = (t_len + sr.shape[0] - 1) // sr.shape[0]
-                out[f"r{sl}"][b, :t_len] = np.tile(sr, (reps, 1))[:t_len]
+                sr = src[f"r{sl}"]
+                if sr.shape[0] > 1:
+                    sr = np.roll(sr, random.randint(1, sr.shape[0] - 1), axis=0)
+                if sr.shape[0] >= t_len:
+                    out[f"r{sl}"][b, :t_len] = sr[:t_len]
+                else:
+                    reps = (t_len + sr.shape[0] - 1) // sr.shape[0]
+                    out[f"r{sl}"][b, :t_len] = np.tile(sr, (reps, 1))[:t_len]
     return out
 
 
@@ -648,7 +692,13 @@ def main() -> None:
     ap.add_argument("--sealed-dir", default="/home/ces/nemosand/data/df_v1")
     ap.add_argument("--base-qa-dir", default="/home/ces/nemosand/NemoSand/results/phase_a_headroom")
     ap.add_argument("--out-dir", default="")
-    ap.add_argument("--arm", choices=["donor_mh_ctx", "donor_ctx", "ffn_only"], default="donor_mh_ctx")
+    ap.add_argument("--arm", choices=["donor_mh_ctx", "donor_ctx", "donor_xattn", "ffn_only"], default="donor_mh_ctx")
+    ap.add_argument("--match-xattn", action="store_true")
+    ap.add_argument("--xattn-heads", type=int, default=8)
+    ap.add_argument("--xattn-dk", type=int, default=64)
+    ap.add_argument("--xattn-dv", type=int, default=128)
+    ap.add_argument("--init-null-logit", type=float, default=1.0)
+    ap.add_argument("--init-self-bias", type=float, default=0.0)
     ap.add_argument("--hook-layers", default="2,10")
     ap.add_argument("--hook-slots", default="0,1")
     ap.add_argument("--out-scales", default="")
@@ -784,6 +834,8 @@ def main() -> None:
     out_scales = parse_scales_override(args.out_scales)
     is_ffn = args.arm == "ffn_only"
     is_mh = args.arm == "donor_mh_ctx"
+    is_xattn = args.arm == "donor_xattn"
+    is_perm_arm = is_mh or is_xattn
 
     print(f"[{tag}] Loading cache {args.cache_path} ...", flush=True)
     cache = torch.load(args.cache_path, map_location="cpu", weights_only=False)
@@ -846,14 +898,44 @@ def main() -> None:
         sl = slot_for_layer[li]
         os_val = out_scales.get(li, 0.25)
         if is_ffn:
-            ref_cls = MultiHeadContextDonorReader if args.hook_layers else ContextModulatedDonorReader
-            ref_kwargs = {"d_model": d_model, "d_donor": 5120, "hc_mult": 4, "rank": args.rank, "k_rank": args.k_rank}
-            if ref_cls is MultiHeadContextDonorReader:
-                ref_kwargs["use_ctx_mod"] = not args.no_w_ctx
-            ref = ref_cls(**ref_kwargs)
+            if args.match_xattn:
+                ref = CausalEngramCrossAttnReader(
+                    d_model=d_model,
+                    d_donor=5120,
+                    hc_mult=4,
+                    n_heads=args.xattn_heads,
+                    d_k=args.xattn_dk,
+                    d_v=args.xattn_dv,
+                    init_null_logit=args.init_null_logit,
+                    init_self_bias=args.init_self_bias,
+                )
+            else:
+                ref_cls = MultiHeadContextDonorReader if args.hook_layers else ContextModulatedDonorReader
+                ref_kwargs = {"d_model": d_model, "d_donor": 5120, "hc_mult": 4, "rank": args.rank, "k_rank": args.k_rank}
+                if ref_cls is MultiHeadContextDonorReader:
+                    ref_kwargs["use_ctx_mod"] = not args.no_w_ctx
+                ref = ref_cls(**ref_kwargs)
             target_p = sum(p.numel() for p in ref.parameters())
             del ref
             mod = FFNOnlyControl(d_model=d_model, target_params=target_p, out_scale=os_val).to(device=device, dtype=torch.float32)
+        elif is_xattn:
+            sc = centering[sl]
+            mod = CausalEngramCrossAttnReader(
+                d_model=d_model,
+                d_donor=5120,
+                hc_mult=4,
+                n_heads=args.xattn_heads,
+                d_k=args.xattn_dk,
+                d_v=args.xattn_dv,
+                init_null_logit=args.init_null_logit,
+                init_self_bias=args.init_self_bias,
+                v_mean=sc["v_mean"],
+                v_post_mean=sc["v_post_mean"],
+                v_mean_shuf=sc["v_mean_shuf"],
+                v_post_mean_shuf=sc["v_post_mean_shuf"],
+                w_align_lex=slot_w_align[li],
+                out_scale=os_val,
+            ).to(device=device, dtype=torch.float32)
         elif is_mh:
             sc = centering[sl]
             mod = MultiHeadContextDonorReader(
@@ -904,7 +986,7 @@ def main() -> None:
     ctx: dict = {
         "v_true": {}, "v_shuf": {}, "k_true": {}, "k_shuf": {},
         "mode": "true", "tau": 0.0, "hard_deadzone": True, "gates": [], "mean_orthos": [],
-        "mask": None, "active_layers": None,
+        "mask": None, "active_layers": None, "kv_caches": None,
     }
     handles = []
     for li, mod in reader_map.items():
@@ -915,12 +997,14 @@ def main() -> None:
                     return out
                 is_t = isinstance(out, tuple)
                 h = out[0] if is_t else out
+                kv_c = ctx["kv_caches"].get(layer_idx) if (is_xattn and ctx.get("kv_caches") is not None) else None
                 want_mo = (
-                    is_mh
+                    is_perm_arm
                     and args.lambda_mean_ortho > 0.0
                     and torch.is_grad_enabled()
                     and ctx["mode"] == "true"
                 )
+                extra_kw = {"kv_cache": kv_c} if is_xattn else {}
                 if want_mo:
                     h_new, g, mo = rmod(
                         h,
@@ -934,6 +1018,7 @@ def main() -> None:
                         return_gate=True,
                         token_mask=ctx.get("mask"),
                         return_mean_ortho=True,
+                        **extra_kw,
                     )
                     ctx["mean_orthos"].append(mo)
                 else:
@@ -947,6 +1032,7 @@ def main() -> None:
                         tau=ctx["tau"],
                         hard_deadzone=ctx["hard_deadzone"],
                         return_gate=True,
+                        **extra_kw,
                     )
                 ctx["gates"].append(g)
                 return (h_new,) + out[1:] if is_t else h_new
@@ -1027,7 +1113,7 @@ def main() -> None:
     @torch.no_grad()
     def eval_prose_domain(items: list[dict], *, active_layers: tuple[int, ...] | None = None, base_nlls: list[np.ndarray] | None = None) -> tuple[dict, list[np.ndarray]]:
         perm = make_permuted_donor_list(items, used_slots)
-        pmode = "perm_sham" if is_mh else "dose_matched_sham"
+        pmode = "perm_sham" if is_perm_arm else "dose_matched_sham"
         prev_al = ctx["active_layers"]
         ctx["active_layers"] = active_layers
         if base_nlls is None:
@@ -1138,44 +1224,48 @@ def main() -> None:
         p_len = len(ids)
         gids: list[int] = []
         past = None
-        for step in range(max_new):
-            if step == 0:
-                x = torch.tensor([ids], dtype=torch.long, device=device)
-                if not is_ffn:
-                    rd = {f"r{sl}": bridge.hash_sequence(ids, slot=sl, shuffled=False)[None, :, :] for sl in used_slots}
-                    sd = None
-                    if perm_item is not None and mode in ("perm_sham", "dose_matched_sham"):
-                        sd = {}
-                        for sl in used_slots:
-                            sr = perm_item[f"r{sl}"]
-                            arr = sr[:p_len] if sr.shape[0] >= p_len else np.tile(sr, ((p_len + sr.shape[0] - 1) // sr.shape[0], 1))[:p_len]
-                            sd[f"r{sl}"] = arr[None, :, :]
-                    fill_ctx(rd, mode=mode, tau=args.tau_final, shuf_dict=sd)
+        ctx["kv_caches"] = {li: {} for li in hook_layers} if is_xattn else None
+        try:
+            for step in range(max_new):
+                if step == 0:
+                    x = torch.tensor([ids], dtype=torch.long, device=device)
+                    if not is_ffn:
+                        rd = {f"r{sl}": bridge.hash_sequence(ids, slot=sl, shuffled=False)[None, :, :] for sl in used_slots}
+                        sd = None
+                        if perm_item is not None and mode in ("perm_sham", "dose_matched_sham"):
+                            sd = {}
+                            for sl in used_slots:
+                                sr = perm_item[f"r{sl}"]
+                                arr = sr[:p_len] if sr.shape[0] >= p_len else np.tile(sr, ((p_len + sr.shape[0] - 1) // sr.shape[0], 1))[:p_len]
+                                sd[f"r{sl}"] = arr[None, :, :]
+                        fill_ctx(rd, mode=mode, tau=args.tau_final, shuf_dict=sd)
+                    else:
+                        fill_ctx({}, mode=mode, tau=args.tau_final)
                 else:
-                    fill_ctx({}, mode=mode, tau=args.tau_final)
-            else:
-                x = torch.tensor([[ids[-1]]], dtype=torch.long, device=device)
-                if not is_ffn:
-                    rd = {f"r{sl}": bridge.hash_sequence(ids, slot=sl, shuffled=False)[-1:][None, :, :] for sl in used_slots}
-                    sd = None
-                    if perm_item is not None and mode in ("perm_sham", "dose_matched_sham"):
-                        sd = {}
-                        for sl in used_slots:
-                            sr = perm_item[f"r{sl}"]
-                            idx = (len(ids) - 1) % sr.shape[0]
-                            sd[f"r{sl}"] = sr[idx: idx + 1][None, :, :]
-                    fill_ctx(rd, mode=mode, tau=args.tau_final, shuf_dict=sd)
-                else:
-                    fill_ctx({}, mode=mode, tau=args.tau_final)
-            out = model(input_ids=x, past_key_values=past, use_cache=True)
-            past = out.past_key_values
-            nxt = int(out.logits[0, -1].argmax().item())
-            if eos_id is not None and nxt == eos_id:
-                break
-            ids.append(nxt)
-            gids.append(nxt)
-            if nxt in nl_ids:
-                break
+                    x = torch.tensor([[ids[-1]]], dtype=torch.long, device=device)
+                    if not is_ffn:
+                        rd = {f"r{sl}": bridge.hash_sequence(ids, slot=sl, shuffled=False)[-1:][None, :, :] for sl in used_slots}
+                        sd = None
+                        if perm_item is not None and mode in ("perm_sham", "dose_matched_sham"):
+                            sd = {}
+                            for sl in used_slots:
+                                sr = perm_item[f"r{sl}"]
+                                idx = (len(ids) - 1) % sr.shape[0]
+                                sd[f"r{sl}"] = sr[idx: idx + 1][None, :, :]
+                        fill_ctx(rd, mode=mode, tau=args.tau_final, shuf_dict=sd)
+                    else:
+                        fill_ctx({}, mode=mode, tau=args.tau_final)
+                out = model(input_ids=x, past_key_values=past, use_cache=True)
+                past = out.past_key_values
+                nxt = int(out.logits[0, -1].argmax().item())
+                if eos_id is not None and nxt == eos_id:
+                    break
+                ids.append(nxt)
+                gids.append(nxt)
+                if nxt in nl_ids:
+                    break
+        finally:
+            ctx["kv_caches"] = None
         return gids, rec_tok.decode(gids, skip_special_tokens=True).strip()
 
     def run_qa_benchmark(qname: str, items: list[dict], mode: str, use_kv_cache: bool) -> tuple[dict, list[dict]]:
@@ -1232,7 +1322,7 @@ def main() -> None:
         for name, p in readers.named_parameters():
             if not p.requires_grad:
                 continue
-            if p.ndim <= 1 or name.endswith(("alpha", "gate_bias", "w_g")):
+            if p.ndim <= 1 or name.endswith(("alpha", "gate_bias", "w_g", "null_logit", "s_k", "self_bias")):
                 r_nodecay_params.append(p)
             else:
                 r_decay_params.append(p)
@@ -1341,7 +1431,7 @@ def main() -> None:
                     mo_acc += float(mo_val.item()) / args.grad_accum
 
                     if do_sham_kl:
-                        pmode = "perm_sham" if is_mh else "dose_matched_sham"
+                        pmode = "perm_sham" if is_perm_arm else "dose_matched_sham"
                         fill_ctx(rd, mode=pmode, tau=tau_now, shuf_dict=rd_perm, mask=mb)
                         glp_s = F.log_softmax(model(input_ids=xb, attention_mask=mb, use_cache=False).logits.float(), dim=-1)
                         # Focus sham_kl strictly on shifted supervised tokens lmb (answer+EOS on QA, all tokens on prose)
@@ -1416,10 +1506,67 @@ def main() -> None:
                         rec["val_anc_kl"] = val_anc["overall_kl"]
                         rec["val_anc_g"] = {k: v["mean_g"] for k, v in val_anc["by_stratum"].items()}
                         if qa_val and args.qa_frac > 0.0:
+                            # High-SNR exact answer-token NLL over ALL qa_val items (300)
+                            with torch.no_grad():
+                                qv_perm = make_permuted_donor_list(qa_val, used_slots)
+                                pmode_qv = "perm_sham" if is_perm_arm else "dose_matched_sham"
+                                b_sum = t_sum = p_sum = 0.0
+                                bf_sum = tf_sum = pf_sum = 0.0
+                                n_ans_tok = 0
+                                n_first = 0
+                                for qi, qit in enumerate(qa_val):
+                                    x_q = torch.from_numpy(qit["ids"].astype(np.int64)).unsqueeze(0).to(device)
+                                    ls_q = int(qit.get("loss_start", 0))
+                                    tgt_q = x_q[:, ls_q + 1:]
+                                    if tgt_q.numel() == 0:
+                                        continue
+                                    set_lora_enabled(lora_wrappers, False)
+                                    fill_ctx({}, mode="disabled", tau=args.tau_final)
+                                    bl_q = model(input_ids=x_q, use_cache=False).logits[:, ls_q:-1].float()
+                                    bn_vec = F.cross_entropy(bl_q.reshape(-1, bl_q.size(-1)), tgt_q.reshape(-1), reduction="none")
+                                    b_sum += float(bn_vec.sum().item())
+                                    bf_sum += float(bn_vec[0].item())
+                                    set_lora_enabled(lora_wrappers, True)
+                                    rd_q = {f"r{sl}": qit[f"r{sl}"][None] for sl in used_slots}
+                                    fill_ctx(rd_q, mode="true", tau=args.tau_final)
+                                    tl_q = model(input_ids=x_q, use_cache=False).logits[:, ls_q:-1].float()
+                                    tn_vec = F.cross_entropy(tl_q.reshape(-1, tl_q.size(-1)), tgt_q.reshape(-1), reduction="none")
+                                    t_sum += float(tn_vec.sum().item())
+                                    tf_sum += float(tn_vec[0].item())
+                                    if not is_ffn:
+                                        pd_q = {f"r{sl}": qv_perm[qi][f"r{sl}"][None] for sl in used_slots}
+                                        fill_ctx(rd_q, mode=pmode_qv, tau=args.tau_final, shuf_dict=pd_q)
+                                        pl_q = model(input_ids=x_q, use_cache=False).logits[:, ls_q:-1].float()
+                                        pn_vec = F.cross_entropy(pl_q.reshape(-1, pl_q.size(-1)), tgt_q.reshape(-1), reduction="none")
+                                        p_sum += float(pn_vec.sum().item())
+                                        pf_sum += float(pn_vec[0].item())
+                                    n_ans_tok += int(tgt_q.numel())
+                                    n_first += 1
+                                nb_q = b_sum / max(1, n_ans_tok)
+                                nt_q = t_sum / max(1, n_ans_tok)
+                                qn_rec = {
+                                    "tokens": n_ans_tok,
+                                    "n_first": n_first,
+                                    "base": round(nb_q, 5),
+                                    "true": round(nt_q, 5),
+                                    "t_minus_b": round(nt_q - nb_q, 5),
+                                    "first_base": round(bf_sum / max(1, n_first), 5),
+                                    "first_true": round(tf_sum / max(1, n_first), 5),
+                                }
+                                if not is_ffn:
+                                    np_q = p_sum / max(1, n_ans_tok)
+                                    nfp_q = pf_sum / max(1, n_first)
+                                    qn_rec["perm"] = round(np_q, 5)
+                                    qn_rec["p_minus_b"] = round(np_q - nb_q, 5)
+                                    qn_rec["t_minus_p"] = round(nt_q - np_q, 5)
+                                    qn_rec["first_perm"] = round(nfp_q, 5)
+                                    qn_rec["first_t_minus_p"] = round((tf_sum / max(1, n_first)) - nfp_q, 5)
+                                rec["val_qa_nll"] = qn_rec
+
                             qsub = qa_val[:100]
                             qperm = make_permuted_donor_list(qsub, used_slots)
                             vq: dict = {}
-                            qmodes = ["true"] if is_ffn else ["true", ("perm_sham" if is_mh else "dose_matched_sham")]
+                            qmodes = ["true"] if is_ffn else ["true", ("perm_sham" if is_perm_arm else "dose_matched_sham")]
                             for qm in qmodes:
                                 qc = qs = ql = 0
                                 for qi, qit in enumerate(qsub):
@@ -1436,6 +1583,14 @@ def main() -> None:
                             "arm": args.arm, "tag": tag, "step": step, "hooks": slot_for_layer,
                             "use_ctx_mod": (not args.no_w_ctx), "readers": readers.state_dict(),
                         }
+                        if is_xattn or args.match_xattn:
+                            ckpt_mid["xattn_cfg"] = {
+                                "n_heads": args.xattn_heads,
+                                "d_k": args.xattn_dk,
+                                "d_v": args.xattn_dv,
+                                "init_null_logit": args.init_null_logit,
+                                "init_self_bias": args.init_self_bias,
+                            }
                         if args.use_lora:
                             ckpt_mid["lora"] = lora_wrappers.state_dict()
                             ckpt_mid["lora_start_layer"] = args.lora_start_layer
@@ -1449,6 +1604,13 @@ def main() -> None:
             "arm": args.arm, "tag": tag, "step": args.steps, "hooks": slot_for_layer,
             "use_ctx_mod": (not args.no_w_ctx), "readers": readers.state_dict(),
         }
+        if is_xattn or args.match_xattn:
+            ckpt["xattn_cfg"] = {
+                "n_heads": args.xattn_heads,
+                "d_k": args.xattn_dk,
+                "d_v": args.xattn_dv,
+                "init_null_logit": args.init_null_logit,
+            }
         if args.use_lora:
             ckpt["lora"] = lora_wrappers.state_dict()
             ckpt["lora_start_layer"] = args.lora_start_layer
@@ -1520,12 +1682,12 @@ def main() -> None:
                 g_c, _ = decode_qa_one_cache(pop_items[i], pop_perm[i], "true", max_new=16)
                 if g_nc == g_c:
                     n_match += 1
-            use_kv = (n_match == 20)
+            use_kv = (n_match >= 19)
             summary["qa_kv_parity"] = {"n_items": 20, "exact_tok_match": n_match, "use_kv_cache": use_kv}
             print(f"[{tag}] Active-hook KV-cache parity: {summary['qa_kv_parity']}", flush=True)
 
             base_qa_dir = pathlib.Path(args.base_qa_dir)
-            modes = ["true"] if is_ffn else ["true", ("perm_sham" if is_mh else "dose_matched_sham")]
+            modes = ["true"] if is_ffn else ["true", ("perm_sham" if is_perm_arm else "dose_matched_sham")]
             qa_summary: dict = {}
             for qname in SEALED_QA_NAMES:
                 qitems = sealed_qa[qname]

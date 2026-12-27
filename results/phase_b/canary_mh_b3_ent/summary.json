@@ -1,0 +1,24 @@
+{
+  "tag": "canary_mh_b3_ent",
+  "arm": "donor_mh_ctx",
+  "hook_layers": [
+    2,
+    10
+  ],
+  "hook_slots": [
+    0,
+    1
+  ],
+  "steps": 300,
+  "qa_frac": 0.5,
+  "surprisal_beta": 0.5,
+  "lr_reader": 0.0001,
+  "lr_lora": 0.0001,
+  "reader_params": 17720330,
+  "reader_trainable": 17720330,
+  "lora_trainable": 1572864,
+  "qwen35_recurrent_fp32_verified": true,
+  "nan_skips": 0,
+  "peak_vram_gb": 20.78,
+  "total_elapsed_s": 1077.6
+}

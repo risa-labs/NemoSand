@@ -1,0 +1,9 @@
+[phase_c] Loading frozen checkpoint /home/ces/nemosand/NemoSand/results/phase_b/b1_mh_l2_l10_sham/checkpoint.pt ...
+[transformers] You are using a model of type `deepseek_v41` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[phase_c] Loading frozen FP16 Qwen3.5-4B ...
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  21%|██        | 89/426 [00:00<00:00, 835.50it/s]Loading weights:  41%|████      | 173/426 [00:00<00:00, 792.02it/s]Loading weights:  59%|█████▉    | 253/426 [00:00<00:00, 759.77it/s]Loading weights:  87%|████████▋ | 369/426 [00:00<00:00, 908.02it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 893.62it/s]
+[phase_c] Part 1: Real-table row-swap on 200 enwiki docs ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-iiob81f8'}
+  warnings.warn(

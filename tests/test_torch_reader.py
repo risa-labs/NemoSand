@@ -453,3 +453,95 @@ def test_multihead_donor_reader_mean_ortho_penalty() -> None:
         d_tok_1 = float((r(h, v_tok, k_true=k_t, mode="true")[:, :8] - h[:, :8]).pow(2).mean().sqrt().item())
     assert d_shift_1 < d_shift_0 / 10.0, f"Expected >10x drop in shift norm: {d_shift_0:.4f} -> {d_shift_1:.4f}"
     assert d_tok_1 > 0.02, f"Expected non-zero token-specific signal, got {d_tok_1:.4f}"
+
+
+def test_causal_engram_cross_attn_reader_parity_and_anti_cheat() -> None:
+    from engram_graft.torch_reader import CausalEngramCrossAttnReader
+
+    torch.manual_seed(31)
+    wa = torch.randn(128, 64, dtype=torch.float32)
+    vm = torch.randn(128, dtype=torch.float32) * 0.25
+    vpm = torch.zeros(128, dtype=torch.float32)
+    r = CausalEngramCrossAttnReader(
+        d_model=64,
+        d_donor=128,
+        hc_mult=4,
+        n_heads=4,
+        d_k=16,
+        d_v=24,
+        init_null_logit=1.0,
+        v_mean=vm,
+        v_post_mean=vpm,
+        w_align_lex=wa,
+        out_scale=0.5,
+    )
+    h = torch.randn(2, 10, 64, dtype=torch.float16)
+    v_t = torch.randn(2, 10, 128, dtype=torch.float32) + vm
+    v_s = torch.randn(2, 10, 128, dtype=torch.float32) + vm
+    # Mark positions 0, 5, 9 as unmapped special tokens (exact zero donor rows)
+    v_t[:, [0, 5, 9], :] = 0.0
+    k_t = torch.randn(2, 10, 4, 128, dtype=torch.float32)
+    k_s = torch.randn(2, 10, 4, 128, dtype=torch.float32)
+
+    # (a) Exact identity at step 0 (zero-init w_o)
+    out0, g0, a0 = r(h, v_t, k_true=k_t, mode="true", return_gate=True, return_attn=True)
+    assert out0.dtype == torch.float16
+    assert torch.equal(out0, h)
+    assert g0.shape == (2, 10, 4)
+    assert a0.shape == (2, 4, 10, 10)
+    # Exact 0.0 attention on unmapped special-token key columns
+    assert float(a0[:, :, :, [0, 5, 9]].abs().max().item()) == 0.0
+    # Position 0 has no valid causal key -> g_eff == 0.0
+    assert float(g0[:, 0, :].abs().max().item()) == 0.0
+
+    # Perturb w_o, w_k_e, and self_bias for non-trivial tests
+    with torch.no_grad():
+        r.w_o.weight.normal_(std=0.08)
+        r.w_k_e.weight.normal_(std=0.05)
+        r.self_bias.fill_(0.5)
+
+    # (b) Bit-identical attn & g_eff across true, perm_sham, dose_matched_sham
+    out_t, g_t, a_t = r(h, v_t, k_true=k_t, mode="true", return_gate=True, return_attn=True)
+    out_p, g_p, a_p = r(h, v_t, k_true=k_t, v_shuf=v_s, mode="perm_sham", return_gate=True, return_attn=True)
+    out_d, g_d, a_d = r(h, v_t, k_true=k_t, v_shuf=v_s, mode="dose_matched_sham", return_gate=True, return_attn=True)
+    out_s, g_s = r(h, v_t, k_shuf=k_s, v_shuf=v_s, mode="shuffled", return_gate=True)
+    out_dis, g_dis = r(h, v_t, k_true=k_t, mode="disabled", return_gate=True)
+
+    assert torch.equal(a_t, a_p) and torch.equal(a_t, a_d)
+    assert torch.equal(g_t, g_p) and torch.equal(g_t, g_d)
+    assert not torch.equal(g_t, g_s)
+    assert not torch.allclose(out_t.float(), out_p.float())
+    assert torch.equal(out_dis, h)
+    assert torch.all(g_dis == 0.0)
+    assert float(a_t[:, :, :, [0, 5, 9]].abs().max().item()) == 0.0
+
+    # (c) Zero-mean immunity under constant h/k and symmetric zero-mean v
+    h_fixed = torch.randn(1, 1, 64, dtype=torch.float32).expand(64, 4, 64).contiguous()
+    k_fixed = torch.randn(1, 1, 4, 128, dtype=torch.float32).expand(64, 4, 4, 128).contiguous()
+    vh = torch.randn(32, 4, 128, dtype=torch.float32)
+    vsym = torch.cat([vh, -vh], dim=0) + vm
+    out_sym = r(h_fixed, vsym, k_true=k_fixed, v_shuf=vsym, mode="perm_sham")
+    assert abs(float((out_sym - h_fixed).mean().item())) < 1e-4
+
+    # (d) Exact KV-cache prefill + 1-token incremental decode parity vs full forward
+    h_f = h.float()
+    out_full, g_full = r(h_f, v_t, k_true=k_t, mode="true", return_gate=True)
+    cache: dict[str, torch.Tensor] = {}
+    out_pre, g_pre = r(h_f[:, :6], v_t[:, :6], k_true=k_t[:, :6], mode="true", return_gate=True, kv_cache=cache)
+    outs_step = [out_pre]
+    gs_step = [g_pre]
+    for t in range(6, 10):
+        ot, gt = r(h_f[:, t: t + 1], v_t[:, t: t + 1], k_true=k_t[:, t: t + 1], mode="true", return_gate=True, kv_cache=cache)
+        outs_step.append(ot)
+        gs_step.append(gt)
+    out_cat = torch.cat(outs_step, dim=1)
+    g_cat = torch.cat(gs_step, dim=1)
+    assert torch.allclose(out_full, out_cat, atol=1e-4)
+    assert torch.allclose(g_full, g_cat, atol=1e-4)
+
+    # (e) mean_ortho & finite gradients on all learnable parameters
+    _o, _g, mo = r(h, v_t, k_true=k_t, mode="true", return_gate=True, return_mean_ortho=True)
+    loss = _o.float().pow(2).mean() + mo
+    loss.backward()
+    for p in (r.s_k, r.null_logit, r.self_bias, r.w_q.weight, r.w_k_h.weight, r.w_k_e.weight, r.w_v.weight, r.w_o.weight):
+        assert p.grad is not None and torch.isfinite(p.grad).all()

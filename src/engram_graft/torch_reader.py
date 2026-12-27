@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -807,6 +809,202 @@ class MultiHeadContextDonorReader(nn.Module):
         if return_gate:
             return out, g
         return out
+
+
+class CausalEngramCrossAttnReader(nn.Module):
+    """Causal multi-head cross-attention Engram reader with null-slot softmax & special-token masking.
+
+    At each position ``t``, query ``Q(h_t)`` attends causally over ``s <= t`` donor Engram entries
+    ``(K(h_s, k_s), V(v_s))`` plus a learnable null slot ``null_logit[h]`` with zero value.
+    This lets generation positions (e.g. ``'\\n\\n'``) retrieve entity-bound Engram rows from
+    earlier subject tokens directly across Gated DeltaNet decay, while strictly blocking unmapped
+    special tokens (zero donor rows) from firing.
+
+    Modes:
+      - ``"true"``:              k_true, v_true, valid_mask(v_true), (v_mean, v_post_mean)
+      - ``"perm_sham"``:         k_true, v_shuf, valid_mask(v_true), (v_mean, v_post_mean)
+      - ``"dose_matched_sham"``: k_true, v_shuf, valid_mask(v_true), (v_mean_shuf, v_post_mean_shuf)
+      - ``"shuffled"``:          k_shuf, v_shuf, valid_mask(v_shuf), (v_mean_shuf, v_post_mean_shuf)
+      - ``"disabled"``:          exact identity (h, zeros([B, L, n_heads]))
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        d_donor: int = 5120,
+        hc_mult: int = 4,
+        n_heads: int = 8,
+        d_k: int = 64,
+        d_v: int = 128,
+        init_null_logit: float = 1.0,
+        init_self_bias: float = 0.0,
+        v_mean: torch.Tensor | None = None,
+        v_post_mean: torch.Tensor | None = None,
+        v_mean_shuf: torch.Tensor | None = None,
+        v_post_mean_shuf: torch.Tensor | None = None,
+        w_align_lex: torch.Tensor | None = None,
+        out_scale: float = 1.0,
+    ) -> None:
+        super().__init__()
+        self.d_model = d_model
+        self.d_donor = d_donor
+        self.hc_mult = hc_mult
+        self.n_heads = n_heads
+        self.d_k = d_k
+        self.d_v = d_v
+        self.init_null_logit = float(init_null_logit)
+        self.out_scale = float(out_scale)
+
+        vm = torch.zeros(d_donor, dtype=torch.float32) if v_mean is None else v_mean.detach().float().clone()
+        vpm = torch.zeros(d_donor, dtype=torch.float32) if v_post_mean is None else v_post_mean.detach().float().clone()
+        vms = vm.clone() if v_mean_shuf is None else v_mean_shuf.detach().float().clone()
+        vpms = vpm.clone() if v_post_mean_shuf is None else v_post_mean_shuf.detach().float().clone()
+        self.register_buffer("v_mean", vm)
+        self.register_buffer("v_post_mean", vpm)
+        self.register_buffer("v_mean_shuf", vms)
+        self.register_buffer("v_post_mean_shuf", vpms)
+
+        if w_align_lex is None:
+            wa = torch.zeros(d_donor, d_model, dtype=torch.float32)
+        else:
+            wa = w_align_lex.detach().float().clone()
+            col_norm = wa.pow(2).mean().sqrt().clamp(min=1e-6) * (d_donor ** 0.5)
+            wa = wa / col_norm
+        self.register_buffer("w_align_lex", wa)
+
+        self.norm_h = RMSNormFP32(d_model, learnable=True)
+        self.s_k = nn.Parameter(torch.full((hc_mult,), 1.0 / hc_mult, dtype=torch.float32))
+        self.w_q = nn.Linear(d_model, n_heads * d_k, bias=False)
+        self.w_k_h = nn.Linear(d_model, n_heads * d_k, bias=False)
+        self.w_k_e = nn.Linear(d_donor, n_heads * d_k, bias=False)
+        nn.init.zeros_(self.w_k_e.weight)
+        self.w_v = nn.Linear(d_donor, n_heads * d_v, bias=False)
+        self.w_o = nn.Linear(n_heads * d_v, d_model, bias=False)
+        nn.init.zeros_(self.w_o.weight)
+        self.null_logit = nn.Parameter(torch.full((n_heads,), float(init_null_logit), dtype=torch.float32))
+        self.self_bias = nn.Parameter(torch.full((n_heads,), float(init_self_bias), dtype=torch.float32))
+
+    def forward(
+        self,
+        h: torch.Tensor,
+        v_true: torch.Tensor,
+        *,
+        k_true: torch.Tensor | None = None,
+        v_shuf: torch.Tensor | None = None,
+        k_shuf: torch.Tensor | None = None,
+        mode: str = "true",
+        tau: float | None = None,
+        hard_deadzone: bool = True,
+        return_gate: bool = False,
+        return_attn: bool = False,
+        token_mask: torch.Tensor | None = None,
+        return_mean_ortho: bool = False,
+        kv_cache: dict[str, torch.Tensor] | None = None,
+        **_: object,
+    ) -> torch.Tensor | tuple[torch.Tensor, ...]:
+        del tau, hard_deadzone
+        orig_dtype = h.dtype
+        bsz, seq_len, _ = h.shape
+        if mode == "disabled":
+            g0 = torch.zeros((bsz, seq_len, self.n_heads), dtype=torch.float32, device=h.device)
+            res: list[torch.Tensor] = [h]
+            if return_gate:
+                res.append(g0)
+            if return_attn:
+                res.append(torch.zeros((bsz, self.n_heads, seq_len, seq_len), dtype=torch.float32, device=h.device))
+            if return_mean_ortho:
+                res.append(h.new_zeros((), dtype=torch.float32))
+            return res[0] if len(res) == 1 else tuple(res)
+
+        if mode == "true":
+            if k_true is None:
+                raise ValueError("true mode requires k_true")
+            k_sel, v_sel = k_true, v_true
+            valid_src = v_true
+            vm, vpm = self.v_mean, self.v_post_mean
+        elif mode == "perm_sham":
+            if k_true is None or v_shuf is None:
+                raise ValueError("perm_sham mode requires k_true and v_shuf")
+            k_sel, v_sel = k_true, v_shuf
+            valid_src = v_true
+            vm, vpm = self.v_mean, self.v_post_mean
+        elif mode == "dose_matched_sham":
+            if k_true is None or v_shuf is None:
+                raise ValueError("dose_matched_sham mode requires k_true and v_shuf")
+            k_sel, v_sel = k_true, v_shuf
+            valid_src = v_true
+            vm, vpm = self.v_mean_shuf, self.v_post_mean_shuf
+        elif mode == "shuffled":
+            if k_shuf is None or v_shuf is None:
+                raise ValueError("shuffled mode requires k_shuf and v_shuf")
+            k_sel, v_sel = k_shuf, v_shuf
+            valid_src = v_shuf
+            vm, vpm = self.v_mean_shuf, self.v_post_mean_shuf
+        else:
+            raise ValueError(f"Unknown mode: {mode!r}")
+
+        valid_mask = valid_src.float().abs().sum(dim=-1) > 1e-6  # [B, L]
+        if token_mask is not None:
+            valid_mask = valid_mask & token_mask.bool()
+
+        h_n = self.norm_h(h)
+        k_mix = torch.einsum("j,bljd->bld", self.s_k.float(), k_sel.float())
+        q = self.w_q(h_n).view(bsz, seq_len, self.n_heads, self.d_k).transpose(1, 2)  # [B, H, L_q, d_k]
+        k_cur = (self.w_k_h(h_n) + self.w_k_e(k_mix)).view(bsz, seq_len, self.n_heads, self.d_k).transpose(1, 2)
+        q = q * torch.rsqrt(q.pow(2).mean(dim=-1, keepdim=True) + 1e-6)
+        k_cur = k_cur * torch.rsqrt(k_cur.pow(2).mean(dim=-1, keepdim=True) + 1e-6)
+
+        vc = MultiHeadContextDonorReader._center_rms_zero_mean(v_sel, vm, vpm)
+        vc = vc * valid_mask.float().unsqueeze(-1)
+        v_cur = self.w_v(vc).view(bsz, seq_len, self.n_heads, self.d_v).transpose(1, 2)
+
+        if kv_cache is not None:
+            if "K" in kv_cache and kv_cache["K"].numel() > 0:
+                k_all = torch.cat([kv_cache["K"], k_cur], dim=2)
+                v_all = torch.cat([kv_cache["V"], v_cur], dim=2)
+                valid_all = torch.cat([kv_cache["valid"], valid_mask], dim=1)
+            else:
+                k_all, v_all, valid_all = k_cur, v_cur, valid_mask
+            kv_cache["K"] = k_all
+            kv_cache["V"] = v_all
+            kv_cache["valid"] = valid_all
+        else:
+            k_all, v_all, valid_all = k_cur, v_cur, valid_mask
+
+        l_q = q.size(2)
+        l_k = k_all.size(2)
+        offset = l_k - l_q
+
+        q_pos = torch.arange(offset, l_k, device=h.device).unsqueeze(1)
+        k_pos = torch.arange(0, l_k, device=h.device).unsqueeze(0)
+        is_self = (k_pos == q_pos).view(1, 1, l_q, l_k).float()
+        scores = torch.matmul(q, k_all.transpose(-2, -1)) * (self.d_k ** -0.5) + self.self_bias.float().view(1, self.n_heads, 1, 1) * is_self  # [B, H, L_q, L_k]
+        causal_ok = (k_pos <= q_pos).view(1, 1, l_q, l_k)
+        allowed = causal_ok & valid_all.view(bsz, 1, 1, l_k)
+        scores = scores.masked_fill(~allowed, -1e9)
+
+        null_col = self.null_logit.float().view(1, self.n_heads, 1, 1).expand(bsz, self.n_heads, l_q, 1)
+        scores_aug = torch.cat([scores, null_col], dim=-1)
+        attn_aug = F.softmax(scores_aug, dim=-1)
+        attn = attn_aug[..., :-1]  # [B, H, L_q, L_k]
+        g_eff = attn.sum(dim=-1).transpose(1, 2)  # [B, L_q, H]
+
+        ctx = torch.matmul(attn, v_all)  # [B, H, L_q, d_v]
+        ctx_flat = ctx.transpose(1, 2).contiguous().view(bsz, l_q, self.n_heads * self.d_v)
+        delta = self.out_scale * self.w_o(ctx_flat)
+        out = (h.float() + delta).to(orig_dtype)
+
+        res_out: list[torch.Tensor] = [out]
+        if return_gate:
+            res_out.append(g_eff)
+        if return_attn:
+            res_out.append(attn)
+        if return_mean_ortho:
+            m = valid_mask.float().unsqueeze(-1)
+            v_bar = (vc * m).sum(dim=1, keepdim=True) / m.sum(dim=1, keepdim=True).clamp(min=1.0)
+            mean_ortho = self.w_v(v_bar).pow(2).mean()
+            res_out.append(mean_ortho)
+        return res_out[0] if len(res_out) == 1 else tuple(res_out)
 
 
 def attach_matched_lora(
