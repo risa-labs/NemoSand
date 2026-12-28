@@ -1,0 +1,33 @@
+[probe2a] Loading PopQA (14,267) + sealed popqa-1000 + Control 2 win indices ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Repo card metadata block was not found. Setting CardData to empty.
+[probe2a] Entity-disjoint splits VERIFIED: train=10423 dev=1828 sealed_test=1000 (dropped 2016 sealed/overlapping rows)
+[probe2a] Hashing & fetching DS4.1 native Q8_0 Engram rows (L1 & L14, true & sham) ...
+[transformers] You are using a model of type `deepseek_v41` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[probe2a] DS4.1 entity span char-exact matches: 13251/13251 (100.0%)
+[probe2a] Projecting donor v_L1/v_L14/k_L1/k_L14 + DS4.1 answer embeddings ...
+[probe2a] Extracting frozen FP16 Qwen3.5-4B entity & question-end hidden states ...
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 99/426 [00:00<00:00, 985.76it/s]Loading weights:  47%|████▋     | 201/426 [00:00<00:00, 973.53it/s]Loading weights:  72%|███████▏  | 307/426 [00:00<00:00, 1007.10it/s]Loading weights:  97%|█████████▋| 412/426 [00:00<00:00, 1011.05it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 1014.61it/s]
+[probe2a] Qwen3.5 entity span char-exact matches: 13251/13251 (100.0%)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[probe2a] Feature extraction complete in 97.7s!
+[probe2a] Track A (5 closed rels): train=2926 dev=522 test=298 (d3-8=150, c2_wins=20, test_in_vocab=86.9%)
+[probe2a] Track B slice sizes: {'sealed_all': 1000, 'sealed_d3_8': 600, 'sealed_closed': 298, 'sealed_open': 702, 'c2_popqa_wins': 75, 'c2_d3_8_wins': 43, 'c2_l14_wins': 33}
+[probe2a] sham_e_L1_L14            (109.4s) | Closed Lin=0.050 MLP=0.178 | DS41-MRR(all/open/c2d38) R=0.141/0.073/0.137 M=0.133/0.074/0.123 | cosM(R/M)=+0.0322/+0.0214
+[probe2a] sham_v_L1_L14            (107.5s) | Closed Lin=0.060 MLP=0.174 | DS41-MRR(all/open/c2d38) R=0.138/0.072/0.123 M=0.124/0.070/0.115 | cosM(R/M)=+0.0306/+0.0197
+[probe2a] e_L1_last                (104.3s) | Closed Lin=0.121 MLP=0.198 | DS41-MRR(all/open/c2d38) R=0.146/0.081/0.139 M=0.140/0.092/0.102 | cosM(R/M)=+0.0396/+0.0253
+[probe2a] e_L1_span                (99.0s) | Closed Lin=0.195 MLP=0.198 | DS41-MRR(all/open/c2d38) R=0.156/0.086/0.145 M=0.153/0.100/0.092 | cosM(R/M)=+0.0449/+0.0329
+[probe2a] e_L14_last               (106.1s) | Closed Lin=0.114 MLP=0.215 | DS41-MRR(all/open/c2d38) R=0.141/0.075/0.124 M=0.122/0.077/0.121 | cosM(R/M)=+0.0344/+0.0196
+[probe2a] e_L1_L14_last            (98.7s) | Closed Lin=0.104 MLP=0.174 | DS41-MRR(all/open/c2d38) R=0.148/0.079/0.123 M=0.130/0.086/0.108 | cosM(R/M)=+0.0400/+0.0219
+[probe2a] e_L1_L14_last_span       (141.9s) | Closed Lin=0.174 MLP=0.222 | DS41-MRR(all/open/c2d38) R=0.150/0.081/0.134 M=0.138/0.093/0.115 | cosM(R/M)=+0.0421/+0.0298
+[probe2a] v_L1_last                (99.0s) | Closed Lin=0.158 MLP=0.208 | DS41-MRR(all/open/c2d38) R=0.146/0.080/0.117 M=0.156/0.097/0.149 | cosM(R/M)=+0.0436/+0.0335
+[probe2a] v_L14_last               (100.6s) | Closed Lin=0.111 MLP=0.191 | DS41-MRR(all/open/c2d38) R=0.146/0.078/0.122 M=0.124/0.078/0.116 | cosM(R/M)=+0.0369/+0.0163
+[probe2a] v_L1_L14_last            (92.2s) | Closed Lin=0.154 MLP=0.185 | DS41-MRR(all/open/c2d38) R=0.155/0.082/0.123 M=0.144/0.091/0.157 | cosM(R/M)=+0.0472/+0.0287
+[probe2a] k_L1_L14_last            (109.5s) | Closed Lin=0.148 MLP=0.218 | DS41-MRR(all/open/c2d38) R=0.147/0.083/0.131 M=0.137/0.087/0.136 | cosM(R/M)=+0.0374/+0.0279
+[probe2a] kv_L1_L14_last           (133.5s) | Closed Lin=0.138 MLP=0.201 | DS41-MRR(all/open/c2d38) R=0.151/0.082/0.132 M=0.144/0.097/0.119 | cosM(R/M)=+0.0453/+0.0319
+[probe2a] qwen_h_ent               (86.7s) | Closed Lin=0.312 MLP=0.329 | DS41-MRR(all/open/c2d38) R=0.208/0.114/0.206 M=0.239/0.153/0.196 | cosM(R/M)=+0.0801/+0.0866
+[probe2a] qwen_h_qend              (81.8s) | Closed Lin=0.292 MLP=0.299 | DS41-MRR(all/open/c2d38) R=0.202/0.114/0.158 M=0.233/0.156/0.118 | cosM(R/M)=+0.0753/+0.0828
+[probe2a] qwen_h_qend+v_L1_L14     (106.1s) | Closed Lin=0.262 MLP=0.262 | DS41-MRR(all/open/c2d38) R=0.194/0.105/0.148 M=0.205/0.135/0.142 | cosM(R/M)=+0.0753/+0.0741
+[probe2a] qwen_h_qend+e_L1_L14_all (146.6s) | Closed Lin=0.248 MLP=0.258 | DS41-MRR(all/open/c2d38) R=0.196/0.107/0.152 M=0.199/0.132/0.105 | cosM(R/M)=+0.0754/+0.0705
+[probe2a] ALL DONE in 1825.7s -> /home/ces/nemosand/NemoSand/results/probe2a/probe2a_summary.json
